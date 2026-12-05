@@ -2,27 +2,24 @@
 
 ## Product intent & audience
 
-- „Flipukas" — internetinė parduotuvė (e-commerce) su prekių kortelėmis, krepšeliu ir profilio langais.
-- Turi „3D laboratorijos" ekraną — interaktyvus 3D elementas yra produkto patirties dalis.
-- Lietuviško stiliaus / lietuviams skirtas produktas (vertikalus stilius su tamsiai žaliais ir rudais akcentais).
+- Web app under active development in Bolt; user's immediate goal is getting the Bolt Preview pane working (it showed "No preview available").
+- User communicates in Lithuanian; responses are given in Lithuanian.
 
 ## Brand personality & voice
 
-- Premium, „auftentic" prekės ženklas: aukso akcentai + žemėski (žalia/ruda) fonas — kokybės ir natūralumo įspūdis.
+- Not yet established; no product-level branding observed.
 
 ## Visual design & UX direction
 
-- Vartotojas pageidauja šviesaus dizaino: visur naudoti šviesų kreminės-baltos spalvos foną (ne juodą), įskaitant antraštę, kortelių, krepšelio ir profilio langus bei 3D laboratoriją.
-- Aukso akcentai (mygtukai, žymos, apvadai) — išlieka, pritaikyti šviesiam fonui su geru kontrastu.
-- Tamsiai žali ir rudi vertikalūs akcentai — palikti kaip prekės ženklų dalis.
-- Tekstas turi būti tamsus ir gerai skaitomas ant šviesių plokščių.
+- Project uses a light theme: dark-theme markers (e.g. dark-mode tags in HTML) were deliberately removed to enforce light mode as the intended default.
 
 ## Decisions, constraints & rationale
 
-- Project structure: aplikacija buvo vienu lygiu giliau (aplanke „Flipukas[...]Flipukas-main"), todėl preview neveikė — failai perkelti į pagrindinį katalogą. Būsimi pakeitimai turi likti root kataloge.
-- Sistemingas šviesaus dizaino taikymas visiems ekranams; likusios tamsios detalės taisomos atskirai pagal vartotojo nurodytas vietas.
+- App must be served via a standard Vite dev-server setup (not a custom server entry file) so Bolt's preview can open it.
+- Preview must run on the standard Vite port; server port is unified across all copies of the project so the preview resolves to one address.
+- Two copies of the project exist simultaneously; both are kept in sync and must pass TypeScript checks and compilation with zero errors.
 
 ## Open questions & assumptions
 
-- Gali likti atskirų tamsių detalių konkrečiuose ekranuose — palaukti vartotojo nurodymų, kur.
-- Nenurodyta tiksli šviesaus fono spalvų paletė (hex) — priimti kreminės-baltos interpretaciją.
+- Assumption: duplicate project directories were the cause of preview confusion; may need consolidation.
+- Unresolved: whether the preview now loads for the user; if "No preview available" persists, red terminal errors are the next diagnostic source.
