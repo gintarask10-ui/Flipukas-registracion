@@ -123,9 +123,9 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
 
   return (
     <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="bg-[#0e0e13] border border-[#d4af37]/30 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-[0_20px_70px_rgba(0,0,0,0.85)] overflow-hidden">
+      <div className="bg-[#f2eee3] border border-[#d4af37]/30 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-[0_20px_70px_rgba(0,0,0,0.85)] overflow-hidden">
         {/* Header */}
-        <div className="p-6 border-b border-stone-800/80 bg-[#13131a] flex items-center justify-between gap-4">
+        <div className="p-6 border-b border-stone-300/80 bg-[#fdfbf5] flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center text-[#d4af37] shadow-inner">
               <Bot className="w-5 h-5" />
@@ -139,7 +139,7 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
                   Skirtas Kitiems AI
                 </span>
               </div>
-              <p className="text-xs text-stone-400 mt-0.5 font-light">
+              <p className="text-xs text-stone-600 mt-0.5 font-light">
                 Pateikite šį dokumentą ChatGPT, Claude ar Gemini, kad gautumėte išsamų 10/10 sistemos auditą ir tobulinimo rekomendacijas.
               </p>
             </div>
@@ -147,7 +147,7 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
 
           <button
             onClick={onClose}
-            className="p-2 text-stone-400 hover:text-white rounded-xl hover:bg-stone-800 transition cursor-pointer"
+            className="p-2 text-stone-600 hover:text-neutral-900 rounded-xl hover:bg-stone-300 transition cursor-pointer"
             aria-label="Uždaryti"
           >
             <X className="w-5 h-5" />
@@ -155,15 +155,15 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
         </div>
 
         {/* Quick Action Bar */}
-        <div className="px-6 py-4 bg-[#161620] border-b border-stone-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-6 py-4 bg-[#161620] border-b border-stone-300 flex flex-wrap items-center justify-between gap-3">
           {/* Tabs */}
-          <div className="flex items-center gap-1.5 p-1 bg-stone-900/90 rounded-xl border border-stone-800 text-xs font-mono">
+          <div className="flex items-center gap-1.5 p-1 bg-stone-200/90 rounded-xl border border-stone-300 text-xs font-mono">
             <button
               onClick={() => setActiveTab('prompt')}
               className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'prompt'
-                  ? 'bg-[#d4af37] text-stone-950 font-bold'
-                  : 'text-stone-400 hover:text-white'
+                  ? 'bg-[#d4af37] text-[#3d2f08] font-bold'
+                  : 'text-stone-600 hover:text-neutral-900'
               }`}
             >
               <FileCode className="w-3.5 h-3.5" />
@@ -173,8 +173,8 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
               onClick={() => setActiveTab('summary')}
               className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'summary'
-                  ? 'bg-[#d4af37] text-stone-950 font-bold'
-                  : 'text-stone-400 hover:text-white'
+                  ? 'bg-[#d4af37] text-[#3d2f08] font-bold'
+                  : 'text-stone-600 hover:text-neutral-900'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -184,8 +184,8 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
               onClick={() => setActiveTab('questions')}
               className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'questions'
-                  ? 'bg-[#d4af37] text-stone-950 font-bold'
-                  : 'text-stone-400 hover:text-white'
+                  ? 'bg-[#d4af37] text-[#3d2f08] font-bold'
+                  : 'text-stone-600 hover:text-neutral-900'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -199,8 +199,8 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
               onClick={handleCopyPrompt}
               className={`px-4 py-2 text-xs font-bold rounded-xl transition flex items-center gap-2 cursor-pointer shadow-sm ${
                 copied
-                  ? 'bg-emerald-500 text-stone-950'
-                  : 'bg-[#d4af37] text-stone-950 hover:bg-[#e6c258]'
+                  ? 'bg-emerald-500 text-stone-100'
+                  : 'bg-[#d4af37] text-[#3d2f08] hover:bg-[#e6c258]'
               }`}
             >
               {copied ? (
@@ -218,7 +218,7 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
 
             <button
               onClick={handleDownloadMarkdown}
-              className="px-3.5 py-2 text-xs font-medium text-stone-200 bg-stone-900 border border-stone-800 hover:bg-stone-800 hover:border-stone-700 rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="px-3.5 py-2 text-xs font-medium text-stone-900 bg-stone-200 border border-stone-300 hover:bg-stone-300 hover:border-stone-400 rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-sm"
               title="Atsisiųsti .md failą į kompiuterį"
             >
               <Download className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -228,15 +228,15 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
         </div>
 
         {/* Content Area */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6 text-sm text-stone-300">
+        <div className="flex-1 overflow-y-auto p-6 space-y-6 text-sm text-stone-800">
           {activeTab === 'prompt' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between text-xs text-stone-400 font-mono">
+              <div className="flex items-center justify-between text-xs text-stone-600 font-mono">
                 <span>Vienu paspaudimu nukopijuokite šį tekstą ir įklijuokite į ChatGPT, Claude ar Gemini:</span>
                 <span className="text-[#d4af37]">Formatas: Markdown (.md)</span>
               </div>
               <div className="relative">
-                <pre className="p-4 rounded-2xl bg-black/70 border border-stone-800 text-[12px] font-mono leading-relaxed text-stone-300 whitespace-pre-wrap overflow-x-auto max-h-[50vh] selection:bg-[#d4af37] selection:text-stone-950">
+                <pre className="p-4 rounded-2xl bg-black/70 border border-stone-300 text-[12px] font-mono leading-relaxed text-stone-800 whitespace-pre-wrap overflow-x-auto max-h-[50vh] selection:bg-[#d4af37] selection:text-stone-100">
                   {AI_PROMPT_CONTENT}
                 </pre>
               </div>
@@ -245,12 +245,12 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
 
           {activeTab === 'summary' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-[#14141c] border border-stone-800/80 space-y-2.5">
+              <div className="p-4 rounded-2xl bg-[#efebe0] border border-stone-300/80 space-y-2.5">
                 <div className="flex items-center gap-2 text-white font-serif-luxury font-bold text-sm">
                   <Cpu className="w-4 h-4 text-[#d4af37]" />
                   <span>Technologinis Branduolys</span>
                 </div>
-                <ul className="text-xs space-y-1.5 text-stone-300">
+                <ul className="text-xs space-y-1.5 text-stone-800">
                   <li>• <strong className="text-white">Three.js WebGL:</strong> 3D atvaizdavimas, dinaminis apšvietimas, sprogdinti sluoksniai.</li>
                   <li>• <strong className="text-white">Cloth Physics:</strong> Realaus laiko audinio judėjimas ir drapiravimas.</li>
                   <li>• <strong className="text-white">React 19 + TypeScript:</strong> Itin greitas našumas ir tipų saugumas.</li>
@@ -259,12 +259,12 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
                 </ul>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#14141c] border border-stone-800/80 space-y-2.5">
+              <div className="p-4 rounded-2xl bg-[#efebe0] border border-stone-300/80 space-y-2.5">
                 <div className="flex items-center gap-2 text-white font-serif-luxury font-bold text-sm">
                   <Sparkles className="w-4 h-4 text-[#d4af37]" />
                   <span>3D Studijos & UX Inovacijos</span>
                 </div>
-                <ul className="text-xs space-y-1.5 text-stone-300">
+                <ul className="text-xs space-y-1.5 text-stone-800">
                   <li>• <strong className="text-white">2D Makro Pynimo Inspektorius:</strong> 1x–10x mikroskopinė optika su GSM ir fizinio svorio (g) skaičiavimu.</li>
                   <li>• <strong className="text-white">3 Žingsnių Vedlys:</strong> Supaprastinta gamifikacija pradedantiesiems.</li>
                   <li>• <strong className="text-white">AI Stiliaus Stilistas:</strong> Protingas drabužių derinimas ir aksesuarų parinkimas.</li>
@@ -273,12 +273,12 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
                 </ul>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#14141c] border border-stone-800/80 space-y-2.5">
+              <div className="p-4 rounded-2xl bg-[#efebe0] border border-stone-300/80 space-y-2.5">
                 <div className="flex items-center gap-2 text-white font-serif-luxury font-bold text-sm">
                   <Share2 className="w-4 h-4 text-[#d4af37]" />
                   <span>Viralumas & Verslo Modelis</span>
                 </div>
-                <ul className="text-xs space-y-1.5 text-stone-300">
+                <ul className="text-xs space-y-1.5 text-stone-800">
                   <li>• <strong className="text-white">Social Share Reel:</strong> 3D video sugeneravimas Instagram ir TikTok su vandens ženklu.</li>
                   <li>• <strong className="text-white">Style Milestones:</strong> Ženkliukai ir tikri nuolaidų kodai (ATELIER5, COUTURE10...).</li>
                   <li>• <strong className="text-white">Zero-Waste:</strong> Sutaupyto vandens ir nulinio broko ekologinė metrika.</li>
@@ -286,12 +286,12 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
                 </ul>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#14141c] border border-stone-800/80 space-y-2.5">
+              <div className="p-4 rounded-2xl bg-[#efebe0] border border-stone-300/80 space-y-2.5">
                 <div className="flex items-center gap-2 text-white font-serif-luxury font-bold text-sm">
                   <ShieldCheck className="w-4 h-4 text-[#d4af37]" />
                   <span>E-komercija & Saugumas</span>
                 </div>
-                <ul className="text-xs space-y-1.5 text-stone-300">
+                <ul className="text-xs space-y-1.5 text-stone-800">
                   <li>• <strong className="text-white">Dviejų Modelių Palyginimas:</strong> Side-by-Side 3D savybių palyginimas.</li>
                   <li>• <strong className="text-white">Krepšelis su Kuponais:</strong> Automatinis perskaičiavimas ir taškų iškeitimas.</li>
                   <li>• <strong className="text-white">Užsakymų Sekimas:</strong> Interaktyvus siuntos pristatymo sekimas.</li>
@@ -307,53 +307,53 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
                 <div className="text-xs font-mono uppercase tracking-wider text-[#d4af37] mb-1">
                   Užduotys, kurias išnagrinės kitas AI:
                 </div>
-                <p className="text-xs text-stone-300 leading-relaxed font-light">
+                <p className="text-xs text-stone-800 leading-relaxed font-light">
                   Kitas AI gaus šiuos 5 esminius klausimus, padėsiančius išanalizuoti projektą iš visų pusių – nuo kodo optimizavimo iki verslo vertinimo:
                 </p>
               </div>
 
               <div className="space-y-3">
-                <div className="p-3.5 rounded-xl bg-stone-900/70 border border-stone-800">
+                <div className="p-3.5 rounded-xl bg-stone-200/70 border border-stone-300">
                   <div className="text-xs font-bold text-white mb-1">
                     1. UX/UI Paprastumas vs. Funkcijų Perkrova
                   </div>
-                  <div className="text-xs text-stone-400">
+                  <div className="text-xs text-stone-600">
                     Ar platformoje nėra per daug mygtukų ir funkcijų? Kaip optimizuoti mobiliąją patirtį, kad vartotojas nepasimestų?
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-stone-900/70 border border-stone-800">
+                <div className="p-3.5 rounded-xl bg-stone-200/70 border border-stone-300">
                   <div className="text-xs font-bold text-white mb-1">
                     2. 3D WebGL Našumas ir Optimizacija
                   </div>
-                  <div className="text-xs text-stone-400">
+                  <div className="text-xs text-stone-600">
                     Kokių Three.js optimizacijų reikia silpnesniems telefonams (LOD, tekstūrų kompresija KTX2/Draco), kad užkrovimas truktų &lt;1.5s?
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-stone-900/70 border border-stone-800">
+                <div className="p-3.5 rounded-xl bg-stone-200/70 border border-stone-300">
                   <div className="text-xs font-bold text-white mb-1">
                     3. Konversijų Rodiklis (CRO) & Pirkimo Sprendimas
                   </div>
-                  <div className="text-xs text-stone-400">
+                  <div className="text-xs text-stone-600">
                     Kokie elementai paskatintų vartotoją po 3D pritaikymo iškart pirkti, o ne tik eksperimentuoti?
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-stone-900/70 border border-stone-800">
+                <div className="p-3.5 rounded-xl bg-stone-200/70 border border-stone-300">
                   <div className="text-xs font-bold text-white mb-1">
                     4. Vienaragio (Unicorn) Mastelio Strategija
                   </div>
-                  <div className="text-xs text-stone-400">
+                  <div className="text-xs text-stone-600">
                     Kaip pereiti prie Creator Marketplace modelio ir apjungti B2B Print-on-Demand gamyklų API?
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-stone-900/70 border border-stone-800">
+                <div className="p-3.5 rounded-xl bg-stone-200/70 border border-stone-300">
                   <div className="text-xs font-bold text-white mb-1">
                     5. Gamybos Automatizavimas
                   </div>
-                  <div className="text-xs text-stone-400">
+                  <div className="text-xs text-stone-600">
                     Kaip 3D parametrus paversti realiais gamybos failais (siuvinėjimo DST/PES ir spaudos PDF)?
                   </div>
                 </div>
@@ -363,10 +363,10 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
         </div>
 
         {/* Footer info */}
-        <div className="p-4 border-t border-stone-800/80 bg-[#111116] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-stone-400">
+        <div className="p-4 border-t border-stone-300/80 bg-[#efebe0] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-stone-600">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#d4af37]" />
-            <span>Failas taip pat pasiekiamas projekto šaknyje: <strong className="text-stone-200">PROJECT_AI_DOSSIER.md</strong></span>
+            <span>Failas taip pat pasiekiamas projekto šaknyje: <strong className="text-stone-900">PROJECT_AI_DOSSIER.md</strong></span>
           </div>
           <div className="flex items-center gap-2">
             <button

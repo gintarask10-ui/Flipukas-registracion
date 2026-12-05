@@ -109,7 +109,7 @@ export default function App() {
           primaryColor: sharedData.customization?.primaryColor || match.defaultColors.primary,
           secondaryColor: sharedData.customization?.secondaryColor || match.defaultColors.secondary,
           accentColor: sharedData.customization?.accentColor || match.defaultColors.accent,
-          hardwareColor: sharedData.customization?.hardwareColor || '#1c1917',
+          hardwareColor: sharedData.customization?.hardwareColor || '#f5f1e6',
           fabricId: sharedData.fabricId || sharedData.customization?.fabricId || 'tech-cotton',
           badgeType: sharedData.customization?.badgeType || 'flipukas',
           customText: sharedData.customization?.customText || '',
@@ -221,7 +221,7 @@ export default function App() {
           primaryColor: product.defaultColors.primary,
           secondaryColor: product.defaultColors.secondary,
           accentColor: product.defaultColors.accent,
-          hardwareColor: '#1c1917',
+          hardwareColor: '#f5f1e6',
           fabricId: 'tech-cotton',
           badgeType: 'flipukas',
           customText: '',
@@ -348,18 +348,18 @@ export default function App() {
   const totalCartCount = cartItems.reduce((acc, curr) => acc + curr.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#0c0c10] text-[#edebe6] flex flex-col selection:bg-[#d4af37] selection:text-stone-950">
+    <div className="min-h-screen bg-[#faf8f3] text-[#edebe6] flex flex-col selection:bg-[#d4af37] selection:text-stone-100">
       {/* Toast Notice when loaded via shared link */}
       {sharedLoadedNotice && (
         <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 w-full max-w-lg px-4 animate-in fade-in slide-in-from-top-4 duration-300 pointer-events-auto">
-          <div className="bg-neutral-900/95 border border-amber-400/60 rounded-2xl p-4 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 text-xs text-amber-300">
+          <div className="bg-neutral-200/95 border border-amber-400/60 rounded-2xl p-4 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 text-xs text-amber-300">
             <div className="flex items-center gap-2.5">
               <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
               <span className="font-medium text-white">{sharedLoadedNotice}</span>
             </div>
             <button
               onClick={() => setSharedLoadedNotice(null)}
-              className="p-1 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-white transition cursor-pointer"
+              className="p-1 rounded-lg hover:bg-neutral-300 text-neutral-600 hover:text-neutral-900 transition cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -494,13 +494,13 @@ export default function App() {
       {/* Floating AI Dossier Quick Trigger */}
       <button
         onClick={() => setIsAIReviewOpen(true)}
-        className="fixed bottom-6 left-6 z-40 bg-[#0e0e13]/95 border border-[#d4af37]/50 text-[#d4af37] px-3.5 py-2.5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.7)] flex items-center gap-2.5 hover:bg-[#d4af37] hover:text-stone-950 transition-all font-mono text-xs cursor-pointer group backdrop-blur-md"
+        className="fixed bottom-6 left-6 z-40 bg-[#f2eee3]/95 border border-[#d4af37]/50 text-[#d4af37] px-3.5 py-2.5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.7)] flex items-center gap-2.5 hover:bg-[#d4af37] hover:text-stone-100 transition-all font-mono text-xs cursor-pointer group backdrop-blur-md"
         title="Atidaryti projekto dosjė ir nukopijuoti promptą kitam AI"
       >
         <Bot className="w-4 h-4 group-hover:scale-110 transition-transform" />
         <span className="font-bold hidden sm:inline">Eksportas Kitam AI</span>
         <span className="font-bold sm:hidden">AI Dosjė</span>
-        <span className="text-[10px] bg-[#d4af37]/20 group-hover:bg-stone-900/30 px-1.5 py-0.5 rounded font-mono">.MD</span>
+        <span className="text-[10px] bg-[#d4af37]/20 group-hover:bg-stone-200/30 px-1.5 py-0.5 rounded font-mono">.MD</span>
       </button>
 
       {/* AI Review & Dossier Modal */}

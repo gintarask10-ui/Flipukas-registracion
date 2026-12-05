@@ -74,7 +74,7 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
       subtitleLt: 'Hardware Precision & Seam Craft',
       tagLt: 'FURNITŪRA',
       descriptionLt: `Preciziškai integruotos detalės: lazeriu poliruoti metaliniai antgaliai, sustiprinti rankogalių apsiuvai ir patikimos siūlės, atlaikančios kasdienį dėvėjimą.`,
-      featureKey: `Metalo apdaila: ${customization.hardwareColor === '#1c1917' ? 'Gunmetal juoda' : customization.hardwareColor}`,
+      featureKey: `Metalo apdaila: ${customization.hardwareColor === '#f5f1e6' ? 'Gunmetal juoda' : customization.hardwareColor}`,
       focusPoint: { xPercent: 38, yPercent: 54 },
     },
     {
@@ -157,22 +157,22 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
       {/* Top HUD: Step Indicators & Exit Button */}
       <div className="flex items-center justify-between gap-3 pointer-events-auto">
         {/* Tour Status Pill */}
-        <div className="bg-[#0e0e13]/90 backdrop-blur-xl border border-[#d4af37]/40 px-3.5 py-1.5 rounded-full flex items-center gap-2.5 shadow-2xl">
+        <div className="bg-[#f2eee3]/90 backdrop-blur-xl border border-[#d4af37]/40 px-3.5 py-1.5 rounded-full flex items-center gap-2.5 shadow-2xl">
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d4af37] opacity-75" />
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#d4af37]" />
           </span>
-          <span className="text-[11px] font-mono uppercase tracking-[0.15em] text-[#f5e6b8] font-bold">
+          <span className="text-[11px] font-mono uppercase tracking-[0.15em] text-[#8a6d1c] font-bold">
             Guided Tour • {currentStep.stepNumber} iš {steps.length}
           </span>
-          <span className="text-stone-500">|</span>
-          <span className="text-[10px] font-mono text-stone-300 hidden sm:inline">
+          <span className="text-stone-600">|</span>
+          <span className="text-[10px] font-mono text-stone-800 hidden sm:inline">
             {currentStep.tagLt}
           </span>
         </div>
 
         {/* Step dots */}
-        <div className="hidden md:flex items-center gap-1.5 bg-[#0e0e13]/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-stone-800">
+        <div className="hidden md:flex items-center gap-1.5 bg-[#f2eee3]/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-stone-300">
           {steps.map((st, idx) => (
             <button
               key={st.id}
@@ -185,7 +185,7 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
               className={`h-2 rounded-full transition-all cursor-pointer ${
                 idx === currentStepIndex
                   ? 'w-6 bg-[#d4af37]'
-                  : 'w-2 bg-stone-700 hover:bg-stone-500'
+                  : 'w-2 bg-stone-400 hover:bg-stone-600'
               }`}
             />
           ))}
@@ -196,14 +196,14 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
           <button
             onClick={() => setIsPlaying(!isPlaying)}
             title={isPlaying ? 'Pristabdyti turą' : 'Tęsti turą'}
-            className="p-2 rounded-xl bg-[#0e0e13]/90 hover:bg-stone-900 border border-stone-800 text-stone-300 hover:text-white transition cursor-pointer shadow-lg"
+            className="p-2 rounded-xl bg-[#f2eee3]/90 hover:bg-stone-200 border border-stone-300 text-stone-800 hover:text-neutral-900 transition cursor-pointer shadow-lg"
           >
             {isPlaying ? <Pause className="w-4 h-4 text-[#d4af37]" /> : <Play className="w-4 h-4 text-emerald-400" />}
           </button>
           <button
             onClick={onClose}
             title="Uždaryti turą"
-            className="p-2 rounded-xl bg-[#0e0e13]/90 hover:bg-stone-900 border border-stone-800 text-stone-400 hover:text-white transition cursor-pointer shadow-lg"
+            className="p-2 rounded-xl bg-[#f2eee3]/90 hover:bg-stone-200 border border-stone-300 text-stone-600 hover:text-neutral-900 transition cursor-pointer shadow-lg"
           >
             <X className="w-4 h-4" />
           </button>
@@ -222,7 +222,7 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
           <div className="w-20 h-20 rounded-full border border-[#d4af37]/60 animate-ping opacity-35" />
           <div className="absolute w-12 h-12 rounded-full border-2 border-dashed border-[#d4af37] animate-spin opacity-80" />
           <div className="absolute w-3 h-3 rounded-full bg-[#d4af37] shadow-[0_0_12px_#d4af37]" />
-          <div className="absolute -bottom-7 whitespace-nowrap bg-black/80 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-mono text-[#f5e6b8] border border-[#d4af37]/40 shadow-xl">
+          <div className="absolute -bottom-7 whitespace-nowrap bg-black/80 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-mono text-[#8a6d1c] border border-[#d4af37]/40 shadow-xl">
             {currentStep.tagLt}
           </div>
         </div>
@@ -230,9 +230,9 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
 
       {/* Bottom Floating Feature Card & Controls */}
       <div className="pointer-events-auto max-w-xl w-full mx-auto">
-        <div className="bg-[#0e0e13]/95 backdrop-blur-2xl border border-[#d4af37]/40 rounded-3xl p-5 shadow-[0_15px_50px_rgba(0,0,0,0.85)] relative overflow-hidden">
+        <div className="bg-[#f2eee3]/95 backdrop-blur-2xl border border-[#d4af37]/40 rounded-3xl p-5 shadow-[0_15px_50px_rgba(0,0,0,0.85)] relative overflow-hidden">
           {/* Animated Progress Line */}
-          <div className="absolute top-0 inset-x-0 h-1 bg-stone-800">
+          <div className="absolute top-0 inset-x-0 h-1 bg-stone-300">
             <div
               className="h-full bg-gradient-to-r from-[#d4af37] to-[#f3e5ab] transition-all duration-75"
               style={{ width: `${progress}%` }}
@@ -245,14 +245,14 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
                 <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#d4af37] px-2 py-0.5 rounded bg-[#d4af37]/15 border border-[#d4af37]/30">
                   {currentStep.tagLt}
                 </span>
-                <span className="text-xs font-mono text-stone-400">
+                <span className="text-xs font-mono text-stone-600">
                   {currentStep.featureKey}
                 </span>
               </div>
               <h4 className="text-base sm:text-lg font-serif-luxury font-bold text-white tracking-tight">
                 {currentStep.titleLt}
               </h4>
-              <p className="text-xs text-stone-300 leading-relaxed font-light">
+              <p className="text-xs text-stone-800 leading-relaxed font-light">
                 {currentStep.descriptionLt}
               </p>
             </div>
@@ -262,14 +262,14 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
               <button
                 onClick={handlePrev}
                 title="Ankstesnis žingsnis"
-                className="p-2 rounded-xl bg-stone-900 border border-stone-800 text-stone-300 hover:text-white hover:border-[#d4af37]/40 transition cursor-pointer"
+                className="p-2 rounded-xl bg-stone-200 border border-stone-300 text-stone-800 hover:text-neutral-900 hover:border-[#d4af37]/40 transition cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={handleNext}
                 title="Kitas žingsnis"
-                className="px-3 py-2 rounded-xl bg-[#d4af37] hover:bg-[#e6c258] text-stone-950 font-bold text-xs font-serif-luxury transition flex items-center gap-1.5 cursor-pointer shadow-md"
+                className="px-3 py-2 rounded-xl bg-[#d4af37] hover:bg-[#e6c258] text-[#3d2f08] font-bold text-xs font-serif-luxury transition flex items-center gap-1.5 cursor-pointer shadow-md"
               >
                 <span>{currentStepIndex === steps.length - 1 ? 'Kartoti' : 'Kitas'}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -279,13 +279,13 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
 
           {/* Quick CTA on Final Step */}
           {currentStep.id === 'full' && onAddToCart && (
-            <div className="mt-4 pt-3 border-t border-stone-800/80 flex items-center justify-between gap-3 animate-in fade-in">
-              <div className="text-xs text-stone-300 font-mono">
+            <div className="mt-4 pt-3 border-t border-stone-300/80 flex items-center justify-between gap-3 animate-in fade-in">
+              <div className="text-xs text-stone-800 font-mono">
                 Modelis paruoštas: <strong className="text-white">{product.name} ({customization.size})</strong>
               </div>
               <button
                 onClick={onAddToCart}
-                className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-stone-950 font-bold text-xs font-serif-luxury transition flex items-center gap-1.5 cursor-pointer shadow-lg"
+                className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-stone-100 font-bold text-xs font-serif-luxury transition flex items-center gap-1.5 cursor-pointer shadow-lg"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
                 <span>Įdėti į krepšelį</span>

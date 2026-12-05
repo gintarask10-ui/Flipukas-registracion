@@ -40,7 +40,7 @@ interface LayerManagerProps {
 
 const PRESET_COLORS = [
   '#ffffff',
-  '#18181b',
+  '#e7e5e4',
   '#f59e0b',
   '#d97706',
   '#ef4444',
@@ -434,9 +434,9 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
   const selectedLayer = layers.find((l) => l.id === selectedLayerId) || null;
 
   return (
-    <div className="bg-neutral-900/90 rounded-2xl border border-neutral-800 p-4 sm:p-5 flex flex-col gap-4 shadow-xl">
+    <div className="bg-neutral-200/90 rounded-2xl border border-neutral-300 p-4 sm:p-5 flex flex-col gap-4 shadow-xl">
       {/* Header & Metadata */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-neutral-300">
         <div>
           <div className="flex items-center gap-2">
             <Layers className="w-4 h-4 text-amber-400" />
@@ -445,12 +445,12 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
             </h3>
           </div>
           {/* Metadata Discipline: unboxed typographic stats */}
-          <div className="flex items-center gap-2 text-xs text-neutral-400 mt-1 font-mono">
+          <div className="flex items-center gap-2 text-xs text-neutral-600 mt-1 font-mono">
             <span>{totalLayers} sluoksniai</span>
-            <span aria-hidden="true" className="text-neutral-600">·</span>
+            <span aria-hidden="true" className="text-neutral-500">·</span>
             <span className="text-amber-400">{visibleLayers} matomi</span>
-            <span aria-hidden="true" className="text-neutral-600">·</span>
-            <span className="text-neutral-500">{lockedLayers} užrakinti</span>
+            <span aria-hidden="true" className="text-neutral-500">·</span>
+            <span className="text-neutral-400">{lockedLayers} užrakinti</span>
           </div>
         </div>
 
@@ -459,7 +459,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
           <button
             onClick={() => handleToggleAllVisibility(visibleLayers < totalLayers)}
             title={visibleLayers < totalLayers ? 'Rodyti visus sluoksnius' : 'Paslėpti visus'}
-            className="p-1.5 rounded-lg border border-neutral-800 bg-neutral-950/70 hover:bg-neutral-800 text-neutral-400 hover:text-white text-xs transition flex items-center gap-1"
+            className="p-1.5 rounded-lg border border-neutral-300 bg-neutral-100/70 hover:bg-neutral-300 text-neutral-600 hover:text-neutral-900 text-xs transition flex items-center gap-1"
           >
             {visibleLayers < totalLayers ? (
               <>
@@ -468,7 +468,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
               </>
             ) : (
               <>
-                <EyeOff className="w-3.5 h-3.5 text-neutral-500" />
+                <EyeOff className="w-3.5 h-3.5 text-neutral-400" />
                 <span className="text-[11px] hidden sm:inline">Slėpti visus</span>
               </>
             )}
@@ -477,11 +477,11 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
           <button
             onClick={() => handleToggleAllLock(lockedLayers < totalLayers)}
             title={lockedLayers < totalLayers ? 'Užrakinti visus' : 'Atrakinti visus'}
-            className="p-1.5 rounded-lg border border-neutral-800 bg-neutral-950/70 hover:bg-neutral-800 text-neutral-400 hover:text-white text-xs transition flex items-center gap-1"
+            className="p-1.5 rounded-lg border border-neutral-300 bg-neutral-100/70 hover:bg-neutral-300 text-neutral-600 hover:text-neutral-900 text-xs transition flex items-center gap-1"
           >
             {lockedLayers < totalLayers ? (
               <>
-                <Lock className="w-3.5 h-3.5 text-neutral-400" />
+                <Lock className="w-3.5 h-3.5 text-neutral-600" />
                 <span className="text-[11px] hidden sm:inline">Rakinti</span>
               </>
             ) : (
@@ -496,7 +496,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
           <div className="relative">
             <button
               onClick={() => setIsAddMenuOpen(!isAddMenuOpen)}
-              className="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-950 font-semibold text-xs transition flex items-center gap-1 shadow-sm"
+              className="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-100 font-semibold text-xs transition flex items-center gap-1 shadow-sm"
             >
               <Plus className="w-3.5 h-3.5 stroke-[3]" />
               <span className="text-[11px]">Naujas</span>
@@ -504,31 +504,31 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
             </button>
 
             {isAddMenuOpen && (
-              <div className="absolute right-0 top-full mt-1.5 w-48 bg-neutral-950 border border-neutral-800 rounded-xl shadow-2xl p-1 z-30 flex flex-col gap-0.5">
+              <div className="absolute right-0 top-full mt-1.5 w-48 bg-neutral-100 border border-neutral-300 rounded-xl shadow-2xl p-1 z-30 flex flex-col gap-0.5">
                 <button
                   onClick={() => handleAddNewLayer('text')}
-                  className="px-3 py-2 rounded-lg text-left text-xs text-neutral-300 hover:text-white hover:bg-neutral-800 flex items-center gap-2 transition"
+                  className="px-3 py-2 rounded-lg text-left text-xs text-neutral-800 hover:text-neutral-900 hover:bg-neutral-300 flex items-center gap-2 transition"
                 >
                   <Type className="w-3.5 h-3.5 text-amber-400" />
                   <span>Teksto sluoksnis</span>
                 </button>
                 <button
                   onClick={() => handleAddNewLayer('badge')}
-                  className="px-3 py-2 rounded-lg text-left text-xs text-neutral-300 hover:text-white hover:bg-neutral-800 flex items-center gap-2 transition"
+                  className="px-3 py-2 rounded-lg text-left text-xs text-neutral-800 hover:text-neutral-900 hover:bg-neutral-300 flex items-center gap-2 transition"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                   <span>Emblema / Lipdukas</span>
                 </button>
                 <button
                   onClick={() => handleAddNewLayer('shape')}
-                  className="px-3 py-2 rounded-lg text-left text-xs text-neutral-300 hover:text-white hover:bg-neutral-800 flex items-center gap-2 transition"
+                  className="px-3 py-2 rounded-lg text-left text-xs text-neutral-800 hover:text-neutral-900 hover:bg-neutral-300 flex items-center gap-2 transition"
                 >
                   <Square className="w-3.5 h-3.5 text-amber-400" />
                   <span>Figūra / Skydas</span>
                 </button>
                 <button
                   onClick={() => handleAddNewLayer('pattern')}
-                  className="px-3 py-2 rounded-lg text-left text-xs text-neutral-300 hover:text-white hover:bg-neutral-800 flex items-center gap-2 transition"
+                  className="px-3 py-2 rounded-lg text-left text-xs text-neutral-800 hover:text-neutral-900 hover:bg-neutral-300 flex items-center gap-2 transition"
                 >
                   <Grid className="w-3.5 h-3.5 text-amber-400" />
                   <span>Audinio raštas</span>
@@ -539,7 +539,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                       setIsAddMenuOpen(false);
                       onOpenCanva();
                     }}
-                    className="px-3 py-2 rounded-lg text-left text-xs text-amber-400 hover:bg-amber-400/10 flex items-center gap-2 border-t border-neutral-800 mt-1 transition"
+                    className="px-3 py-2 rounded-lg text-left text-xs text-amber-400 hover:bg-amber-400/10 flex items-center gap-2 border-t border-neutral-300 mt-1 transition"
                   >
                     <Sliders className="w-3.5 h-3.5" />
                     <span>Atidaryti Canva Studiją</span>
@@ -552,7 +552,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
       </div>
 
       {/* Layer Stack Explanation */}
-      <div className="flex items-center justify-between text-[11px] text-neutral-500 font-mono px-1">
+      <div className="flex items-center justify-between text-[11px] text-neutral-400 font-mono px-1">
         <span>VIRŠUTINIS SLUOKSNIS (PRIEKYJE)</span>
         <span>Z-INDEX EILĖ</span>
       </div>
@@ -570,9 +570,9 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
               onClick={() => setSelectedLayerId(layer.id)}
               className={`group rounded-xl border transition-all cursor-pointer ${
                 isSelected
-                  ? 'border-amber-400/80 bg-neutral-950 ring-1 ring-amber-400/20'
-                  : 'border-neutral-800/80 bg-neutral-950/60 hover:border-neutral-700 hover:bg-neutral-950/90'
-              } ${!layer.visible ? 'opacity-60 bg-neutral-950/30' : ''}`}
+                  ? 'border-amber-400/80 bg-neutral-100 ring-1 ring-amber-400/20'
+                  : 'border-neutral-300/80 bg-neutral-100/60 hover:border-neutral-400 hover:bg-neutral-100/90'
+              } ${!layer.visible ? 'opacity-60 bg-neutral-100/30' : ''}`}
             >
               {/* Row Header */}
               <div className="p-3 flex items-center justify-between gap-2.5">
@@ -584,10 +584,10 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                       onClick={(e) => handleMoveUp(index, e)}
                       disabled={isTop || layer.locked}
                       title="Perkelti sluoksnį aukštyn (iškelti į viršų)"
-                      className={`p-1 rounded text-neutral-400 hover:text-white transition ${
+                      className={`p-1 rounded text-neutral-600 hover:text-neutral-900 transition ${
                         isTop || layer.locked
                           ? 'opacity-20 cursor-not-allowed'
-                          : 'hover:bg-neutral-800 text-neutral-300'
+                          : 'hover:bg-neutral-300 text-neutral-800'
                       }`}
                     >
                       <ChevronUp className="w-3.5 h-3.5" />
@@ -596,10 +596,10 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                       onClick={(e) => handleMoveDown(index, e)}
                       disabled={isBottom || layer.locked}
                       title="Perkelti sluoksnį žemyn (nuleisti į apačią)"
-                      className={`p-1 rounded text-neutral-400 hover:text-white transition ${
+                      className={`p-1 rounded text-neutral-600 hover:text-neutral-900 transition ${
                         isBottom || layer.locked
                           ? 'opacity-20 cursor-not-allowed'
-                          : 'hover:bg-neutral-800 text-neutral-300'
+                          : 'hover:bg-neutral-300 text-neutral-800'
                       }`}
                     >
                       <ChevronDown className="w-3.5 h-3.5" />
@@ -615,7 +615,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                         ? 'border-sky-400/40 bg-sky-400/10 text-sky-400'
                         : layer.type === 'badge'
                         ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-400'
-                        : 'border-neutral-700 bg-neutral-900 text-neutral-300'
+                        : 'border-neutral-400 bg-neutral-200 text-neutral-800'
                     }`}
                   >
                     {layer.type === 'pattern' ? (
@@ -634,7 +634,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                     <div className="flex items-center gap-1.5">
                       <span
                         className={`text-xs font-semibold truncate ${
-                          layer.visible ? 'text-neutral-100' : 'text-neutral-500 line-through'
+                          layer.visible ? 'text-neutral-700' : 'text-neutral-400 line-through'
                         }`}
                       >
                         {layer.name}
@@ -643,7 +643,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                         <Lock className="w-3 h-3 text-amber-400 shrink-0" />
                       )}
                     </div>
-                    <div className="text-[10px] text-neutral-500 font-mono truncate">
+                    <div className="text-[10px] text-neutral-400 font-mono truncate">
                       {layer.type === 'pattern'
                         ? `Raštas: ${patternConfig.type !== 'none' ? patternConfig.type : 'Vienspalvis'}`
                         : layer.type === 'text'
@@ -665,7 +665,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                     title={layer.visible ? 'Paslėpti sluoksnį' : 'Rodyti sluoksnį'}
                     className={`p-1.5 rounded-lg border transition ${
                       layer.visible
-                        ? 'border-neutral-700 bg-neutral-900 text-neutral-200 hover:text-white hover:bg-neutral-800'
+                        ? 'border-neutral-400 bg-neutral-200 text-neutral-900 hover:text-neutral-900 hover:bg-neutral-300'
                         : 'border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20'
                     }`}
                   >
@@ -683,7 +683,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                     className={`p-1.5 rounded-lg border transition ${
                       layer.locked
                         ? 'border-amber-400/50 bg-amber-400/10 text-amber-400 hover:bg-amber-400/20'
-                        : 'border-neutral-800 bg-neutral-900/60 text-neutral-400 hover:text-white hover:bg-neutral-800'
+                        : 'border-neutral-300 bg-neutral-200/60 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300'
                     }`}
                   >
                     {layer.locked ? (
@@ -697,7 +697,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                   <button
                     onClick={(e) => handleDuplicateLayer(layer.id, e)}
                     title="Dubliuoti sluoksnį"
-                    className="p-1.5 rounded-lg border border-neutral-800 bg-neutral-900/60 text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
+                    className="p-1.5 rounded-lg border border-neutral-300 bg-neutral-200/60 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition"
                   >
                     <Copy className="w-3.5 h-3.5" />
                   </button>
@@ -709,8 +709,8 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                     title={layer.locked ? 'Sluoksnis užrakintas' : 'Ištrinti sluoksnį'}
                     className={`p-1.5 rounded-lg border transition ${
                       layer.locked || layers.length <= 1
-                        ? 'border-transparent text-neutral-600 opacity-40 cursor-not-allowed'
-                        : 'border-neutral-800 bg-neutral-900/60 text-neutral-400 hover:text-red-400 hover:border-red-900/40 hover:bg-red-950/20'
+                        ? 'border-transparent text-neutral-500 opacity-40 cursor-not-allowed'
+                        : 'border-neutral-300 bg-neutral-200/60 text-neutral-600 hover:text-red-400 hover:border-red-900/40 hover:bg-red-950/20'
                     }`}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -721,7 +721,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
               {/* Inline Quick Editor Card for selected layer */}
               {isSelected && (
                 <div
-                  className="px-3 pb-3 pt-2 border-t border-neutral-800/80 bg-neutral-900/40 flex flex-col gap-3"
+                  className="px-3 pb-3 pt-2 border-t border-neutral-300/80 bg-neutral-200/40 flex flex-col gap-3"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {layer.locked && (
@@ -733,7 +733,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
 
                   {/* Opacity slider */}
                   <div className="flex items-center justify-between gap-3 text-xs">
-                    <span className="text-neutral-400">Nepermatomumas (Opacity):</span>
+                    <span className="text-neutral-600">Nepermatomumas (Opacity):</span>
                     <div className="flex items-center gap-2">
                       <input
                         type="range"
@@ -758,9 +758,9 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
 
                   {/* Text Layer specific controls */}
                   {layer.type === 'text' && layer.element && (
-                    <div className="flex flex-col gap-2.5 pt-2 border-t border-neutral-800/60">
+                    <div className="flex flex-col gap-2.5 pt-2 border-t border-neutral-300/60">
                       <div>
-                        <label className="text-[11px] text-neutral-400 mb-1 block">Teksto reikšmė:</label>
+                        <label className="text-[11px] text-neutral-600 mb-1 block">Teksto reikšmė:</label>
                         <input
                           type="text"
                           value={layer.element.text || ''}
@@ -776,13 +776,13 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                               `Pakeistas tekstas į "${newText}"`
                             );
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-neutral-950 border border-neutral-800 text-xs text-white focus:outline-none focus:border-amber-400 disabled:opacity-40"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-neutral-100 border border-neutral-300 text-xs text-white focus:outline-none focus:border-amber-400 disabled:opacity-40"
                         />
                       </div>
 
                       {/* Font selector */}
                       <div className="flex items-center justify-between gap-3 text-xs">
-                        <span className="text-neutral-400">Šriftas:</span>
+                        <span className="text-neutral-600">Šriftas:</span>
                         <select
                           value={layer.element.fontFamily || 'Outfit'}
                           disabled={layer.locked}
@@ -796,7 +796,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                               `Pakeistas šriftas į ${font}`
                             );
                           }}
-                          className="px-2 py-1 rounded bg-neutral-950 border border-neutral-800 text-xs text-white focus:outline-none focus:border-amber-400 disabled:opacity-40"
+                          className="px-2 py-1 rounded bg-neutral-100 border border-neutral-300 text-xs text-white focus:outline-none focus:border-amber-400 disabled:opacity-40"
                         >
                           {FONTS.map((f) => (
                             <option key={f.id} value={f.id}>
@@ -808,7 +808,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
 
                       {/* Text Color Swatches */}
                       <div className="flex items-center justify-between gap-3 text-xs">
-                        <span className="text-neutral-400">Teksto spalva:</span>
+                        <span className="text-neutral-600">Teksto spalva:</span>
                         <div className="flex items-center gap-1.5">
                           {PRESET_COLORS.slice(0, 6).map((c) => (
                             <button
@@ -826,7 +826,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                               className={`w-5 h-5 rounded-full border transition ${
                                 layer.element?.fill === c
                                   ? 'scale-125 border-amber-400 ring-2 ring-amber-400/30'
-                                  : 'border-neutral-700 hover:scale-110'
+                                  : 'border-neutral-400 hover:scale-110'
                               } disabled:opacity-40`}
                               style={{ backgroundColor: c }}
                             />
@@ -838,10 +838,10 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
 
                   {/* Badge or Shape Layer specific controls */}
                   {(layer.type === 'badge' || layer.type === 'shape') && layer.element && (
-                    <div className="flex flex-col gap-2.5 pt-2 border-t border-neutral-800/60">
+                    <div className="flex flex-col gap-2.5 pt-2 border-t border-neutral-300/60">
                       {/* Fill color swatches */}
                       <div className="flex items-center justify-between gap-3 text-xs">
-                        <span className="text-neutral-400">Užpildo spalva:</span>
+                        <span className="text-neutral-600">Užpildo spalva:</span>
                         <div className="flex items-center gap-1.5">
                           {PRESET_COLORS.slice(0, 6).map((c) => (
                             <button
@@ -859,7 +859,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                               className={`w-5 h-5 rounded-full border transition ${
                                 layer.element?.fill === c
                                   ? 'scale-125 border-amber-400 ring-2 ring-amber-400/30'
-                                  : 'border-neutral-700 hover:scale-110'
+                                  : 'border-neutral-400 hover:scale-110'
                               } disabled:opacity-40`}
                               style={{ backgroundColor: c }}
                             />
@@ -869,7 +869,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
 
                       {/* Scale / Width Slider */}
                       <div className="flex items-center justify-between gap-3 text-xs">
-                        <span className="text-neutral-400">Dydis (Mastelis):</span>
+                        <span className="text-neutral-600">Dydis (Mastelis):</span>
                         <div className="flex items-center gap-2">
                           <input
                             type="range"
@@ -901,8 +901,8 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
 
                   {/* Pattern Layer specific controls */}
                   {layer.type === 'pattern' && (
-                    <div className="flex flex-col gap-2.5 pt-2 border-t border-neutral-800/60">
-                      <span className="text-[11px] text-neutral-400">Rašto tipas:</span>
+                    <div className="flex flex-col gap-2.5 pt-2 border-t border-neutral-300/60">
+                      <span className="text-[11px] text-neutral-600">Rašto tipas:</span>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                         {PATTERN_OPTIONS.map((p) => {
                           const isSel = patternConfig.type === p.id;
@@ -925,7 +925,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                               className={`p-2 rounded-lg border text-left text-xs transition flex items-center gap-1.5 ${
                                 isSel
                                   ? 'border-amber-400 bg-amber-400/10 text-white'
-                                  : 'border-neutral-800 bg-neutral-950 text-neutral-400 hover:text-white'
+                                  : 'border-neutral-300 bg-neutral-100 text-neutral-600 hover:text-neutral-900'
                               } disabled:opacity-40`}
                             >
                               <span>{p.icon}</span>
@@ -937,7 +937,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
 
                       {/* Pattern scale */}
                       <div className="flex items-center justify-between gap-3 text-xs pt-1">
-                        <span className="text-neutral-400">Rašto tankis (Scale):</span>
+                        <span className="text-neutral-600">Rašto tankis (Scale):</span>
                         <div className="flex items-center gap-2">
                           <input
                             type="range"
@@ -960,20 +960,20 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                   )}
 
                   {/* Direct layer reorder shortcuts */}
-                  <div className="flex items-center justify-between pt-2 border-t border-neutral-800/60 text-[11px] text-neutral-400">
+                  <div className="flex items-center justify-between pt-2 border-t border-neutral-300/60 text-[11px] text-neutral-600">
                     <span>Greitas z-index perkėlimas:</span>
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={(e) => handleMoveToTop(index, e)}
                         disabled={isTop || layer.locked}
-                        className="px-2 py-0.5 rounded bg-neutral-950 border border-neutral-800 hover:bg-neutral-800 text-neutral-300 disabled:opacity-30 disabled:cursor-not-allowed text-[10px] font-mono"
+                        className="px-2 py-0.5 rounded bg-neutral-100 border border-neutral-300 hover:bg-neutral-300 text-neutral-800 disabled:opacity-30 disabled:cursor-not-allowed text-[10px] font-mono"
                       >
                         Į patį viršų
                       </button>
                       <button
                         onClick={(e) => handleMoveToBottom(index, e)}
                         disabled={isBottom || layer.locked}
-                        className="px-2 py-0.5 rounded bg-neutral-950 border border-neutral-800 hover:bg-neutral-800 text-neutral-300 disabled:opacity-30 disabled:cursor-not-allowed text-[10px] font-mono"
+                        className="px-2 py-0.5 rounded bg-neutral-100 border border-neutral-300 hover:bg-neutral-300 text-neutral-800 disabled:opacity-30 disabled:cursor-not-allowed text-[10px] font-mono"
                       >
                         Į patį dugną
                       </button>
@@ -987,7 +987,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
       </div>
 
       {/* Footer Info & Canva quick jump */}
-      <div className="pt-2 border-t border-neutral-800 flex items-center justify-between text-xs text-neutral-500">
+      <div className="pt-2 border-t border-neutral-300 flex items-center justify-between text-xs text-neutral-400">
         <span className="text-[11px]">
           Sluoksniai atvaizduojami tiesiogiai ant 3D modelio tekstūros
         </span>

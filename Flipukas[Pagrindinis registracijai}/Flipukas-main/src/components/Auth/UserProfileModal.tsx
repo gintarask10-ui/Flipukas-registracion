@@ -169,18 +169,18 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
   const renderGallerySection = () => (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-stone-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-stone-300">
         <div>
           <div className="flex items-center gap-2">
             <h4 className="font-serif-luxury font-bold text-lg text-white flex items-center gap-2">
               <Layers className="w-4 h-4 text-[#d4af37]" />
               <span>Mano 3D Drabužių Galerija</span>
             </h4>
-            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-stone-900 text-[#f5e6b8] border border-stone-800">
+            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-stone-200 text-[#8a6d1c] border border-stone-300">
               {wishlistItems.length} modeliai
             </span>
           </div>
-          <p className="text-xs text-stone-300 mt-0.5">
+          <p className="text-xs text-stone-800 mt-0.5">
             Tavo sukurtos ir išsaugotos 3D konfigūracijos su aukštos raiškos peržiūros kadrais
           </p>
         </div>
@@ -192,7 +192,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               type="button"
               onClick={handleExportPdf}
               disabled={isExportingPdf}
-              className="px-4 py-2 rounded-xl border border-[#d4af37]/50 bg-[#d4af37]/10 hover:bg-[#d4af37]/20 text-[#f5e6b8] text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
+              className="px-4 py-2 rounded-xl border border-[#d4af37]/50 bg-[#d4af37]/10 hover:bg-[#d4af37]/20 text-[#8a6d1c] text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
               title="Atsisiųsti PDF suvestinę dalinimuisi su stilistu ar draugais"
             >
               <FileDown className="w-4 h-4 text-[#d4af37]" />
@@ -211,19 +211,19 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
       )}
 
       {wishlistItems.length === 0 ? (
-        <div className="py-14 rounded-3xl border border-stone-800 bg-[#0e0e13]/80 text-center flex flex-col items-center justify-center p-6">
-          <div className="w-14 h-14 rounded-2xl bg-stone-900 border border-stone-800 flex items-center justify-center text-stone-500 mb-3 shadow-inner">
+        <div className="py-14 rounded-3xl border border-stone-300 bg-[#f2eee3]/80 text-center flex flex-col items-center justify-center p-6">
+          <div className="w-14 h-14 rounded-2xl bg-stone-200 border border-stone-300 flex items-center justify-center text-stone-600 mb-3 shadow-inner">
             <Layers className="w-6 h-6 text-[#d4af37]" />
           </div>
           <h5 className="font-serif-luxury font-bold text-base text-white mb-1">
             Galerijoje dar nėra išsaugotų modelių
           </h5>
-          <p className="text-xs text-stone-400 max-w-sm mb-5 leading-relaxed">
+          <p className="text-xs text-stone-600 max-w-sm mb-5 leading-relaxed">
             Sukurk savo drabužį 3D laboratorijoje ir spustelk „Į Wishlist“ – jis automatiškai atsiras čia bei padidins tavo Stiliaus Pasiekimų lygį!
           </p>
           <button
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl luxury-button-gold text-stone-950 font-bold text-xs transition cursor-pointer shadow-lg"
+            className="px-5 py-2.5 rounded-xl luxury-button-gold text-stone-100 font-bold text-xs transition cursor-pointer shadow-lg"
           >
             Grįžti į 3D Laboratoriją
           </button>
@@ -233,11 +233,11 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
           {wishlistItems.map((item) => (
             <div
               key={item.id}
-              className="rounded-2xl border border-stone-800/90 bg-[#121217]/90 hover:border-[#d4af37]/40 overflow-hidden flex flex-col justify-between group transition-all duration-300 shadow-md hover:shadow-xl"
+              className="rounded-2xl border border-stone-300/90 bg-[#121217]/90 hover:border-[#d4af37]/40 overflow-hidden flex flex-col justify-between group transition-all duration-300 shadow-md hover:shadow-xl"
             >
               {/* 3D Garment Thumbnail Snapshot */}
               <div
-                className="relative h-44 overflow-hidden flex items-center justify-center p-3 border-b border-stone-800/80 bg-stone-950/60"
+                className="relative h-44 overflow-hidden flex items-center justify-center p-3 border-b border-stone-300/80 bg-stone-100/60"
                 style={{ backgroundColor: `${item.customization.primaryColor}18` }}
               >
                 {item.snapshotUrl ? (
@@ -260,13 +260,13 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
                 {/* Badge tags */}
                 <div className="absolute top-2 left-2">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-black/85 text-[#f5e6b8] border border-[#d4af37]/30 backdrop-blur-md">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-black/85 text-[#8a6d1c] border border-[#d4af37]/30 backdrop-blur-md">
                     {item.fabric.nameLt}
                   </span>
                 </div>
 
                 <div className="absolute top-2 right-2">
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-black/85 text-white border border-stone-700">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-black/85 text-white border border-stone-400">
                     {item.customization.size}
                   </span>
                 </div>
@@ -278,23 +278,23 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   <h5 className="font-serif-luxury font-bold text-sm text-white truncate">
                     {item.title}
                   </h5>
-                  <div className="flex items-center justify-between text-xs text-stone-300 mt-0.5">
+                  <div className="flex items-center justify-between text-xs text-stone-800 mt-0.5">
                     <span>{item.product.name}</span>
-                    <span className="font-mono font-bold text-[#f5e6b8] tabular-nums">
+                    <span className="font-mono font-bold text-[#8a6d1c] tabular-nums">
                       {item.price.toFixed(2)} €
                     </span>
                   </div>
                 </div>
 
                 {/* Quick Actions Row */}
-                <div className="grid grid-cols-3 gap-1.5 pt-2.5 border-t border-stone-800/80">
+                <div className="grid grid-cols-3 gap-1.5 pt-2.5 border-t border-stone-300/80">
                   <button
                     onClick={() => {
                       onLoadInLab(item);
                       onClose();
                     }}
                     title="Užkrauti į 3D laboratoriją"
-                    className="py-1.5 px-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-200 hover:text-white border border-stone-700/80 text-[11px] font-medium transition flex items-center justify-center gap-1 cursor-pointer"
+                    className="py-1.5 px-2 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-900 hover:text-neutral-900 border border-stone-400/80 text-[11px] font-medium transition flex items-center justify-center gap-1 cursor-pointer"
                   >
                     <Eye className="w-3 h-3 text-[#d4af37]" />
                     <span>3D Lab</span>
@@ -306,7 +306,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                       onClose();
                     }}
                     title="Pirkti"
-                    className="py-1.5 px-2 rounded-lg bg-[#d4af37] hover:bg-[#e6ca85] text-stone-950 text-[11px] font-bold transition flex items-center justify-center gap-1 cursor-pointer shadow-sm"
+                    className="py-1.5 px-2 rounded-lg bg-[#d4af37] hover:bg-[#e6ca85] text-[#3d2f08] text-[11px] font-bold transition flex items-center justify-center gap-1 cursor-pointer shadow-sm"
                   >
                     <ShoppingBag className="w-3 h-3" />
                     <span>Pirkti</span>
@@ -315,7 +315,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   <button
                     onClick={() => onRemoveWishlistItem(item.id)}
                     title="Ištrinti iš galerijos"
-                    className="py-1.5 px-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-rose-400 border border-stone-800 text-[11px] transition flex items-center justify-center gap-1 cursor-pointer"
+                    className="py-1.5 px-2 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-600 hover:text-rose-400 border border-stone-300 text-[11px] transition flex items-center justify-center gap-1 cursor-pointer"
                   >
                     <Trash2 className="w-3 h-3" />
                   </button>
@@ -333,13 +333,13 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-neutral-950/85 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-neutral-100/85 backdrop-blur-md transition-opacity"
       />
 
       {/* Luxury Modal Container */}
-      <div className="relative w-full max-w-4xl bg-gradient-to-br from-[#15151c] via-[#101015] to-[#0b0b0f] border border-[#d4af37]/30 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-4xl bg-gradient-to-br from-[#ffffff] via-[#f0ece1] to-[#f6f3ea] border border-[#d4af37]/30 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-stone-800 flex items-center justify-between gap-4 bg-black/40">
+        <div className="px-6 py-5 border-b border-stone-300 flex items-center justify-between gap-4 bg-black/40">
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#d4af37]/20 to-amber-700/20 border border-[#d4af37]/40 flex items-center justify-center text-[#d4af37] shadow-inner">
               <Crown className="w-5 h-5 text-[#d4af37]" />
@@ -366,16 +366,16 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             {currentUser && (
               <button
                 onClick={handleLogout}
-                className="px-3 py-1.5 rounded-xl border border-stone-800 bg-stone-900 hover:bg-stone-800 text-stone-300 hover:text-white text-xs font-medium transition flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl border border-stone-300 bg-stone-200 hover:bg-stone-300 text-stone-800 hover:text-neutral-900 text-xs font-medium transition flex items-center gap-1.5 cursor-pointer"
                 title="Atsijungti"
               >
-                <LogOut className="w-3.5 h-3.5 text-stone-400" />
+                <LogOut className="w-3.5 h-3.5 text-stone-600" />
                 <span className="hidden sm:inline">Atsijungti</span>
               </button>
             )}
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-stone-400 hover:text-white hover:bg-stone-800 transition"
+              className="p-2 rounded-xl text-stone-600 hover:text-neutral-900 hover:bg-stone-300 transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -383,14 +383,14 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
         </div>
 
         {/* Luxury Tab Navigation Strip */}
-        <div className="flex border-b border-stone-800 bg-black/50 px-6 gap-2 overflow-x-auto">
+        <div className="flex border-b border-stone-300 bg-black/50 px-6 gap-2 overflow-x-auto">
           <button
             type="button"
             onClick={() => setActiveTab('milestones')}
             className={`py-3.5 px-3.5 text-xs font-semibold border-b-2 transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === 'milestones'
-                ? 'border-[#d4af37] text-[#f5e6b8]'
-                : 'border-transparent text-stone-400 hover:text-stone-200'
+                ? 'border-[#d4af37] text-[#8a6d1c]'
+                : 'border-transparent text-stone-600 hover:text-stone-900'
             }`}
           >
             <Award className="w-4 h-4 text-[#d4af37]" />
@@ -402,8 +402,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             onClick={() => setActiveTab('wishlist')}
             className={`py-3.5 px-3.5 text-xs font-semibold border-b-2 transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === 'wishlist'
-                ? 'border-[#d4af37] text-[#f5e6b8]'
-                : 'border-transparent text-stone-400 hover:text-stone-200'
+                ? 'border-[#d4af37] text-[#8a6d1c]'
+                : 'border-transparent text-stone-600 hover:text-stone-900'
             }`}
           >
             <Heart className="w-4 h-4 text-rose-400" />
@@ -415,8 +415,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             onClick={() => setActiveTab('loyalty')}
             className={`py-3.5 px-3.5 text-xs font-semibold border-b-2 transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === 'loyalty'
-                ? 'border-[#d4af37] text-[#f5e6b8]'
-                : 'border-transparent text-stone-400 hover:text-stone-200'
+                ? 'border-[#d4af37] text-[#8a6d1c]'
+                : 'border-transparent text-stone-600 hover:text-stone-900'
             }`}
           >
             <Sparkles className="w-4 h-4 text-[#d4af37]" />
@@ -429,8 +429,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               onClick={() => setActiveTab('auth')}
               className={`py-3.5 px-3.5 text-xs font-semibold border-b-2 transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
                 activeTab === 'auth'
-                  ? 'border-[#d4af37] text-[#f5e6b8]'
-                  : 'border-transparent text-stone-400 hover:text-stone-200'
+                  ? 'border-[#d4af37] text-[#8a6d1c]'
+                  : 'border-transparent text-stone-600 hover:text-stone-900'
               }`}
             >
               <UserIcon className="w-4 h-4" />
@@ -456,12 +456,12 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
           ) : activeTab === 'wishlist' ? (
             <div className="flex flex-col gap-5">
               {!currentUser && (
-                <div className="p-3.5 rounded-2xl bg-black/40 border border-stone-800 text-xs text-stone-300 flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-black/40 border border-stone-300 text-xs text-stone-800 flex items-center justify-between">
                   <span>Svečio režimas: išsaugoti modeliai pasiekiami šiame įrenginyje.</span>
                   <button
                     type="button"
                     onClick={() => setActiveTab('auth')}
-                    className="px-3.5 py-1.5 luxury-button-gold text-stone-950 font-bold rounded-lg text-xs cursor-pointer"
+                    className="px-3.5 py-1.5 luxury-button-gold text-stone-100 font-bold rounded-lg text-xs cursor-pointer"
                   >
                     Sinchronizuoti į Debesį
                   </button>
@@ -472,12 +472,12 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
           ) : activeTab === 'loyalty' ? (
             <div className="flex flex-col gap-5">
               {!currentUser && (
-                <div className="p-3.5 rounded-2xl bg-[#d4af37]/10 border border-[#d4af37]/25 text-xs text-[#f5e6b8] flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-[#d4af37]/10 border border-[#d4af37]/25 text-xs text-[#8a6d1c] flex items-center justify-between">
                   <span>Prisijunkite prie paskyros, kad lojalumo taškai ir išlaidų statusas būtų sinchronizuojami visuose įrenginiuose!</span>
                   <button
                     type="button"
                     onClick={() => setActiveTab('auth')}
-                    className="px-3.5 py-1.5 luxury-button-gold text-stone-950 font-bold rounded-lg text-xs cursor-pointer"
+                    className="px-3.5 py-1.5 luxury-button-gold text-stone-100 font-bold rounded-lg text-xs cursor-pointer"
                   >
                     Prisijungti
                   </button>
@@ -504,7 +504,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 <h4 className="text-2xl font-serif-luxury font-bold text-white">
                   {authMode === 'login' ? 'Prisijungti prie Flipukas Atelier' : 'Sukurti naują paskyrą'}
                 </h4>
-                <p className="text-xs text-stone-300 mt-1">
+                <p className="text-xs text-stone-800 mt-1">
                   Išsaugok savo individualius 3D kirpimus, pelnyk virtualius ženklelius ir nuolaidas.
                 </p>
               </div>
@@ -514,7 +514,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 type="button"
                 onClick={handleGoogleSignIn}
                 disabled={isLoading}
-                className="w-full py-3 px-4 rounded-xl border border-stone-700 bg-stone-900 hover:bg-stone-800 text-white font-medium text-xs transition flex items-center justify-center gap-2.5 cursor-pointer shadow-sm active:scale-98"
+                className="w-full py-3 px-4 rounded-xl border border-stone-400 bg-stone-200 hover:bg-stone-300 text-white font-medium text-xs transition flex items-center justify-center gap-2.5 cursor-pointer shadow-sm active:scale-98"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24">
                   <path
@@ -542,59 +542,59 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 type="button"
                 onClick={handleDemoSignIn}
                 disabled={isLoading}
-                className="w-full py-2.5 px-4 rounded-xl border border-[#d4af37]/40 bg-[#d4af37]/10 hover:bg-[#d4af37]/20 text-[#f5e6b8] font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-98"
+                className="w-full py-2.5 px-4 rounded-xl border border-[#d4af37]/40 bg-[#d4af37]/10 hover:bg-[#d4af37]/20 text-[#8a6d1c] font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-98"
               >
                 <Sparkles className="w-4 h-4 text-[#d4af37]" />
                 <span>Greitas demonstracinis prisijungimas (1 paspaudimu)</span>
               </button>
 
               <div className="flex items-center gap-3">
-                <div className="flex-1 h-px bg-stone-800" />
-                <span className="text-[11px] font-mono text-stone-500 uppercase">arba el. paštu</span>
-                <div className="flex-1 h-px bg-stone-800" />
+                <div className="flex-1 h-px bg-stone-300" />
+                <span className="text-[11px] font-mono text-stone-600 uppercase">arba el. paštu</span>
+                <div className="flex-1 h-px bg-stone-300" />
               </div>
 
               <form onSubmit={handleLoginSubmit} className="flex flex-col gap-3.5">
                 {authMode === 'register' && (
                   <div>
-                    <label className="text-xs text-stone-300 block mb-1">Vardas:</label>
+                    <label className="text-xs text-stone-800 block mb-1">Vardas:</label>
                     <input
                       type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="pvz. Jonas Kazlauskas"
-                      className="w-full bg-black/60 text-xs text-stone-100 px-3.5 py-2.5 rounded-xl border border-stone-800 focus:outline-none focus:border-[#d4af37]"
+                      className="w-full bg-black/60 text-xs text-stone-700 px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-[#d4af37]"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label className="text-xs text-stone-300 block mb-1">El. paštas:</label>
+                  <label className="text-xs text-stone-800 block mb-1">El. paštas:</label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Mail className="w-4 h-4 text-stone-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="tavo.pastas@pavyzdys.lt"
-                      className="w-full bg-black/60 text-xs text-stone-100 pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-800 focus:outline-none focus:border-[#d4af37]"
+                      className="w-full bg-black/60 text-xs text-stone-700 pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-[#d4af37]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-xs text-stone-300 block mb-1">Slaptažodis:</label>
+                  <label className="text-xs text-stone-800 block mb-1">Slaptažodis:</label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Lock className="w-4 h-4 text-stone-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="password"
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-black/60 text-xs text-stone-100 pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-800 focus:outline-none focus:border-[#d4af37]"
+                      className="w-full bg-black/60 text-xs text-stone-700 pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:border-[#d4af37]"
                     />
                   </div>
                 </div>
@@ -608,7 +608,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-3 px-4 rounded-xl font-bold text-xs luxury-button-gold text-stone-950 transition flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-98 mt-2"
+                  className="w-full py-3 px-4 rounded-xl font-bold text-xs luxury-button-gold text-stone-100 transition flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-98 mt-2"
                 >
                   <span>{authMode === 'login' ? 'Prisijungti' : 'Sukurti paskyrą'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -618,7 +618,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}
-                    className="text-xs text-stone-400 hover:text-[#d4af37] transition"
+                    className="text-xs text-stone-600 hover:text-[#d4af37] transition"
                   >
                     {authMode === 'login'
                       ? 'Neturi paskyros? Užsiregistruok čia'
@@ -631,7 +631,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-stone-800 bg-black/40 flex items-center justify-between text-xs text-stone-400">
+        <div className="px-6 py-4 border-t border-stone-300 bg-black/40 flex items-center justify-between text-xs text-stone-600">
           <span>
             {currentUser
               ? 'Prisijungta prie Flipukas Atelier • Multi-Device Debesis'
@@ -639,7 +639,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
           </span>
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-200 font-medium transition cursor-pointer border border-stone-800"
+            className="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-900 font-medium transition cursor-pointer border border-stone-300"
           >
             Uždaryti
           </button>

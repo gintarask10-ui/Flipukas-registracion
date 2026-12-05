@@ -192,7 +192,7 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
     ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
     ctx.strokeRect(16, height - 42, 130, 26);
 
-    ctx.fillStyle = '#f5e6b8';
+    ctx.fillStyle = '#8a6d1c';
     ctx.font = '10px "Space Mono", monospace';
     ctx.fillText(`Scale: ${(500 / zoomLevel).toFixed(0)} µm`, 24, height - 25);
   }, [isOpen, fabric, zoomLevel, lightAngle, showGridOverlay]);
@@ -213,13 +213,13 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-neutral-950/85 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-neutral-100/85 backdrop-blur-md transition-opacity"
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-4xl bg-gradient-to-br from-[#15151c] via-[#101015] to-[#0c0c10] border border-[#d4af37]/30 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-4xl bg-gradient-to-br from-[#ffffff] via-[#f0ece1] to-[#faf8f3] border border-[#d4af37]/30 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-stone-800 flex items-center justify-between gap-4 bg-black/40">
+        <div className="px-6 py-5 border-b border-stone-300 flex items-center justify-between gap-4 bg-black/40">
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-2xl bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center text-[#d4af37] shadow-inner">
               <Sparkles className="w-5 h-5" />
@@ -229,7 +229,7 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
                 <span className="text-[10px] font-mono tracking-widest uppercase text-[#d4af37] font-semibold">
                   2D Makro Pynimo Inspektorius
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-stone-900 text-stone-300 border border-stone-800">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-stone-200 text-stone-800 border border-stone-300">
                   {fabric.gsm} GSM
                 </span>
               </div>
@@ -241,7 +241,7 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-stone-400 hover:text-white hover:bg-stone-800 transition"
+            className="p-2 rounded-xl text-stone-600 hover:text-neutral-900 hover:bg-stone-300 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -251,7 +251,7 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
         <div className="flex-1 overflow-y-auto p-6 flex flex-col lg:flex-row gap-6">
           {/* Left Column: Interactive 2D Canvas Macro Viewport */}
           <div className="flex-1 flex flex-col gap-4">
-            <div className="relative rounded-2xl overflow-hidden border border-stone-800 bg-black/60 shadow-inner group">
+            <div className="relative rounded-2xl overflow-hidden border border-stone-300 bg-black/60 shadow-inner group">
               <canvas
                 ref={canvasRef}
                 width={560}
@@ -260,23 +260,23 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
               />
 
               {/* Floating zoom indicator tag */}
-              <div className="absolute top-4 left-4 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-stone-800 text-[11px] font-mono text-[#f5e6b8] flex items-center gap-1.5 shadow-md">
+              <div className="absolute top-4 left-4 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-stone-300 text-[11px] font-mono text-[#8a6d1c] flex items-center gap-1.5 shadow-md">
                 <ZoomIn className="w-3.5 h-3.5 text-[#d4af37]" />
                 <span>{zoomLevel.toFixed(1)}x Makro Didinimas</span>
               </div>
 
               {/* Light angle tag */}
-              <div className="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-stone-800 text-[11px] font-mono text-stone-300 flex items-center gap-1.5 shadow-md">
+              <div className="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-stone-300 text-[11px] font-mono text-stone-800 flex items-center gap-1.5 shadow-md">
                 <Sun className="w-3.5 h-3.5 text-amber-400" />
                 <span>Šviesos Kampas: {lightAngle}°</span>
               </div>
             </div>
 
             {/* Microscopic Interactive Inspection Controls */}
-            <div className="p-4 rounded-2xl bg-black/40 border border-stone-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-4 rounded-2xl bg-black/40 border border-stone-300/80 flex flex-col sm:flex-row items-center justify-between gap-4">
               {/* Zoom Slider */}
               <div className="w-full sm:w-1/2 flex items-center gap-2.5">
-                <ZoomOut className="w-4 h-4 text-stone-400 shrink-0" />
+                <ZoomOut className="w-4 h-4 text-stone-600 shrink-0" />
                 <input
                   type="range"
                   min="1"
@@ -292,7 +292,7 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
               {/* Light Angle Slider */}
               <div className="w-full sm:w-1/2 flex items-center gap-2.5">
                 <Sun className="w-4 h-4 text-amber-400 shrink-0" />
-                <span className="text-[11px] font-mono text-stone-400 whitespace-nowrap">Šviesa:</span>
+                <span className="text-[11px] font-mono text-stone-600 whitespace-nowrap">Šviesa:</span>
                 <input
                   type="range"
                   min="0"
@@ -310,8 +310,8 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
                 onClick={() => setShowGridOverlay(!showGridOverlay)}
                 className={`px-3 py-1.5 rounded-xl border text-xs font-mono transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                   showGridOverlay
-                    ? 'bg-[#d4af37]/20 border-[#d4af37]/40 text-[#f5e6b8]'
-                    : 'bg-stone-900 border-stone-800 text-stone-400 hover:text-white'
+                    ? 'bg-[#d4af37]/20 border-[#d4af37]/40 text-[#8a6d1c]'
+                    : 'bg-stone-200 border-stone-300 text-stone-600 hover:text-neutral-900'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -321,7 +321,7 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
           </div>
 
           {/* Right Column: Physical Specs & Physical Weight Indicator */}
-          <div className="w-full lg:w-80 flex flex-col justify-between gap-5 bg-black/30 p-5 rounded-2xl border border-stone-800/80">
+          <div className="w-full lg:w-80 flex flex-col justify-between gap-5 bg-black/30 p-5 rounded-2xl border border-stone-300/80">
             <div className="space-y-4">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#d4af37] font-semibold">
@@ -330,29 +330,29 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
                 <h4 className="font-serif-luxury font-bold text-lg text-white mt-0.5">
                   Audinio Savybių Suvestinė
                 </h4>
-                <p className="text-xs text-stone-300 mt-1 leading-relaxed">
+                <p className="text-xs text-stone-800 mt-1 leading-relaxed">
                   {fabric.description}
                 </p>
               </div>
 
               {/* Physical Weight Indicator */}
-              <div className="p-3.5 rounded-xl bg-gradient-to-br from-stone-900 to-black border border-[#d4af37]/30 shadow-sm">
+              <div className="p-3.5 rounded-xl bg-gradient-to-br from-stone-200 to-black border border-[#d4af37]/30 shadow-sm">
                 <div className="flex items-center justify-between text-xs mb-1.5">
-                  <span className="text-stone-300 flex items-center gap-1.5 font-medium">
+                  <span className="text-stone-800 flex items-center gap-1.5 font-medium">
                     <Scale className="w-4 h-4 text-[#d4af37]" />
                     <span>Fizinis Svoris (Physical Weight)</span>
                   </span>
-                  <span className="font-mono font-bold text-[#f5e6b8] tabular-nums">
+                  <span className="font-mono font-bold text-[#8a6d1c] tabular-nums">
                     {fabricGsm} g/m²
                   </span>
                 </div>
-                <div className="w-full h-1.5 bg-stone-950 rounded-full overflow-hidden border border-stone-800">
+                <div className="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden border border-stone-300">
                   <div
                     className="h-full bg-gradient-to-r from-amber-600 via-[#d4af37] to-amber-300"
                     style={{ width: `${Math.min(100, (fabricGsm / 500) * 100)}%` }}
                   />
                 </div>
-                <div className="flex justify-between items-center text-[10px] font-mono text-stone-400 mt-1.5">
+                <div className="flex justify-between items-center text-[10px] font-mono text-stone-600 mt-1.5">
                   <span>Numatomas drabužio svoris:</span>
                   <span className="text-white font-bold">~{garmentApproxWeightGrams} g</span>
                 </div>
@@ -360,27 +360,27 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
 
               {/* Quantitative Material Properties */}
               <div className="space-y-2 text-xs">
-                <div className="flex justify-between p-2 rounded-lg bg-stone-900/50 border border-stone-800/60">
-                  <span className="text-stone-400">Sudėtis:</span>
-                  <span className="text-stone-200 font-medium text-right text-[11px] max-w-[170px] truncate">
+                <div className="flex justify-between p-2 rounded-lg bg-stone-200/50 border border-stone-300/60">
+                  <span className="text-stone-600">Sudėtis:</span>
+                  <span className="text-stone-900 font-medium text-right text-[11px] max-w-[170px] truncate">
                     {fabric.composition || '100% Natūralus pluoštas'}
                   </span>
                 </div>
-                <div className="flex justify-between p-2 rounded-lg bg-stone-900/50 border border-stone-800/60">
-                  <span className="text-stone-400">Pynimo tipas:</span>
-                  <span className="text-[#f5e6b8] font-mono uppercase text-[11px]">
+                <div className="flex justify-between p-2 rounded-lg bg-stone-200/50 border border-stone-300/60">
+                  <span className="text-stone-600">Pynimo tipas:</span>
+                  <span className="text-[#8a6d1c] font-mono uppercase text-[11px]">
                     {fabric.textureType} weave
                   </span>
                 </div>
-                <div className="flex justify-between p-2 rounded-lg bg-stone-900/50 border border-stone-800/60">
-                  <span className="text-stone-400">Paviršiaus šiurkštumas:</span>
-                  <span className="text-stone-200 font-mono">
+                <div className="flex justify-between p-2 rounded-lg bg-stone-200/50 border border-stone-300/60">
+                  <span className="text-stone-600">Paviršiaus šiurkštumas:</span>
+                  <span className="text-stone-900 font-mono">
                     {Math.round(fabric.roughness * 100)}%
                   </span>
                 </div>
-                <div className="flex justify-between p-2 rounded-lg bg-stone-900/50 border border-stone-800/60">
-                  <span className="text-stone-400">Kvėpavimas & Šiluma:</span>
-                  <span className="text-stone-200 font-mono">
+                <div className="flex justify-between p-2 rounded-lg bg-stone-200/50 border border-stone-300/60">
+                  <span className="text-stone-600">Kvėpavimas & Šiluma:</span>
+                  <span className="text-stone-900 font-mono">
                     {fabric.breathability || 4}/5 · {fabric.warmth || 4}/5
                   </span>
                 </div>
@@ -388,11 +388,11 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-4 border-t border-stone-800 flex flex-col gap-2.5">
+            <div className="pt-4 border-t border-stone-300 flex flex-col gap-2.5">
               <button
                 type="button"
                 onClick={handleApply}
-                className="w-full py-3 px-4 rounded-xl luxury-button-gold text-stone-950 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-98"
+                className="w-full py-3 px-4 rounded-xl luxury-button-gold text-stone-100 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-98"
               >
                 <span>Taikyti šį audinį 3D Laboratorijoje</span>
                 <ArrowRight className="w-4 h-4" />
@@ -401,7 +401,7 @@ export const MacroWeaveViewerModal: React.FC<MacroWeaveViewerModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full py-2 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-300 text-xs font-medium border border-stone-800 transition cursor-pointer"
+                className="w-full py-2 px-4 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-medium border border-stone-300 transition cursor-pointer"
               >
                 Uždaryti peržiūrą
               </button>

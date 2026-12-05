@@ -249,7 +249,7 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
   ];
 
   return (
-    <div className="bg-neutral-900/80 p-5 rounded-2xl border border-neutral-800 flex flex-col gap-4">
+    <div className="bg-neutral-200/80 p-5 rounded-2xl border border-neutral-300 flex flex-col gap-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -257,13 +257,13 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
             <Feather className="w-3.5 h-3.5 text-amber-400" />
             <span>Siuvinėjimo & Piešimo Studija</span>
           </span>
-          <p className="text-[11px] text-neutral-400 mt-0.5">
+          <p className="text-[11px] text-neutral-600 mt-0.5">
             Piešk arba siūk dygsniais – pakeitimai realiu laiku atsiranda tiesiai ant 3D drabužio!
           </p>
         </div>
         <button
           onClick={handleClear}
-          className="px-2.5 py-1 text-[11px] font-mono text-neutral-400 hover:text-red-400 bg-neutral-950 hover:bg-neutral-800 rounded-md border border-neutral-800 flex items-center gap-1 transition-colors"
+          className="px-2.5 py-1 text-[11px] font-mono text-neutral-600 hover:text-red-400 bg-neutral-100 hover:bg-neutral-300 rounded-md border border-neutral-300 flex items-center gap-1 transition-colors"
         >
           <RotateCcw className="w-3 h-3" />
           <span>Išvalyti</span>
@@ -271,13 +271,13 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
       </div>
 
       {/* Tool selector buttons */}
-      <div className="grid grid-cols-4 gap-1.5 p-1 bg-neutral-950 rounded-xl border border-neutral-800">
+      <div className="grid grid-cols-4 gap-1.5 p-1 bg-neutral-100 rounded-xl border border-neutral-300">
         <button
           onClick={() => setCurrentTool('stitch')}
           className={`py-1.5 text-xs font-medium rounded-lg flex items-center justify-center gap-1.5 transition-colors ${
             currentTool === 'stitch'
-              ? 'bg-amber-400 text-neutral-950 font-semibold shadow'
-              : 'text-neutral-400 hover:text-white'
+              ? 'bg-amber-400 text-neutral-100 font-semibold shadow'
+              : 'text-neutral-600 hover:text-neutral-900'
           }`}
         >
           <Sparkles className="w-3 h-3" />
@@ -287,8 +287,8 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
           onClick={() => setCurrentTool('brush')}
           className={`py-1.5 text-xs font-medium rounded-lg flex items-center justify-center gap-1.5 transition-colors ${
             currentTool === 'brush'
-              ? 'bg-amber-400 text-neutral-950 font-semibold shadow'
-              : 'text-neutral-400 hover:text-white'
+              ? 'bg-amber-400 text-neutral-100 font-semibold shadow'
+              : 'text-neutral-600 hover:text-neutral-900'
           }`}
         >
           <Paintbrush className="w-3 h-3" />
@@ -298,8 +298,8 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
           onClick={() => setCurrentTool('text')}
           className={`py-1.5 text-xs font-medium rounded-lg flex items-center justify-center gap-1.5 transition-colors ${
             currentTool === 'text'
-              ? 'bg-amber-400 text-neutral-950 font-semibold shadow'
-              : 'text-neutral-400 hover:text-white'
+              ? 'bg-amber-400 text-neutral-100 font-semibold shadow'
+              : 'text-neutral-600 hover:text-neutral-900'
           }`}
         >
           <Type className="w-3 h-3" />
@@ -309,8 +309,8 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
           onClick={() => setCurrentTool('stamp')}
           className={`py-1.5 text-xs font-medium rounded-lg flex items-center justify-center gap-1.5 transition-colors ${
             currentTool === 'stamp'
-              ? 'bg-amber-400 text-neutral-950 font-semibold shadow'
-              : 'text-neutral-400 hover:text-white'
+              ? 'bg-amber-400 text-neutral-100 font-semibold shadow'
+              : 'text-neutral-600 hover:text-neutral-900'
           }`}
         >
           <Zap className="w-3 h-3" />
@@ -319,7 +319,7 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
       </div>
 
       {/* Drawing Pad Canvas Container */}
-      <div className="relative w-full aspect-[2/1] rounded-xl bg-neutral-950 border border-neutral-800 overflow-hidden shadow-inner flex items-center justify-center">
+      <div className="relative w-full aspect-[2/1] rounded-xl bg-neutral-100 border border-neutral-300 overflow-hidden shadow-inner flex items-center justify-center">
         {/* Subtle fabric background pattern simulating actual cloth under the drawing */}
         <div
           className="absolute inset-0 opacity-20 pointer-events-none"
@@ -346,7 +346,7 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
         />
 
         {/* Helper overlay hint */}
-        <div className="absolute bottom-2 right-2 text-[10px] font-mono text-neutral-500 bg-neutral-900/80 px-2 py-0.5 rounded border border-neutral-800 pointer-events-none z-20">
+        <div className="absolute bottom-2 right-2 text-[10px] font-mono text-neutral-400 bg-neutral-200/80 px-2 py-0.5 rounded border border-neutral-300 pointer-events-none z-20">
           {currentTool === 'text' || currentTool === 'stamp' ? 'Spustelėk norimoje vietoje' : 'Spausk ir vilk piešimui'}
         </div>
       </div>
@@ -354,8 +354,8 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
       {/* Thread Colors & Controls */}
       <div className="flex flex-col gap-3 pt-1">
         <div className="flex items-center justify-between">
-          <span className="text-xs text-neutral-300 font-medium">Siūlų / Dažų atspalvis:</span>
-          <span className="text-xs font-mono text-neutral-400">
+          <span className="text-xs text-neutral-800 font-medium">Siūlų / Dažų atspalvis:</span>
+          <span className="text-xs font-mono text-neutral-600">
             {THREAD_COLORS.find((c) => c.hex === threadColor)?.label}
           </span>
         </div>
@@ -367,7 +367,7 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
               onClick={() => setThreadColor(c.hex)}
               title={c.label}
               className={`w-7 h-7 rounded-full border-2 transition-transform ${
-                threadColor === c.hex ? 'scale-110 border-amber-400 ring-2 ring-amber-400/30' : 'border-neutral-700 hover:scale-105'
+                threadColor === c.hex ? 'scale-110 border-amber-400 ring-2 ring-amber-400/30' : 'border-neutral-400 hover:scale-105'
               }`}
               style={{ backgroundColor: c.hex }}
             />
@@ -377,13 +377,13 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
         {/* Text Input when text tool is active */}
         {currentTool === 'text' && (
           <div className="pt-2">
-            <label className="block text-xs text-neutral-400 mb-1">Įvesk norimą išsiuvinėti tekstą:</label>
+            <label className="block text-xs text-neutral-600 mb-1">Įvesk norimą išsiuvinėti tekstą:</label>
             <input
               type="text"
               value={customText}
               onChange={(e) => setCustomText(e.target.value)}
               placeholder="PVZ: VILNIUS TECH"
-              className="w-full px-3 py-1.5 bg-neutral-950 border border-neutral-700 rounded-lg text-xs font-mono text-white focus:outline-none focus:border-amber-400"
+              className="w-full px-3 py-1.5 bg-neutral-100 border border-neutral-400 rounded-lg text-xs font-mono text-white focus:outline-none focus:border-amber-400"
             />
           </div>
         )}
@@ -391,7 +391,7 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
         {/* Stamp selector when stamp tool is active */}
         {currentTool === 'stamp' && (
           <div className="pt-2 flex items-center gap-2">
-            <span className="text-xs text-neutral-400">Lopas:</span>
+            <span className="text-xs text-neutral-600">Lopas:</span>
             {(
               [
                 { id: 'badge', label: 'Emblema' },
@@ -406,7 +406,7 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
                 className={`px-2.5 py-1 rounded text-xs font-mono border ${
                   selectedStamp === s.id
                     ? 'border-amber-400 bg-amber-400/10 text-white'
-                    : 'border-neutral-800 bg-neutral-950 text-neutral-400 hover:text-white'
+                    : 'border-neutral-300 bg-neutral-100 text-neutral-600 hover:text-neutral-900'
                 }`}
               >
                 {s.label}
@@ -417,7 +417,7 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
 
         {/* Brush / Stitch Thickness */}
         <div className="flex items-center justify-between gap-4 pt-1">
-          <span className="text-xs text-neutral-400">Dygsnio / Teptuko storis:</span>
+          <span className="text-xs text-neutral-600">Dygsnio / Teptuko storis:</span>
           <input
             type="range"
             min={2}

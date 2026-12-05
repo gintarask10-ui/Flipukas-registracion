@@ -193,7 +193,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
   };
 
   return (
-    <div id="klientu-atsiliepimai" className="mt-16 pt-12 border-t border-neutral-800">
+    <div id="klientu-atsiliepimai" className="mt-16 pt-12 border-t border-neutral-300">
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
@@ -204,7 +204,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
           <h2 className="text-2xl sm:text-3xl font-display font-semibold tracking-tight text-white">
             Pritaikytų Drabužių Atsiliepimai & Įvertinimai
           </h2>
-          <p className="text-sm text-neutral-400 mt-1 max-w-2xl leading-relaxed">
+          <p className="text-sm text-neutral-600 mt-1 max-w-2xl leading-relaxed">
             Tikri pirkėjų atsiliepimai apie audinių pojūtį, 3D laboratorijos tikslumą,
             siuvinėjimo kokybę ir realų drabužių kritimą.
           </p>
@@ -216,8 +216,8 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
             onClick={() => setActiveProductFilter('all')}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer whitespace-nowrap ${
               activeProductFilter === 'all'
-                ? 'bg-amber-400 text-neutral-950 font-bold shadow'
-                : 'bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white'
+                ? 'bg-amber-400 text-neutral-100 font-bold shadow'
+                : 'bg-neutral-200 border border-neutral-300 text-neutral-600 hover:text-neutral-900'
             }`}
           >
             Visi modeliai ({reviews.length})
@@ -230,8 +230,8 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                 onClick={() => setActiveProductFilter(prod.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer whitespace-nowrap ${
                   activeProductFilter === prod.id
-                    ? 'bg-amber-400 text-neutral-950 font-bold shadow'
-                    : 'bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white'
+                    ? 'bg-amber-400 text-neutral-100 font-bold shadow'
+                    : 'bg-neutral-200 border border-neutral-300 text-neutral-600 hover:text-neutral-900'
                 }`}
               >
                 {prod.name.replace(/„|“/g, '')} ({count})
@@ -242,14 +242,14 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
       </div>
 
       {/* Rating Summary & Breakdown Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-neutral-900/60 rounded-3xl border border-neutral-800/80 p-6 sm:p-8 mb-10 backdrop-blur-sm">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-neutral-200/60 rounded-3xl border border-neutral-300/80 p-6 sm:p-8 mb-10 backdrop-blur-sm">
         {/* Left: Score Box */}
-        <div className="lg:col-span-4 flex flex-col justify-center items-center sm:items-start border-b lg:border-b-0 lg:border-r border-neutral-800/80 pb-6 lg:pb-0 lg:pr-8">
+        <div className="lg:col-span-4 flex flex-col justify-center items-center sm:items-start border-b lg:border-b-0 lg:border-r border-neutral-300/80 pb-6 lg:pb-0 lg:pr-8">
           <div className="flex items-baseline gap-2">
             <span className="text-5xl font-display font-extrabold text-white tracking-tight">
               {averageRating}
             </span>
-            <span className="text-xl text-neutral-500 font-mono">/ 5.0</span>
+            <span className="text-xl text-neutral-400 font-mono">/ 5.0</span>
           </div>
 
           <div className="flex items-center gap-1 my-3">
@@ -259,13 +259,13 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                 className={`w-5 h-5 ${
                   star <= Math.round(Number(averageRating))
                     ? 'text-amber-400 fill-amber-400'
-                    : 'text-neutral-700'
+                    : 'text-neutral-400'
                 }`}
               />
             ))}
           </div>
 
-          <p className="text-xs text-neutral-400 font-mono">
+          <p className="text-xs text-neutral-600 font-mono">
             Paremta <strong className="text-white">{totalReviewsCount}</strong> patvirtintų pirkėjų atsiliepimais
           </p>
 
@@ -287,15 +287,15 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                 key={stars}
                 onClick={() => setActiveStarFilter(isSelected ? 'all' : stars)}
                 className={`flex items-center gap-3 text-xs text-left group transition cursor-pointer p-1 rounded-lg ${
-                  isSelected ? 'bg-amber-400/10 text-amber-300 font-bold' : 'hover:bg-neutral-800/50'
+                  isSelected ? 'bg-amber-400/10 text-amber-300 font-bold' : 'hover:bg-neutral-300/50'
                 }`}
               >
-                <div className="flex items-center gap-1 w-12 font-mono text-neutral-300">
+                <div className="flex items-center gap-1 w-12 font-mono text-neutral-800">
                   <span>{stars}</span>
                   <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                 </div>
 
-                <div className="flex-1 h-2 rounded-full bg-neutral-800 overflow-hidden relative">
+                <div className="flex-1 h-2 rounded-full bg-neutral-300 overflow-hidden relative">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
                       isSelected ? 'bg-amber-400' : 'bg-amber-400/80 group-hover:bg-amber-400'
@@ -304,7 +304,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                   />
                 </div>
 
-                <span className="w-12 text-right font-mono text-neutral-400 text-[11px]">
+                <span className="w-12 text-right font-mono text-neutral-600 text-[11px]">
                   {count} ({pct}%)
                 </span>
               </button>
@@ -313,11 +313,11 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
         </div>
 
         {/* Right: Quick Action / Authenticated Status */}
-        <div className="lg:col-span-3 flex flex-col justify-center items-stretch border-t lg:border-t-0 lg:border-l border-neutral-800/80 pt-6 lg:pt-0 lg:pl-8">
-          <div className="text-xs text-neutral-400 mb-3">
+        <div className="lg:col-span-3 flex flex-col justify-center items-stretch border-t lg:border-t-0 lg:border-l border-neutral-300/80 pt-6 lg:pt-0 lg:pl-8">
+          <div className="text-xs text-neutral-600 mb-3">
             {currentUser ? (
               <div className="flex items-center gap-2 text-white">
-                <div className="w-6 h-6 rounded-full bg-amber-400 text-neutral-950 font-bold flex items-center justify-center text-xs">
+                <div className="w-6 h-6 rounded-full bg-amber-400 text-neutral-100 font-bold flex items-center justify-center text-xs">
                   {currentUser.displayName ? currentUser.displayName[0].toUpperCase() : 'U'}
                 </div>
                 <span className="font-medium truncate">{currentUser.displayName || 'Paskyra'}</span>
@@ -329,7 +329,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
 
           <a
             href="#rasyti-atsiliepima"
-            className="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs transition text-center flex items-center justify-center gap-2 shadow-md cursor-pointer"
+            className="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs transition text-center flex items-center justify-center gap-2 shadow-md cursor-pointer"
           >
             <MessageSquare className="w-3.5 h-3.5" />
             <span>Rašyti atsiliepimą</span>
@@ -350,7 +350,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: Reviews List */}
         <div className="lg:col-span-7 flex flex-col gap-4">
-          <div className="flex items-center justify-between text-xs text-neutral-400 font-mono pb-2">
+          <div className="flex items-center justify-between text-xs text-neutral-600 font-mono pb-2">
             <span>Rodomi atsiliepimai: {filteredReviews.length}</span>
             {activeStarFilter !== 'all' && (
               <span className="text-amber-400 font-semibold">
@@ -360,10 +360,10 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
           </div>
 
           {filteredReviews.length === 0 ? (
-            <div className="p-12 text-center rounded-2xl border border-neutral-800 bg-neutral-900/40 text-neutral-400">
-              <MessageSquare className="w-8 h-8 text-neutral-600 mx-auto mb-3" />
-              <p className="text-sm font-semibold text-neutral-300">Šiai kategorijai atsiliepimų kol kas nėra.</p>
-              <p className="text-xs text-neutral-500 mt-1">Būk pirmas ir įvertink šį unikalų 3D drabužį!</p>
+            <div className="p-12 text-center rounded-2xl border border-neutral-300 bg-neutral-200/40 text-neutral-600">
+              <MessageSquare className="w-8 h-8 text-neutral-500 mx-auto mb-3" />
+              <p className="text-sm font-semibold text-neutral-800">Šiai kategorijai atsiliepimų kol kas nėra.</p>
+              <p className="text-xs text-neutral-400 mt-1">Būk pirmas ir įvertink šį unikalų 3D drabužį!</p>
             </div>
           ) : (
             filteredReviews.map((rev) => {
@@ -373,12 +373,12 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
               return (
                 <div
                   key={rev.id}
-                  className="p-5 sm:p-6 rounded-2xl border border-neutral-800 bg-neutral-900/40 hover:border-neutral-700 transition-all flex flex-col gap-3 group"
+                  className="p-5 sm:p-6 rounded-2xl border border-neutral-300 bg-neutral-200/40 hover:border-neutral-400 transition-all flex flex-col gap-3 group"
                 >
                   {/* Top user row */}
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-neutral-800 to-neutral-700 border border-neutral-700 flex items-center justify-center text-sm font-bold text-amber-400">
+                      <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-neutral-300 to-neutral-400 border border-neutral-400 flex items-center justify-center text-sm font-bold text-amber-400">
                         {rev.userName ? rev.userName[0].toUpperCase() : 'K'}
                       </div>
                       <div>
@@ -391,20 +391,20 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center gap-2 text-[11px] text-neutral-500 font-mono mt-0.5">
-                          <Clock className="w-3 h-3 text-neutral-600" />
+                        <div className="flex items-center gap-2 text-[11px] text-neutral-400 font-mono mt-0.5">
+                          <Clock className="w-3 h-3 text-neutral-500" />
                           <span>{new Date(rev.createdAt).toLocaleDateString('lt-LT')}</span>
                         </div>
                       </div>
                     </div>
 
                     {/* Star Rating Badge */}
-                    <div className="flex items-center gap-1 bg-neutral-950/80 px-2.5 py-1 rounded-lg border border-neutral-800">
+                    <div className="flex items-center gap-1 bg-neutral-100/80 px-2.5 py-1 rounded-lg border border-neutral-300">
                       {[1, 2, 3, 4, 5].map((s) => (
                         <Star
                           key={s}
                           className={`w-3.5 h-3.5 ${
-                            s <= rev.rating ? 'text-amber-400 fill-amber-400' : 'text-neutral-700'
+                            s <= rev.rating ? 'text-amber-400 fill-amber-400' : 'text-neutral-400'
                           }`}
                         />
                       ))}
@@ -416,16 +416,16 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
 
                   {/* Customized Variant Pill */}
                   {rev.customizedDetails && (
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-neutral-400 bg-neutral-950/60 p-2 rounded-xl border border-neutral-800/80">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-neutral-600 bg-neutral-100/60 p-2 rounded-xl border border-neutral-300/80">
                       <span className="text-amber-400 font-semibold">Pritaikytas modelis:</span>
-                      <span className="text-neutral-200">{rev.productName}</span>
+                      <span className="text-neutral-900">{rev.productName}</span>
                       {rev.customizedDetails.size && (
-                        <span className="px-1.5 py-0.5 rounded bg-neutral-800 text-neutral-300">
+                        <span className="px-1.5 py-0.5 rounded bg-neutral-300 text-neutral-800">
                           Dydis: {rev.customizedDetails.size}
                         </span>
                       )}
                       {rev.customizedDetails.fabricName && (
-                        <span className="px-1.5 py-0.5 rounded bg-neutral-800 text-neutral-300">
+                        <span className="px-1.5 py-0.5 rounded bg-neutral-300 text-neutral-800">
                           {rev.customizedDetails.fabricName}
                         </span>
                       )}
@@ -438,18 +438,18 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                       {rev.title}
                     </h4>
                   )}
-                  <p className="text-xs text-neutral-300 leading-relaxed whitespace-pre-line">
+                  <p className="text-xs text-neutral-800 leading-relaxed whitespace-pre-line">
                     {rev.comment}
                   </p>
 
                   {/* Actions Row */}
-                  <div className="flex items-center justify-between pt-3 border-t border-neutral-800/60 text-xs">
+                  <div className="flex items-center justify-between pt-3 border-t border-neutral-300/60 text-xs">
                     <button
                       onClick={() => handleToggleHelpful(rev.id)}
                       className={`flex items-center gap-1.5 font-mono px-2.5 py-1 rounded-lg border transition cursor-pointer ${
                         isHelpful
                           ? 'bg-amber-400/10 border-amber-400/40 text-amber-300 font-bold'
-                          : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700'
+                          : 'bg-neutral-200 border-neutral-300 text-neutral-600 hover:text-neutral-900 hover:border-neutral-400'
                       }`}
                     >
                       <ThumbsUp className={`w-3.5 h-3.5 ${isHelpful ? 'text-amber-400 fill-amber-400' : ''}`} />
@@ -480,14 +480,14 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
         <div className="lg:col-span-5">
           <div
             id="rasyti-atsiliepima"
-            className="sticky top-24 bg-neutral-900/90 rounded-3xl border border-neutral-800 p-6 sm:p-7 backdrop-blur-md shadow-xl"
+            className="sticky top-24 bg-neutral-200/90 rounded-3xl border border-neutral-300 p-6 sm:p-7 backdrop-blur-md shadow-xl"
           >
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-neutral-800">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-neutral-300">
               <div className="flex items-center gap-2">
                 <MessageSquare className="w-4 h-4 text-amber-400" />
                 <h3 className="text-base font-semibold text-white">Palikti Atsiliepimą</h3>
               </div>
-              <span className="text-[11px] font-mono text-neutral-500">Tikriems klientams</span>
+              <span className="text-[11px] font-mono text-neutral-400">Tikriems klientams</span>
             </div>
 
             {formSuccessMessage && (
@@ -505,19 +505,19 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
             )}
 
             {!currentUser ? (
-              <div className="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 text-center flex flex-col items-center gap-3">
-                <User className="w-10 h-10 text-neutral-500" />
+              <div className="p-6 rounded-2xl bg-neutral-100/80 border border-neutral-300 text-center flex flex-col items-center gap-3">
+                <User className="w-10 h-10 text-neutral-400" />
                 <h4 className="text-sm font-semibold text-white">
                   Prisijunkite prie paskyros
                 </h4>
-                <p className="text-xs text-neutral-400 leading-relaxed">
+                <p className="text-xs text-neutral-600 leading-relaxed">
                   Atsiliepimus gali palikti tik autentifikuoti Flipukas vartotojai, kad
                   užtikrintume atsiliepimų autentiškumą ir apsisaugotume nuo šlamšto.
                 </p>
                 <button
                   type="button"
                   onClick={() => onOpenAuth?.()}
-                  className="mt-2 w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs transition cursor-pointer shadow-md"
+                  className="mt-2 w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs transition cursor-pointer shadow-md"
                 >
                   Prisijungti / Registruotis
                 </button>
@@ -526,13 +526,13 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
               <form onSubmit={handleSubmitReview} className="flex flex-col gap-4">
                 {/* Product Choice */}
                 <div>
-                  <label className="text-xs font-semibold text-neutral-300 block mb-1.5">
+                  <label className="text-xs font-semibold text-neutral-800 block mb-1.5">
                     Kurį drabužį vertinate?
                   </label>
                   <select
                     value={formProductId}
                     onChange={(e) => setFormProductId(e.target.value)}
-                    className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400 transition"
+                    className="w-full bg-neutral-100 border border-neutral-300 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400 transition"
                   >
                     {PRODUCTS.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -545,7 +545,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                 {/* Rating Stars Selector */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-semibold text-neutral-300">
+                    <label className="text-xs font-semibold text-neutral-800">
                       Jūsų įvertinimas:
                     </label>
                     <span className="text-[11px] font-mono text-amber-400 font-bold">
@@ -553,7 +553,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 p-2 bg-neutral-950 rounded-xl border border-neutral-800">
+                  <div className="flex items-center gap-2 p-2 bg-neutral-100 rounded-xl border border-neutral-300">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
                         key={star}
@@ -561,18 +561,18 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                         onMouseEnter={() => setFormHoverRating(star)}
                         onMouseLeave={() => setFormHoverRating(0)}
                         onClick={() => setFormRating(star)}
-                        className="p-1 text-neutral-600 hover:scale-110 transition cursor-pointer"
+                        className="p-1 text-neutral-500 hover:scale-110 transition cursor-pointer"
                       >
                         <Star
                           className={`w-6 h-6 ${
                             star <= (formHoverRating || formRating)
                               ? 'text-amber-400 fill-amber-400'
-                              : 'text-neutral-700'
+                              : 'text-neutral-400'
                           }`}
                         />
                       </button>
                     ))}
-                    <span className="text-xs font-mono font-bold text-neutral-300 ml-auto mr-1">
+                    <span className="text-xs font-mono font-bold text-neutral-800 ml-auto mr-1">
                       {formRating} iš 5
                     </span>
                   </div>
@@ -581,7 +581,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                 {/* Customization Details (Fabric & Size) */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-semibold text-neutral-300 block mb-1">
+                    <label className="text-xs font-semibold text-neutral-800 block mb-1">
                       Pasirinktas dydis:
                     </label>
                     <select
@@ -589,7 +589,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                       onChange={(e) =>
                         setFormSize(e.target.value as 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL')
                       }
-                      className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400 font-mono"
+                      className="w-full bg-neutral-100 border border-neutral-300 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400 font-mono"
                     >
                       {(['XS', 'S', 'M', 'L', 'XL', 'XXL'] as const).map((sz) => (
                         <option key={sz} value={sz}>
@@ -600,13 +600,13 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-neutral-300 block mb-1">
+                    <label className="text-xs font-semibold text-neutral-800 block mb-1">
                       Audinys:
                     </label>
                     <select
                       value={formFabric}
                       onChange={(e) => setFormFabric(e.target.value)}
-                      className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400 font-mono truncate"
+                      className="w-full bg-neutral-100 border border-neutral-300 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400 font-mono truncate"
                     >
                       {FABRICS.map((f) => (
                         <option key={f.id} value={f.nameLt}>
@@ -619,7 +619,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
 
                 {/* Review Title */}
                 <div>
-                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
+                  <label className="text-xs font-semibold text-neutral-800 block mb-1">
                     Atsiliepimo antraštė (neprivaloma):
                   </label>
                   <input
@@ -627,13 +627,13 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                     value={formTitle}
                     onChange={(e) => setFormTitle(e.target.value)}
                     placeholder="Pvz.: Nuostabus audinys ir tobulas kritimas"
-                    className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-neutral-100 border border-neutral-300 rounded-xl px-3 py-2 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
                 {/* Review Comment */}
                 <div>
-                  <label className="text-xs font-semibold text-neutral-300 block mb-1">
+                  <label className="text-xs font-semibold text-neutral-800 block mb-1">
                     Jūsų komentaras:
                   </label>
                   <textarea
@@ -641,9 +641,9 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                     value={formComment}
                     onChange={(e) => setFormComment(e.target.value)}
                     placeholder="Aprašykite drabužio kokybę, kritimą, audinio pojūtį ar 3D siuvinėjimą..."
-                    className="w-full bg-neutral-950 border border-neutral-800 rounded-xl p-3 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-amber-400 leading-relaxed resize-none"
+                    className="w-full bg-neutral-100 border border-neutral-300 rounded-xl p-3 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-amber-400 leading-relaxed resize-none"
                   />
-                  <div className="text-[10px] text-neutral-500 font-mono text-right mt-1">
+                  <div className="text-[10px] text-neutral-400 font-mono text-right mt-1">
                     {formComment.length} simbolių (rekomenduojama 30+)
                   </div>
                 </div>
@@ -652,7 +652,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-lg disabled:opacity-50"
+                  className="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-lg disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? 'Pateikiama...' : 'Paskelbti atsiliepimą'}</span>

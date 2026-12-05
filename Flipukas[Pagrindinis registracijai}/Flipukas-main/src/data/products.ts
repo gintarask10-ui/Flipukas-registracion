@@ -164,7 +164,7 @@ export const FABRICS: FabricMaterial[] = [
 ];
 
 export const COLOR_PALETTE: ColorOption[] = [
-  { name: 'Obsidian Black', nameLt: 'Klasikinė Juoda', hex: '#161618', category: 'core' },
+  { name: 'Obsidian Black', nameLt: 'Klasikinė Juoda', hex: '#18181b', category: 'core' },
   { name: 'Titanium Grey', nameLt: 'Grafito Pilka', hex: '#374151', category: 'core' },
   { name: 'Cyber Chalk', nameLt: 'Pieno Balta / Smėlio', hex: '#e2dfd8', category: 'core' },
   { name: 'Electric Amber', nameLt: 'Šilta Gintarinė', hex: '#d97706', category: 'electric' },
@@ -176,7 +176,7 @@ export const COLOR_PALETTE: ColorOption[] = [
 ];
 
 export const HARDWARE_COLORS = [
-  { name: 'Matte Stealth Black', nameLt: 'Matinė Juoda', hex: '#1c1917' },
+  { name: 'Matte Stealth Black', nameLt: 'Matinė Juoda', hex: '#27272a' },
   { name: 'Polished Chrome', nameLt: 'Sidabro Metalas', hex: '#cbd5e1' },
   { name: 'Burnished Gold', nameLt: 'Auksinis / Žalvaris', hex: '#b48a3c' },
 ];
@@ -204,10 +204,10 @@ export const PRODUCTS: Product[] = [
       { label: 'Priežiūra', value: 'Skalbti 30°C' }
     ],
     image: '/src/assets/images/hoodie_aeroshift_1791560744426.jpg',
-    fallbackGradient: 'from-zinc-900 to-neutral-950',
+    fallbackGradient: 'from-zinc-200 to-neutral-100',
     defaultColors: {
-      primary: '#161618',
-      secondary: '#27272a',
+      primary: '#18181b',
+      secondary: '#e7e5e4',
       accent: '#d97706'
     }
   },
@@ -233,10 +233,10 @@ export const PRODUCTS: Product[] = [
       { label: 'Fasonas', value: 'Standartinis (Regular)' }
     ],
     image: '/src/assets/images/jacket_kinetix_1791560755462.jpg',
-    fallbackGradient: 'from-stone-900 to-neutral-950',
+    fallbackGradient: 'from-stone-200 to-neutral-100',
     defaultColors: {
-      primary: '#27272a',
-      secondary: '#18181b',
+      primary: '#e7e5e4',
+      secondary: '#e7e5e4',
       accent: '#cbd5e1'
     }
   },
@@ -262,9 +262,9 @@ export const PRODUCTS: Product[] = [
       { label: 'Paskirtis', value: 'Kasdienai ir laisvalaikiui' }
     ],
     image: '/src/assets/images/sneakers_pulsex_1791560768830.jpg',
-    fallbackGradient: 'from-zinc-900 to-neutral-900',
+    fallbackGradient: 'from-zinc-200 to-neutral-200',
     defaultColors: {
-      primary: '#161618',
+      primary: '#efede6',
       secondary: '#3f3f46',
       accent: '#d97706'
     }
@@ -291,10 +291,10 @@ export const PRODUCTS: Product[] = [
       { label: 'Svoris', value: '490 g' }
     ],
     image: '/src/assets/images/hero_flipukas_studio_1791560733291.jpg',
-    fallbackGradient: 'from-neutral-900 to-stone-950',
+    fallbackGradient: 'from-neutral-200 to-stone-100',
     defaultColors: {
       primary: '#242b26',
-      secondary: '#18181b',
+      secondary: '#e7e5e4',
       accent: '#b48a3c'
     }
   },
@@ -320,7 +320,7 @@ export const PRODUCTS: Product[] = [
       { label: 'Priežiūra', value: 'Skalbti 40°C' }
     ],
     image: '/src/assets/images/hero_flipukas_studio_1791560733291.jpg',
-    fallbackGradient: 'from-slate-900 to-zinc-950',
+    fallbackGradient: 'from-slate-200 to-zinc-200',
     defaultColors: {
       primary: '#1e293b',
       secondary: '#0f172a',
@@ -349,10 +349,10 @@ export const PRODUCTS: Product[] = [
       { label: 'Priežiūra', value: 'Skalbti 30°C' }
     ],
     image: '/src/assets/images/hoodie_aeroshift_1791560744426.jpg',
-    fallbackGradient: 'from-zinc-900 to-stone-900',
+    fallbackGradient: 'from-zinc-200 to-stone-200',
     defaultColors: {
       primary: '#e2dfd8',
-      secondary: '#18181b',
+      secondary: '#e7e5e4',
       accent: '#881337'
     }
   }

@@ -38,7 +38,7 @@ export const LIGHTING_PRESETS: LightingOption[] = [
     subtitle: 'High-Key Fotostudija',
     description: 'Neutrali, tolygi 5500K balta šviesa. Idealiai tinka tiksliam audinio spalvų ir siūlių vertinimui.',
     icon: <SunMedium className="w-4 h-4 text-amber-400" />,
-    gradient: 'from-neutral-200 via-neutral-100 to-amber-100/80',
+    gradient: 'from-neutral-900 via-neutral-700 to-amber-100/80',
     badge: 'Neutrali 5500K',
     highlights: ['Subalansuoti šešėliai', 'Natūralus audinio reljefas', 'Aukščiausias spalvų tikslumas'],
   },
@@ -68,7 +68,7 @@ export const LIGHTING_PRESETS: LightingOption[] = [
     subtitle: 'Giedra Dienos Šviesa',
     description: 'Skaidri, atvira natūrali dienos šviesa su lengvu dangaus melsvumu ir skaidriais tonais.',
     icon: <Sparkles className="w-4 h-4 text-sky-400" />,
-    gradient: 'from-sky-950/70 via-blue-950/60 to-slate-900',
+    gradient: 'from-sky-950/70 via-blue-950/60 to-slate-200',
     badge: 'Giedra Diena',
     highlights: ['Atvira saulė', 'Švelnus dangaus atspindys', 'Grynas šviesumas'],
   },
@@ -89,11 +89,11 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className="w-full max-w-xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-xl bg-neutral-200 border border-neutral-300 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-neutral-800 flex items-center justify-between bg-neutral-950/50">
+        <div className="p-4 sm:p-5 border-b border-neutral-300 flex items-center justify-between bg-neutral-100/50">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
               <Sun className="w-5 h-5" />
@@ -102,14 +102,14 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
               <h3 className="font-semibold text-white text-base flex items-center gap-2">
                 3D Apšvietimo & Studijos Valdymas
               </h3>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-neutral-600">
                 Pasirink aplinkos apšvietimo profilį drabužio audinio ir grafikos vizualizacijai
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
+            className="p-2 rounded-lg text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -119,7 +119,7 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
         <div className="p-5 overflow-y-auto max-h-[75vh] flex flex-col gap-6">
           {/* Lighting Presets Grid */}
           <div>
-            <label className="text-xs font-mono font-medium text-neutral-400 uppercase tracking-wider block mb-3">
+            <label className="text-xs font-mono font-medium text-neutral-600 uppercase tracking-wider block mb-3">
               Apšvietimo Aplinkos Presetas
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -134,8 +134,8 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
                     onClick={() => onUpdateLighting(item.id, currentBrightness)}
                     className={`relative p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer overflow-hidden ${
                       isSelected
-                        ? 'border-amber-400 bg-neutral-800/90 shadow-lg shadow-amber-400/10 ring-1 ring-amber-400/30'
-                        : 'border-neutral-800 bg-neutral-950/60 hover:border-neutral-700 hover:bg-neutral-800/40'
+                        ? 'border-amber-400 bg-neutral-300/90 shadow-lg shadow-amber-400/10 ring-1 ring-amber-400/30'
+                        : 'border-neutral-300 bg-neutral-100/60 hover:border-neutral-400 hover:bg-neutral-300/40'
                     }`}
                   >
                     {/* Atmospheric background preview accent */}
@@ -148,30 +148,30 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
                         <div
                           className={`w-7 h-7 rounded-lg flex items-center justify-center ${
                             isSelected
-                              ? 'bg-amber-400 text-neutral-950 font-bold'
-                              : 'bg-neutral-800 text-neutral-300'
+                              ? 'bg-amber-400 text-neutral-100 font-bold'
+                              : 'bg-neutral-300 text-neutral-800'
                           }`}
                         >
                           {item.icon}
                         </div>
                         <div>
                           <div className="font-semibold text-sm text-white">{item.name}</div>
-                          <div className="text-[11px] text-neutral-400">{item.subtitle}</div>
+                          <div className="text-[11px] text-neutral-600">{item.subtitle}</div>
                         </div>
                       </div>
 
                       {isSelected ? (
-                        <span className="w-5 h-5 rounded-full bg-amber-400 text-neutral-950 flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-amber-400 text-neutral-100 flex items-center justify-center">
                           <Check className="w-3 h-3 stroke-[3]" />
                         </span>
                       ) : (
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-800 text-neutral-400">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-300 text-neutral-600">
                           {item.badge}
                         </span>
                       )}
                     </div>
 
-                    <p className="text-xs text-neutral-400 mb-2.5 relative z-10 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-neutral-600 mb-2.5 relative z-10 line-clamp-2 leading-relaxed">
                       {item.description}
                     </p>
 
@@ -179,7 +179,7 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
                       {item.highlights.map((h, i) => (
                         <span
                           key={i}
-                          className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-900/80 text-neutral-400 border border-neutral-800"
+                          className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-200/80 text-neutral-600 border border-neutral-300"
                         >
                           {h}
                         </span>
@@ -192,11 +192,11 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
           </div>
 
           {/* Intensity / Brightness Multiplier */}
-          <div className="p-4 rounded-xl bg-neutral-950/60 border border-neutral-800 flex flex-col gap-3">
+          <div className="p-4 rounded-xl bg-neutral-100/60 border border-neutral-300 flex flex-col gap-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-amber-400" />
-                <span className="text-xs font-semibold text-neutral-200">
+                <span className="text-xs font-semibold text-neutral-900">
                   Šviesos Ryškumas & Ekspozicija
                 </span>
               </div>
@@ -207,7 +207,7 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
                 <button
                   onClick={() => onUpdateLighting(currentPreset, 1.25)}
                   title="Atstatyti standartinį ryškumą (125%)"
-                  className="p-1 rounded text-neutral-500 hover:text-neutral-300 hover:bg-neutral-800 transition"
+                  className="p-1 rounded text-neutral-400 hover:text-neutral-800 hover:bg-neutral-300 transition"
                 >
                   <RotateCcw className="w-3 h-3" />
                 </button>
@@ -215,7 +215,7 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
             </div>
 
             <div className="flex items-center gap-3">
-              <SunMedium className="w-4 h-4 text-neutral-500" />
+              <SunMedium className="w-4 h-4 text-neutral-400" />
               <input
                 type="range"
                 min="0.7"
@@ -223,12 +223,12 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
                 step="0.05"
                 value={currentBrightness}
                 onChange={(e) => onUpdateLighting(currentPreset, parseFloat(e.target.value))}
-                className="w-full h-1.5 bg-neutral-800 rounded-lg appearance-none cursor-pointer accent-amber-400"
+                className="w-full h-1.5 bg-neutral-300 rounded-lg appearance-none cursor-pointer accent-amber-400"
               />
               <Sun className="w-4 h-4 text-amber-400" />
             </div>
 
-            <div className="flex justify-between text-[10px] font-mono text-neutral-500">
+            <div className="flex justify-between text-[10px] font-mono text-neutral-400">
               <span>0.7x (Subtili)</span>
               <span>1.25x (Standartinė studija)</span>
               <span>2.0x (Maksimali)</span>
@@ -237,23 +237,23 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
 
           {/* Studio Backdrop Environment */}
           {onUpdateTheme && (
-            <div className="p-4 rounded-xl bg-neutral-950/60 border border-neutral-800 flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-neutral-100/60 border border-neutral-300 flex items-center justify-between">
               <div>
-                <span className="text-xs font-semibold text-neutral-200 block">
+                <span className="text-xs font-semibold text-neutral-900 block">
                   3D Pasaulio Fono Tema
                 </span>
-                <span className="text-[11px] text-neutral-400">
+                <span className="text-[11px] text-neutral-600">
                   Pasirink tarp švarios baltos fotostudijos arba tamsaus kiber podijumo fono
                 </span>
               </div>
 
-              <div className="flex items-center gap-1.5 p-1 bg-neutral-900 rounded-lg border border-neutral-800">
+              <div className="flex items-center gap-1.5 p-1 bg-neutral-200 rounded-lg border border-neutral-300">
                 <button
                   onClick={() => onUpdateTheme('bright')}
                   className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium flex items-center gap-1.5 transition ${
                     customization.studioTheme === 'bright'
-                      ? 'bg-amber-400 text-neutral-950 font-bold shadow'
-                      : 'text-neutral-400 hover:text-white'
+                      ? 'bg-amber-400 text-neutral-100 font-bold shadow'
+                      : 'text-neutral-600 hover:text-neutral-900'
                   }`}
                 >
                   <Sun className="w-3.5 h-3.5" />
@@ -263,8 +263,8 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
                   onClick={() => onUpdateTheme('dark')}
                   className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium flex items-center gap-1.5 transition ${
                     customization.studioTheme === 'dark'
-                      ? 'bg-amber-400 text-neutral-950 font-bold shadow'
-                      : 'text-neutral-400 hover:text-white'
+                      ? 'bg-amber-400 text-neutral-100 font-bold shadow'
+                      : 'text-neutral-600 hover:text-neutral-900'
                   }`}
                 >
                   <Moon className="w-3.5 h-3.5" />
@@ -276,10 +276,10 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-neutral-800 bg-neutral-950/70 flex items-center justify-end">
+        <div className="p-4 border-t border-neutral-300 bg-neutral-100/70 flex items-center justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs transition cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs transition cursor-pointer"
           >
             Taikyti ir Uždaryti
           </button>

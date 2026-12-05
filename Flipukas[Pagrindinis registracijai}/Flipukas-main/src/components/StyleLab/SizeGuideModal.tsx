@@ -169,7 +169,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
       .attr('cy', 50)
       .attr('rx', 24)
       .attr('ry', 32)
-      .attr('fill', '#27272a')
+      .attr('fill', '#e7e5e4')
       .attr('stroke', '#3f3f46')
       .attr('stroke-width', 1.5);
 
@@ -179,7 +179,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
       .attr('y', 78)
       .attr('width', 24)
       .attr('height', 24)
-      .attr('fill', '#27272a');
+      .attr('fill', '#e7e5e4');
 
     // Body silhouette outline (neutral dashed)
     const bodyPath = `
@@ -195,7 +195,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
     `;
     g.append('path')
       .attr('d', bodyPath)
-      .attr('fill', '#18181b')
+      .attr('fill', '#e7e5e4')
       .attr('stroke', '#52525b')
       .attr('stroke-width', 1.5)
       .attr('stroke-dasharray', '4 4');
@@ -251,10 +251,10 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-neutral-950/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-neutral-900 border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-neutral-100/80 backdrop-blur-md animate-in fade-in duration-200">
+      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-neutral-200 border border-neutral-300 rounded-3xl shadow-2xl overflow-hidden">
         {/* Modal Header */}
-        <div className="px-6 py-5 border-b border-neutral-800 flex items-center justify-between bg-neutral-950/40">
+        <div className="px-6 py-5 border-b border-neutral-300 flex items-center justify-between bg-neutral-100/40">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
               <Ruler className="w-5 h-5" />
@@ -264,11 +264,11 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                 <h2 className="text-base sm:text-lg font-display font-semibold text-white">
                   Dydžių Gidas & Matavimo Instrukcija
                 </h2>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-neutral-800 text-amber-400 border border-neutral-700">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-neutral-300 text-amber-400 border border-neutral-400">
                   {product.name}
                 </span>
               </div>
-              <p className="text-xs text-neutral-400 mt-0.5">
+              <p className="text-xs text-neutral-600 mt-0.5">
                 Tikslios gaminio apimtys (cm / coliais) ir vizualūs patarimai tobulam kritimui
               </p>
             </div>
@@ -276,14 +276,14 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
 
           <div className="flex items-center gap-3">
             {/* Metric / Imperial Unit Switch */}
-            <div className="flex items-center bg-neutral-950 p-1 rounded-xl border border-neutral-800 font-mono text-xs">
+            <div className="flex items-center bg-neutral-100 p-1 rounded-xl border border-neutral-300 font-mono text-xs">
               <button
                 type="button"
                 onClick={() => setUnit('cm')}
                 className={`px-3 py-1 rounded-lg transition cursor-pointer font-semibold ${
                   unit === 'cm'
-                    ? 'bg-amber-400 text-neutral-950 shadow-sm'
-                    : 'text-neutral-400 hover:text-white'
+                    ? 'bg-amber-400 text-neutral-100 shadow-sm'
+                    : 'text-neutral-600 hover:text-neutral-900'
                 }`}
               >
                 cm
@@ -293,8 +293,8 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                 onClick={() => setUnit('in')}
                 className={`px-3 py-1 rounded-lg transition cursor-pointer font-semibold ${
                   unit === 'in'
-                    ? 'bg-amber-400 text-neutral-950 shadow-sm'
-                    : 'text-neutral-400 hover:text-white'
+                    ? 'bg-amber-400 text-neutral-100 shadow-sm'
+                    : 'text-neutral-600 hover:text-neutral-900'
                 }`}
               >
                 coliai (in)
@@ -303,7 +303,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800 transition cursor-pointer"
+              className="p-2 rounded-xl text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -311,13 +311,13 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
         </div>
 
         {/* Navigation Tabs */}
-        <div className="px-6 border-b border-neutral-800 bg-neutral-950/20 flex gap-2 pt-2">
+        <div className="px-6 border-b border-neutral-300 bg-neutral-100/20 flex gap-2 pt-2">
           <button
             onClick={() => setActiveTab('chart')}
             className={`pb-3 px-3 text-xs font-semibold font-mono border-b-2 transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'chart'
                 ? 'border-amber-400 text-amber-400'
-                : 'border-transparent text-neutral-400 hover:text-white'
+                : 'border-transparent text-neutral-600 hover:text-neutral-900'
             }`}
           >
             <Scale className="w-4 h-4" />
@@ -328,7 +328,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
             className={`pb-3 px-3 text-xs font-semibold font-mono border-b-2 transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'how-to'
                 ? 'border-amber-400 text-amber-400'
-                : 'border-transparent text-neutral-400 hover:text-white'
+                : 'border-transparent text-neutral-600 hover:text-neutral-900'
             }`}
           >
             <Scissors className="w-4 h-4" />
@@ -339,7 +339,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
             className={`pb-3 px-3 text-xs font-semibold font-mono border-b-2 transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'simulator'
                 ? 'border-amber-400 text-amber-400'
-                : 'border-transparent text-neutral-400 hover:text-white'
+                : 'border-transparent text-neutral-600 hover:text-neutral-900'
             }`}
           >
             <Compass className="w-4 h-4" />
@@ -352,8 +352,8 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
           {/* TAB 1: Measurement Table */}
           {activeTab === 'chart' && (
             <div className="flex flex-col gap-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-neutral-950/60 p-4 rounded-2xl border border-neutral-800/80">
-                <div className="text-xs text-neutral-300 leading-relaxed">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-neutral-100/60 p-4 rounded-2xl border border-neutral-300/80">
+                <div className="text-xs text-neutral-800 leading-relaxed">
                   Pasirinkite dydį žemiau esančioje lentelėje. Visi matmenys nurodyti{' '}
                   <strong className="text-amber-400">
                     {unit === 'cm' ? 'centimetrais (cm)' : 'coliais (inches)'}
@@ -361,18 +361,18 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                   . Drabužio matmenys matuojami ištiesto drabužio ant plokščio paviršiaus.
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-xs font-mono text-neutral-400">Pasirinktas dydis:</span>
-                  <span className="px-3 py-1 rounded-xl bg-amber-400 text-neutral-950 font-mono font-bold text-sm">
+                  <span className="text-xs font-mono text-neutral-600">Pasirinktas dydis:</span>
+                  <span className="px-3 py-1 rounded-xl bg-amber-400 text-neutral-100 font-mono font-bold text-sm">
                     {selectedSize}
                   </span>
                 </div>
               </div>
 
               {/* Responsive Table */}
-              <div className="overflow-x-auto rounded-2xl border border-neutral-800">
+              <div className="overflow-x-auto rounded-2xl border border-neutral-300">
                 <table className="w-full text-left text-xs font-mono">
                   <thead>
-                    <tr className="bg-neutral-950/80 text-neutral-400 border-b border-neutral-800">
+                    <tr className="bg-neutral-100/80 text-neutral-600 border-b border-neutral-300">
                       <th className="py-3 px-4 font-semibold text-white">Dydis</th>
                       <th className="py-3 px-4 font-semibold">Krūtinė (Chest)</th>
                       <th className="py-3 px-4 font-semibold">Ilgis (Length)</th>
@@ -383,7 +383,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                       <th className="py-3 px-4 text-right font-semibold">Veiksmas</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-800/60">
+                  <tbody className="divide-y divide-neutral-300/60">
                     {sizeTable.map((row) => {
                       const isSelected = row.size === selectedSize;
                       return (
@@ -393,15 +393,15 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                           className={`transition cursor-pointer ${
                             isSelected
                               ? 'bg-amber-400/15 text-white font-semibold'
-                              : 'hover:bg-neutral-800/40 text-neutral-300'
+                              : 'hover:bg-neutral-300/40 text-neutral-800'
                           }`}
                         >
                           <td className="py-3 px-4">
                             <span
                               className={`px-2.5 py-1 rounded-lg text-xs font-bold inline-block ${
                                 isSelected
-                                  ? 'bg-amber-400 text-neutral-950'
-                                  : 'bg-neutral-800 text-neutral-200'
+                                  ? 'bg-amber-400 text-neutral-100'
+                                  : 'bg-neutral-300 text-neutral-900'
                               }`}
                             >
                               {row.size}
@@ -420,7 +420,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                                 <span>Pasirinkta</span>
                               </span>
                             ) : (
-                              <span className="text-[11px] text-neutral-500 hover:text-neutral-300">
+                              <span className="text-[11px] text-neutral-400 hover:text-neutral-800">
                                 Pasirinkti
                               </span>
                             )}
@@ -433,9 +433,9 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
               </div>
 
               {/* Fit Style Toggle */}
-              <div className="bg-neutral-950/60 p-5 rounded-2xl border border-neutral-800/80 flex flex-col gap-3">
+              <div className="bg-neutral-100/60 p-5 rounded-2xl border border-neutral-300/80 flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-neutral-200">
+                  <label className="text-xs font-semibold text-neutral-900">
                     Pageidaujamas drabužio kritimas (Fit Mode):
                   </label>
                   <span className="text-[11px] font-mono text-amber-400 uppercase font-bold">
@@ -467,14 +467,14 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                       onClick={() => setSelectedFit(f.id as FitType)}
                       className={`p-3.5 rounded-xl border text-left transition flex flex-col gap-1 cursor-pointer ${
                         selectedFit === f.id
-                          ? 'bg-amber-400 text-neutral-950 font-bold border-amber-300 shadow-md'
-                          : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:border-neutral-700'
+                          ? 'bg-amber-400 text-neutral-100 font-bold border-amber-300 shadow-md'
+                          : 'bg-neutral-200 border-neutral-300 text-neutral-800 hover:border-neutral-400'
                       }`}
                     >
                       <span className="text-xs">{f.name}</span>
                       <span
                         className={`text-[10px] leading-relaxed ${
-                          selectedFit === f.id ? 'text-neutral-900 font-medium' : 'text-neutral-500'
+                          selectedFit === f.id ? 'text-neutral-200 font-medium' : 'text-neutral-400'
                         }`}
                       >
                         {f.desc}
@@ -523,7 +523,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                 ].map((item) => (
                   <div
                     key={item.step}
-                    className="p-5 rounded-2xl border border-neutral-800 bg-neutral-950/60 flex flex-col justify-between gap-3"
+                    className="p-5 rounded-2xl border border-neutral-300 bg-neutral-100/60 flex flex-col justify-between gap-3"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-2">
@@ -535,12 +535,12 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                       <h3 className="text-sm font-semibold text-white tracking-tight">
                         {item.title}
                       </h3>
-                      <p className="text-xs text-neutral-300 mt-1.5 leading-relaxed">
+                      <p className="text-xs text-neutral-800 mt-1.5 leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-neutral-900 border border-neutral-800/80 text-[11px] text-amber-300/90 font-mono flex items-center gap-1.5">
+                    <div className="p-2.5 rounded-xl bg-neutral-200 border border-neutral-300/80 text-[11px] text-amber-300/90 font-mono flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 shrink-0 text-amber-400" />
                       <span>{item.tip}</span>
                     </div>
@@ -549,13 +549,13 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
               </div>
 
               {/* Sizing Pro Tips Card */}
-              <div className="p-5 rounded-2xl bg-gradient-to-r from-neutral-950 via-amber-950/10 to-neutral-950 border border-amber-400/30 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+              <div className="p-5 rounded-2xl bg-gradient-to-r from-neutral-100 via-amber-950/10 to-neutral-100 border border-amber-400/30 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
                 <div>
                   <h4 className="text-sm font-bold text-white flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-400" />
                     <span>Dvejojate tarp dviejų dydžių?</span>
                   </h4>
-                  <p className="text-xs text-neutral-300 mt-1 leading-relaxed max-w-xl">
+                  <p className="text-xs text-neutral-800 mt-1 leading-relaxed max-w-xl">
                     Jei jūsų matmenys yra ties riba tarp M ir L: pasirinkite <strong>L</strong> dydį,
                     jei norite laisvesnio šiuolaikinio streetwear kritimo, arba <strong>M</strong> dydį,
                     jei mėgstate tradicinį tvarkingą prigludimą.
@@ -564,7 +564,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('simulator')}
-                  className="px-4 py-2.5 rounded-xl bg-amber-400 text-neutral-950 font-bold text-xs hover:bg-amber-300 transition shrink-0 cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-amber-400 text-neutral-100 font-bold text-xs hover:bg-amber-300 transition shrink-0 cursor-pointer"
                 >
                   Išbandyti 3D silueto simuliatorių →
                 </button>
@@ -577,9 +577,9 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Controls */}
               <div className="lg:col-span-5 flex flex-col gap-4">
-                <div className="bg-neutral-950/60 p-4 rounded-2xl border border-neutral-800/80 flex flex-col gap-2">
+                <div className="bg-neutral-100/60 p-4 rounded-2xl border border-neutral-300/80 flex flex-col gap-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-semibold text-neutral-200">Kūno ūgis:</label>
+                    <label className="text-xs font-semibold text-neutral-900">Kūno ūgis:</label>
                     <span className="font-mono text-amber-400 font-bold text-sm">{height} cm</span>
                   </div>
                   <input
@@ -592,8 +592,8 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                   />
                 </div>
 
-                <div className="bg-neutral-950/60 p-4 rounded-2xl border border-neutral-800/80 flex flex-col gap-2">
-                  <label className="text-xs font-semibold text-neutral-200">Kūno sudėjimas:</label>
+                <div className="bg-neutral-100/60 p-4 rounded-2xl border border-neutral-300/80 flex flex-col gap-2">
+                  <label className="text-xs font-semibold text-neutral-900">Kūno sudėjimas:</label>
                   <div className="grid grid-cols-2 gap-2">
                     {[
                       { id: 'slim', label: 'Lieknas' },
@@ -608,7 +608,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                         className={`p-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
                           build === b.id
                             ? 'bg-amber-400/10 border-amber-400 text-amber-300 font-bold'
-                            : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:text-white'
+                            : 'bg-neutral-200 border-neutral-300 text-neutral-600 hover:text-neutral-900'
                         }`}
                       >
                         {b.label}
@@ -617,8 +617,8 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-neutral-950/60 p-4 rounded-2xl border border-neutral-800/80 flex flex-col gap-2">
-                  <label className="text-xs font-semibold text-neutral-200">Pasirinkite dydį:</label>
+                <div className="bg-neutral-100/60 p-4 rounded-2xl border border-neutral-300/80 flex flex-col gap-2">
+                  <label className="text-xs font-semibold text-neutral-900">Pasirinkite dydį:</label>
                   <div className="grid grid-cols-6 gap-1.5 font-mono">
                     {(['XS', 'S', 'M', 'L', 'XL', 'XXL'] as const).map((sz) => (
                       <button
@@ -627,8 +627,8 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                         onClick={() => setSelectedSize(sz)}
                         className={`py-2 rounded-xl text-xs font-bold transition text-center cursor-pointer ${
                           selectedSize === sz
-                            ? 'bg-amber-400 text-neutral-950 shadow-md'
-                            : 'bg-neutral-900 border border-neutral-800 text-neutral-300 hover:border-neutral-700'
+                            ? 'bg-amber-400 text-neutral-100 shadow-md'
+                            : 'bg-neutral-200 border border-neutral-300 text-neutral-800 hover:border-neutral-400'
                         }`}
                       >
                         {sz}
@@ -639,8 +639,8 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
               </div>
 
               {/* D3 Canvas Card */}
-              <div className="lg:col-span-7 bg-neutral-950 rounded-2xl border border-neutral-800 p-4 flex flex-col items-center justify-center">
-                <div className="w-full flex items-center justify-between text-xs font-mono text-neutral-400 mb-2">
+              <div className="lg:col-span-7 bg-neutral-100 rounded-2xl border border-neutral-300 p-4 flex flex-col items-center justify-center">
+                <div className="w-full flex items-center justify-between text-xs font-mono text-neutral-600 mb-2">
                   <span className="text-white font-semibold">
                     {product.name} ({selectedSize} · {selectedFit.toUpperCase()})
                   </span>
@@ -653,9 +653,9 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                   className="w-full max-w-[340px] h-[320px] select-none"
                 />
 
-                <div className="w-full flex items-center justify-center gap-4 text-[10px] font-mono text-neutral-500 pt-1">
+                <div className="w-full flex items-center justify-center gap-4 text-[10px] font-mono text-neutral-400 pt-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-neutral-600" />
+                    <span className="w-2 h-2 rounded-full bg-neutral-500" />
                     <span>Kūno siluetas</span>
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -679,10 +679,10 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
         </div>
 
         {/* Modal Footer / Action CTA */}
-        <div className="px-6 py-4 bg-neutral-950/70 border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-xs text-neutral-400 font-mono">
+        <div className="px-6 py-4 bg-neutral-100/70 border-t border-neutral-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3 text-xs text-neutral-600 font-mono">
             <span>Parinktas dydis:</span>
-            <span className="px-2.5 py-1 rounded-lg bg-neutral-800 text-white font-bold border border-neutral-700">
+            <span className="px-2.5 py-1 rounded-lg bg-neutral-300 text-white font-bold border border-neutral-400">
               {selectedSize} ({selectedFit.toUpperCase()})
             </span>
             <span className="text-emerald-400">✓ Atitinka Europinius standartus</span>
@@ -690,7 +690,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
 
           <button
             onClick={handleApply}
-            className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-98"
+            className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-98"
           >
             <Check className="w-4 h-4" />
             <span>Pritaikyti {selectedSize} dydį 3D Laboratorijoje</span>

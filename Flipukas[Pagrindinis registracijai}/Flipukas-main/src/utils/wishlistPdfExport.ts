@@ -106,7 +106,7 @@ export async function exportWishlistToPdf(
     doc.roundedRect(margin, y, contentWidth, cardHeight, 2, 2, 'FD');
 
     // Left Accent Strip with item color
-    const primaryHex = item.customization?.primaryColor || '#18181b';
+    const primaryHex = item.customization?.primaryColor || '#e7e5e4';
     const rgb = hexToRgb(primaryHex);
     doc.setFillColor(rgb.r, rgb.g, rgb.b);
     doc.rect(margin, y, 4, cardHeight, 'F');
@@ -167,7 +167,7 @@ export async function exportWishlistToPdf(
       ? `Siuvinėjimas: „${item.customization.customText.trim()}“`
       : 'Siuvinėjimas: Nenumatytas';
     doc.text(
-      `Spalva: ${item.customization?.primaryColor || '#18181b'}  •  ${customTextVal}`,
+      `Spalva: ${item.customization?.primaryColor || '#e7e5e4'}  •  ${customTextVal}`,
       textX,
       y + 28
     );

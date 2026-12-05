@@ -444,10 +444,10 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
   };
 
   return (
-    <div className={`flex flex-col gap-4 text-neutral-100 ${isModal ? 'p-6 max-h-[88vh] overflow-y-auto' : ''}`}>
+    <div className={`flex flex-col gap-4 text-neutral-700 ${isModal ? 'p-6 max-h-[88vh] overflow-y-auto' : ''}`}>
       {/* Header (when modal) */}
       {isModal && (
-        <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
+        <div className="flex items-center justify-between pb-3 border-b border-neutral-300">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
               <Sparkles className="w-5 h-5" />
@@ -456,7 +456,7 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
               <h3 className="font-display font-bold text-lg text-white">
                 Interaktyvi Audinių ir Pynimų Laboratorija
               </h3>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-neutral-600">
                 Detali mikro-tekstūros apžiūra prieš pritaikant 3D modeliui (Šilkas, Džinsas, Vilna ir kt.)
               </p>
             </div>
@@ -464,7 +464,7 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
           {onClose && (
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
+              className="p-2 rounded-xl text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -475,11 +475,11 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
       {/* 1. Fabric Swatches Selector Carousel / Grid */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-neutral-300 flex items-center gap-1.5">
+          <label className="text-xs font-semibold uppercase tracking-wider text-neutral-800 flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5 text-amber-400" />
             Pasirinkite Medžiagą Apžiūrai:
           </label>
-          <span className="text-[11px] text-neutral-400">
+          <span className="text-[11px] text-neutral-600">
             {FABRICS.length} aukštos kokybės tekstilės pavyzdžiai
           </span>
         </div>
@@ -496,36 +496,36 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
                 className={`relative p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between group ${
                   isInspected
                     ? 'border-amber-400 bg-amber-400/10 ring-1 ring-amber-400/40 shadow-md'
-                    : 'border-neutral-800 bg-neutral-900/60 hover:border-neutral-700 hover:bg-neutral-800/50'
+                    : 'border-neutral-300 bg-neutral-200/60 hover:border-neutral-400 hover:bg-neutral-300/50'
                 }`}
               >
                 {/* Active model badge */}
                 {isModelActive && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-emerald-500 text-neutral-950 text-[9px] font-bold px-1.5 py-0.5 rounded-full flex items-center gap-0.5 shadow">
+                  <span className="absolute -top-1.5 -right-1.5 bg-emerald-500 text-neutral-100 text-[9px] font-bold px-1.5 py-0.5 rounded-full flex items-center gap-0.5 shadow">
                     <Check className="w-2.5 h-2.5" /> 3D Modelis
                   </span>
                 )}
 
                 <div>
                   <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-neutral-800/80 text-amber-400 border border-neutral-700">
+                    <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-neutral-300/80 text-amber-400 border border-neutral-400">
                       {fabric.textureType}
                     </span>
                     <span className="text-[11px] font-mono text-emerald-400 font-semibold">
                       {fabric.priceDelta > 0 ? `+${fabric.priceDelta} €` : 'Bazinė'}
                     </span>
                   </div>
-                  <h4 className="font-semibold text-xs text-neutral-100 group-hover:text-amber-400 transition truncate">
+                  <h4 className="font-semibold text-xs text-neutral-700 group-hover:text-amber-400 transition truncate">
                     {fabric.nameLt}
                   </h4>
-                  <p className="text-[10px] text-neutral-400 line-clamp-1 mt-0.5">
+                  <p className="text-[10px] text-neutral-600 line-clamp-1 mt-0.5">
                     {fabric.badge}
                   </p>
                 </div>
 
-                <div className="mt-2 pt-1.5 border-t border-neutral-800/80 flex items-center justify-between text-[10px] text-neutral-400">
+                <div className="mt-2 pt-1.5 border-t border-neutral-300/80 flex items-center justify-between text-[10px] text-neutral-600">
                   <span>{fabric.gsm ? `${fabric.gsm} GSM` : 'Standartinis'}</span>
-                  <span className={`text-[10px] font-medium ${isInspected ? 'text-amber-400' : 'text-neutral-500'}`}>
+                  <span className={`text-[10px] font-medium ${isInspected ? 'text-amber-400' : 'text-neutral-400'}`}>
                     {isInspected ? 'Apžiūrima' : 'Peržiūrėti'}
                   </span>
                 </div>
@@ -536,9 +536,9 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
       </div>
 
       {/* 2. Interactive Close-Up High-Res Texture Viewport & Loupe */}
-      <div className="bg-neutral-900/90 rounded-2xl border border-neutral-800 p-4 shadow-xl flex flex-col gap-3">
+      <div className="bg-neutral-200/90 rounded-2xl border border-neutral-300 p-4 shadow-xl flex flex-col gap-3">
         {/* Viewport Control Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800/80 pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-300/80 pb-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-white flex items-center gap-1.5">
               <Eye className="w-4 h-4 text-amber-400" />
@@ -555,8 +555,8 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
               onClick={() => setIsCompareMode(!isCompareMode)}
               className={`px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 transition ${
                 isCompareMode
-                  ? 'bg-amber-400 text-neutral-950 font-bold'
-                  : 'bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-700'
+                  ? 'bg-amber-400 text-neutral-100 font-bold'
+                  : 'bg-neutral-300 text-neutral-800 hover:text-neutral-900 border border-neutral-400'
               }`}
             >
               <Columns className="w-3.5 h-3.5" />
@@ -569,8 +569,8 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
               title="Perjungti spalvinį atvaizdavimą"
               className={`px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 transition ${
                 useGarmentColor
-                  ? 'bg-neutral-800 text-neutral-200 border border-neutral-700'
-                  : 'bg-neutral-800/40 text-neutral-400 border border-neutral-800'
+                  ? 'bg-neutral-300 text-neutral-900 border border-neutral-400'
+                  : 'bg-neutral-300/40 text-neutral-600 border border-neutral-300'
               }`}
             >
               <div
@@ -589,7 +589,7 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
           >
             {/* Primary Inspected Canvas */}
             <div className="flex flex-col gap-1.5">
-              <div className="relative rounded-xl overflow-hidden border border-neutral-700/80 bg-neutral-950 shadow-inner group">
+              <div className="relative rounded-xl overflow-hidden border border-neutral-400/80 bg-neutral-100 shadow-inner group">
                 <canvas
                   ref={mainCanvasRef}
                   width={600}
@@ -604,13 +604,13 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
                 />
 
                 {/* Loupe HUD Overlay Badges */}
-                <div className="absolute top-2.5 left-2.5 bg-neutral-950/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-neutral-700 text-[11px] font-mono flex items-center gap-2">
+                <div className="absolute top-2.5 left-2.5 bg-neutral-100/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-neutral-400 text-[11px] font-mono flex items-center gap-2">
                   <span className="text-amber-400 font-bold">{inspectedFabric.nameLt}</span>
-                  <span className="text-neutral-400">|</span>
-                  <span className="text-neutral-300">{zoomLevel}× Makro</span>
+                  <span className="text-neutral-600">|</span>
+                  <span className="text-neutral-800">{zoomLevel}× Makro</span>
                 </div>
 
-                <div className="absolute top-2.5 right-2.5 bg-neutral-950/80 backdrop-blur-md px-2 py-1 rounded-lg border border-neutral-700 text-[10px] text-neutral-300">
+                <div className="absolute top-2.5 right-2.5 bg-neutral-100/80 backdrop-blur-md px-2 py-1 rounded-lg border border-neutral-400 text-[10px] text-neutral-800">
                   Vilkite pynimui pasukti
                 </div>
 
@@ -619,7 +619,7 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
                   <button
                     onClick={() => setPan({ x: 0, y: 0 })}
                     title="Atstatyti poziciją"
-                    className="absolute bottom-2.5 right-2.5 bg-neutral-900/80 p-1.5 rounded-lg border border-neutral-700 text-neutral-300 hover:text-white"
+                    className="absolute bottom-2.5 right-2.5 bg-neutral-200/80 p-1.5 rounded-lg border border-neutral-400 text-neutral-800 hover:text-neutral-900"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                   </button>
@@ -630,7 +630,7 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
             {/* Compare Canvas (when active) */}
             {isCompareMode && (
               <div className="flex flex-col gap-1.5">
-                <div className="relative rounded-xl overflow-hidden border border-neutral-700/80 bg-neutral-950 shadow-inner">
+                <div className="relative rounded-xl overflow-hidden border border-neutral-400/80 bg-neutral-100 shadow-inner">
                   <canvas
                     ref={compareCanvasRef}
                     width={600}
@@ -644,17 +644,17 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
                     }`}
                   />
 
-                  <div className="absolute top-2.5 left-2.5 bg-neutral-950/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-neutral-700 text-[11px] font-mono flex items-center gap-2">
+                  <div className="absolute top-2.5 left-2.5 bg-neutral-100/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-neutral-400 text-[11px] font-mono flex items-center gap-2">
                     <span className="text-emerald-400 font-bold">{compareFabric.nameLt}</span>
-                    <span className="text-neutral-400">|</span>
-                    <span className="text-neutral-300">{zoomLevel}× Makro</span>
+                    <span className="text-neutral-600">|</span>
+                    <span className="text-neutral-800">{zoomLevel}× Makro</span>
                   </div>
 
                   <div className="absolute top-2.5 right-2.5">
                     <select
                       value={compareFabricId}
                       onChange={(e) => setCompareFabricId(e.target.value)}
-                      className="bg-neutral-900 text-neutral-200 text-xs px-2 py-1 rounded-lg border border-neutral-700 focus:outline-none focus:border-amber-400"
+                      className="bg-neutral-200 text-neutral-900 text-xs px-2 py-1 rounded-lg border border-neutral-400 focus:outline-none focus:border-amber-400"
                     >
                       {FABRICS.map((f) => (
                         <option key={f.id} value={f.id}>
@@ -669,10 +669,10 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
           </div>
 
           {/* Interactive Zoom & Lighting Sliders Bar */}
-          <div className="mt-3 p-3 rounded-xl bg-neutral-950/60 border border-neutral-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-3 p-3 rounded-xl bg-neutral-100/60 border border-neutral-300 flex flex-wrap items-center justify-between gap-3">
             {/* Zoom Controls */}
             <div className="flex items-center gap-1.5">
-              <span className="text-xs text-neutral-400 flex items-center gap-1 mr-1">
+              <span className="text-xs text-neutral-600 flex items-center gap-1 mr-1">
                 <ZoomIn className="w-3.5 h-3.5 text-amber-400" />
                 Didinimas:
               </span>
@@ -687,8 +687,8 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
                   onClick={() => setZoomLevel(opt.level)}
                   className={`px-2 py-1 rounded-lg text-xs font-mono transition ${
                     zoomLevel === opt.level
-                      ? 'bg-amber-400 text-neutral-950 font-bold'
-                      : 'bg-neutral-800/80 text-neutral-300 hover:text-white hover:bg-neutral-700'
+                      ? 'bg-amber-400 text-neutral-100 font-bold'
+                      : 'bg-neutral-300/80 text-neutral-800 hover:text-neutral-900 hover:bg-neutral-400'
                   }`}
                 >
                   {opt.label}
@@ -699,16 +699,16 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
             {/* Specular Light Angle Slider */}
             <div className="flex items-center gap-2 min-w-[200px]">
               <Sun className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span className="text-xs text-neutral-400 shrink-0">Šviesos kampas:</span>
+              <span className="text-xs text-neutral-600 shrink-0">Šviesos kampas:</span>
               <input
                 type="range"
                 min="0"
                 max="360"
                 value={lightAngle}
                 onChange={(e) => setLightAngle(Number(e.target.value))}
-                className="w-full accent-amber-400 h-1.5 bg-neutral-800 rounded-lg cursor-pointer"
+                className="w-full accent-amber-400 h-1.5 bg-neutral-300 rounded-lg cursor-pointer"
               />
-              <span className="text-xs font-mono text-neutral-300 w-9 text-right">
+              <span className="text-xs font-mono text-neutral-800 w-9 text-right">
                 {lightAngle}°
               </span>
             </div>
@@ -716,31 +716,31 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
         </div>
 
         {/* 3. Technical Textile Specifications Sheet */}
-        <div className="mt-2 p-3.5 rounded-xl bg-neutral-950/80 border border-neutral-800/90 flex flex-col gap-2.5">
+        <div className="mt-2 p-3.5 rounded-xl bg-neutral-100/80 border border-neutral-300/90 flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-semibold text-neutral-200 flex items-center gap-1.5">
+            <h4 className="text-xs font-semibold text-neutral-900 flex items-center gap-1.5">
               <Info className="w-3.5 h-3.5 text-amber-400" />
               Tekstilės Specifikacija & Savybės:
             </h4>
-            <span className="text-xs font-mono text-neutral-400">
+            <span className="text-xs font-mono text-neutral-600">
               {inspectedFabric.composition || '100% Sertifikuota tekstilė'}
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
             {/* GSM Weight */}
-            <div className="p-2 rounded-lg bg-neutral-900 border border-neutral-800/80">
-              <span className="text-neutral-400 text-[10px] block flex items-center gap-1">
+            <div className="p-2 rounded-lg bg-neutral-200 border border-neutral-300/80">
+              <span className="text-neutral-600 text-[10px] block flex items-center gap-1">
                 <Scale className="w-3 h-3 text-amber-400" /> Tankis / Svoris:
               </span>
-              <span className="font-bold text-neutral-100 text-xs mt-0.5 block">
+              <span className="font-bold text-neutral-700 text-xs mt-0.5 block">
                 {inspectedFabric.gsm ? `${inspectedFabric.gsm} g/m²` : '380 g/m²'}
               </span>
             </div>
 
             {/* Breathability */}
-            <div className="p-2 rounded-lg bg-neutral-900 border border-neutral-800/80">
-              <span className="text-neutral-400 text-[10px] block flex items-center gap-1">
+            <div className="p-2 rounded-lg bg-neutral-200 border border-neutral-300/80">
+              <span className="text-neutral-600 text-[10px] block flex items-center gap-1">
                 <Wind className="w-3 h-3 text-cyan-400" /> Kvėpavimas:
               </span>
               <div className="flex items-center gap-1 mt-1">
@@ -750,7 +750,7 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
                     className={`w-2 h-2 rounded-full ${
                       i < (inspectedFabric.breathability || 4)
                         ? 'bg-cyan-400'
-                        : 'bg-neutral-800'
+                        : 'bg-neutral-300'
                     }`}
                   />
                 ))}
@@ -758,8 +758,8 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
             </div>
 
             {/* Warmth */}
-            <div className="p-2 rounded-lg bg-neutral-900 border border-neutral-800/80">
-              <span className="text-neutral-400 text-[10px] block flex items-center gap-1">
+            <div className="p-2 rounded-lg bg-neutral-200 border border-neutral-300/80">
+              <span className="text-neutral-600 text-[10px] block flex items-center gap-1">
                 <Thermometer className="w-3 h-3 text-rose-400" /> Šilumos izoliacija:
               </span>
               <div className="flex items-center gap-1 mt-1">
@@ -769,7 +769,7 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
                     className={`w-2 h-2 rounded-full ${
                       i < (inspectedFabric.warmth || 4)
                         ? 'bg-rose-400'
-                        : 'bg-neutral-800'
+                        : 'bg-neutral-300'
                     }`}
                   />
                 ))}
@@ -777,17 +777,17 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
             </div>
 
             {/* Drape */}
-            <div className="p-2 rounded-lg bg-neutral-900 border border-neutral-800/80">
-              <span className="text-neutral-400 text-[10px] block flex items-center gap-1">
+            <div className="p-2 rounded-lg bg-neutral-200 border border-neutral-300/80">
+              <span className="text-neutral-600 text-[10px] block flex items-center gap-1">
                 <Feather className="w-3 h-3 text-purple-400" /> Kritimas & Pojūtis:
               </span>
-              <span className="font-semibold text-neutral-200 text-[11px] mt-0.5 block truncate">
+              <span className="font-semibold text-neutral-900 text-[11px] mt-0.5 block truncate">
                 {inspectedFabric.drape || 'Minkštas'}
               </span>
             </div>
           </div>
 
-          <p className="text-xs text-neutral-300 leading-relaxed bg-neutral-900/40 p-2.5 rounded-lg border border-neutral-800/50">
+          <p className="text-xs text-neutral-800 leading-relaxed bg-neutral-200/40 p-2.5 rounded-lg border border-neutral-300/50">
             {inspectedFabric.description}
           </p>
         </div>
@@ -795,7 +795,7 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
         {/* 4. Action: Apply to 3D Model Button */}
         <div className="pt-2 flex items-center justify-between gap-3">
           <div className="text-xs">
-            <span className="text-neutral-400 block">Kainos pokytis:</span>
+            <span className="text-neutral-600 block">Kainos pokytis:</span>
             <span className="font-mono font-bold text-sm text-emerald-400">
               {inspectedFabric.priceDelta > 0 ? `+${inspectedFabric.priceDelta} €` : 'Bazinė kaina'}
             </span>
@@ -806,7 +806,7 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
             className={`flex-1 py-3 px-5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg ${
               isActiveOnModel
                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-default'
-                : 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-neutral-950 font-bold active:scale-[0.99] cursor-pointer'
+                : 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-neutral-100 font-bold active:scale-[0.99] cursor-pointer'
             }`}
           >
             {isActiveOnModel ? (

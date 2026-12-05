@@ -53,7 +53,7 @@ export const ARQuickQRModal: React.FC<ARQuickQRModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="max-w-md w-full bg-neutral-950 border border-neutral-800 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col gap-5 text-neutral-100 relative overflow-hidden"
+        className="max-w-md w-full bg-neutral-100 border border-neutral-300 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col gap-5 text-neutral-700 relative overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Ambient Top Glow */}
@@ -69,7 +69,7 @@ export const ARQuickQRModal: React.FC<ARQuickQRModalProps> = ({
               <h3 className="font-display font-bold text-base text-white">
                 Mobilus AR Režimas
               </h3>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-neutral-600">
                 Pamatyk {product.name} savo kambaryje 1:1 masteliu
               </p>
             </div>
@@ -78,14 +78,14 @@ export const ARQuickQRModal: React.FC<ARQuickQRModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-900 transition cursor-pointer"
+            className="p-1.5 rounded-xl text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200 transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* QR Code Card */}
-        <div className="flex flex-col items-center justify-center p-6 rounded-2xl bg-neutral-900/80 border border-neutral-800/90 relative group">
+        <div className="flex flex-col items-center justify-center p-6 rounded-2xl bg-neutral-200/80 border border-neutral-300/90 relative group">
           {/* Decorative Corner Reticles */}
           <div className="absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-amber-400/70" />
           <div className="absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-amber-400/70" />
@@ -159,14 +159,14 @@ export const ARQuickQRModal: React.FC<ARQuickQRModalProps> = ({
           </div>
 
           {/* Compatibility Badge */}
-          <div className="mt-4 flex items-center gap-2 text-xs font-mono text-neutral-300">
+          <div className="mt-4 flex items-center gap-2 text-xs font-mono text-neutral-800">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>Suderinama su iOS Safari & Android Chrome</span>
           </div>
         </div>
 
         {/* 3 Step Guidance */}
-        <div className="flex flex-col gap-2.5 text-xs text-neutral-300 bg-neutral-900/40 p-3.5 rounded-2xl border border-neutral-800/80">
+        <div className="flex flex-col gap-2.5 text-xs text-neutral-800 bg-neutral-200/40 p-3.5 rounded-2xl border border-neutral-300/80">
           <div className="flex items-start gap-2.5">
             <span className="w-5 h-5 rounded-full bg-amber-400/20 text-amber-300 font-mono font-bold text-[11px] flex items-center justify-center shrink-0">
               1
@@ -192,7 +192,7 @@ export const ARQuickQRModal: React.FC<ARQuickQRModalProps> = ({
           <button
             type="button"
             onClick={handleCopy}
-            className="w-full py-3 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-medium text-xs transition flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium text-xs transition flex items-center justify-center gap-2 cursor-pointer"
           >
             {copied ? (
               <>
@@ -214,7 +214,7 @@ export const ARQuickQRModal: React.FC<ARQuickQRModalProps> = ({
                 onClose();
                 onLaunchWebcamAR();
               }}
-              className="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-md active:scale-98"
+              className="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-md active:scale-98"
             >
               <Camera className="w-4 h-4" />
               <span>Išbandyti dabar su kompiuterio kamera</span>

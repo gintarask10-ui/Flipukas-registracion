@@ -41,7 +41,7 @@ export const TRENDING_COMMUNITY_STYLES: TrendingStyleItem[] = [
     author: 'Atelier Vilnius',
     product: PRODUCTS[0],
     customization: {
-      primaryColor: '#161618',
+      primaryColor: '#efede6',
       secondaryColor: '#374151',
       accentColor: '#06b6d4',
       hardwareColor: '#cbd5e1',
@@ -51,7 +51,7 @@ export const TRENDING_COMMUNITY_STYLES: TrendingStyleItem[] = [
       pattern: {
         type: 'cybergrid',
         scale: 4,
-        primaryColor: '#161618',
+        primaryColor: '#efede6',
         secondaryColor: '#06b6d4',
         opacity: 0.85,
         rotation: 0,
@@ -132,9 +132,9 @@ export const TRENDING_COMMUNITY_STYLES: TrendingStyleItem[] = [
     product: PRODUCTS.find((p) => p.type === 'jacket') || PRODUCTS[0],
     customization: {
       primaryColor: '#1e3a8a',
-      secondaryColor: '#161618',
+      secondaryColor: '#efede6',
       accentColor: '#f59e0b',
-      hardwareColor: '#1c1917',
+      hardwareColor: '#f5f1e6',
       fabricId: 'selvedge-denim',
       badgeType: 'aeroshift',
       customText: 'RAW-TWILL',
@@ -142,7 +142,7 @@ export const TRENDING_COMMUNITY_STYLES: TrendingStyleItem[] = [
         type: 'houndstooth',
         scale: 3,
         primaryColor: '#1e3a8a',
-        secondaryColor: '#161618',
+        secondaryColor: '#efede6',
         opacity: 0.7,
         rotation: 0,
         visible: true,
@@ -206,7 +206,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
     <>
       {/* 1. Real-Time Floating Community Alert Pill (Non-intrusive bottom-left) */}
       {!isDismissedByUser && isAlertVisible && (
-        <div className="fixed bottom-6 left-6 z-40 max-w-sm sm:max-w-md bg-neutral-900/95 backdrop-blur-md border border-amber-400/50 rounded-2xl p-3.5 shadow-2xl shadow-amber-500/10 flex items-start gap-3 animate-in slide-in-from-bottom duration-300">
+        <div className="fixed bottom-6 left-6 z-40 max-w-sm sm:max-w-md bg-neutral-200/95 backdrop-blur-md border border-amber-400/50 rounded-2xl p-3.5 shadow-2xl shadow-amber-500/10 flex items-start gap-3 animate-in slide-in-from-bottom duration-300">
           <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
             <Flame className="w-5 h-5 animate-pulse" />
           </div>
@@ -219,7 +219,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
               </span>
               <button
                 onClick={() => setIsDismissedByUser(true)}
-                className="text-neutral-500 hover:text-white p-0.5 rounded"
+                className="text-neutral-400 hover:text-neutral-900 p-0.5 rounded"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -228,7 +228,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
             <h5 className="font-bold text-xs text-white truncate">
               {currentTrend.title}
             </h5>
-            <p className="text-[11px] text-neutral-400 mt-0.5 line-clamp-1">
+            <p className="text-[11px] text-neutral-600 mt-0.5 line-clamp-1">
               🔥 <strong className="text-white">{currentTrend.activeViewers} pirkėjai</strong> šiuo metu apžiūri šį modelį ({currentTrend.ordersToday} užsakymai šiandien).
             </p>
 
@@ -238,7 +238,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
                   onApplyTrendingStyle(currentTrend);
                   setIsDismissedByUser(true);
                 }}
-                className="py-1 px-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-[11px] transition flex items-center gap-1 shadow-sm active:scale-95 cursor-pointer"
+                className="py-1 px-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-[11px] transition flex items-center gap-1 shadow-sm active:scale-95 cursor-pointer"
               >
                 <Sparkles className="w-3 h-3" />
                 <span>Pritaikyti šį stilių 3D modeliui</span>
@@ -246,7 +246,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
 
               <button
                 onClick={() => setIsAlertVisible(false)}
-                className="text-[11px] text-neutral-400 hover:text-neutral-200 transition"
+                className="text-[11px] text-neutral-600 hover:text-neutral-900 transition"
               >
                 Praleisti
               </button>
@@ -261,12 +261,12 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
           {/* Backdrop */}
           <div
             onClick={onCloseModal}
-            className="fixed inset-0 bg-neutral-950/85 backdrop-blur-md transition-opacity"
+            className="fixed inset-0 bg-neutral-100/85 backdrop-blur-md transition-opacity"
           />
 
-          <div className="relative w-full max-w-4xl bg-neutral-900 border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[90vh]">
+          <div className="relative w-full max-w-4xl bg-neutral-200 border border-neutral-300 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[90vh]">
             {/* Modal Header */}
-            <div className="px-6 py-5 border-b border-neutral-800 flex items-center justify-between gap-4 bg-neutral-950/80">
+            <div className="px-6 py-5 border-b border-neutral-300 flex items-center justify-between gap-4 bg-neutral-100/80">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
                   <Flame className="w-5 h-5" />
@@ -275,7 +275,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
                   <h3 className="font-display font-bold text-lg text-white">
                     Bendruomenės Mados Tendencijos (Trending Styles)
                   </h3>
-                  <p className="text-xs text-neutral-400">
+                  <p className="text-xs text-neutral-600">
                     Realaus laiko duomenimis paremtos populiariausios drabužių konfigūracijos
                   </p>
                 </div>
@@ -283,7 +283,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
 
               <button
                 onClick={onCloseModal}
-                className="p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
+                className="p-2 rounded-xl text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -295,7 +295,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
                 {TRENDING_COMMUNITY_STYLES.map((trend) => (
                   <div
                     key={trend.id}
-                    className="p-4 rounded-2xl border border-neutral-800 bg-neutral-950/80 hover:border-amber-400/50 transition-all flex flex-col justify-between group shadow-md"
+                    className="p-4 rounded-2xl border border-neutral-300 bg-neutral-100/80 hover:border-amber-400/50 transition-all flex flex-col justify-between group shadow-md"
                   >
                     <div>
                       {/* Top Badges */}
@@ -311,7 +311,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
 
                       {/* Visual Swatch Color Card */}
                       <div
-                        className="h-32 rounded-xl border border-neutral-800 mb-3 flex flex-col items-center justify-center relative overflow-hidden p-3"
+                        className="h-32 rounded-xl border border-neutral-300 mb-3 flex flex-col items-center justify-center relative overflow-hidden p-3"
                         style={{ backgroundColor: `${trend.customization.primaryColor}22` }}
                       >
                         <div
@@ -325,7 +325,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
                         <span className="text-xs font-bold text-white tracking-wide">
                           {trend.fabric.nameLt}
                         </span>
-                        <span className="text-[10px] font-mono text-neutral-400 uppercase">
+                        <span className="text-[10px] font-mono text-neutral-600 uppercase">
                           {trend.customization.fitMode} kirpimas
                         </span>
                       </div>
@@ -333,12 +333,12 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
                       <h4 className="font-display font-bold text-sm text-white group-hover:text-amber-400 transition">
                         {trend.title}
                       </h4>
-                      <p className="text-xs text-neutral-400 mt-0.5 line-clamp-2">
+                      <p className="text-xs text-neutral-600 mt-0.5 line-clamp-2">
                         {trend.tagline}
                       </p>
 
                       {/* Community Stats */}
-                      <div className="mt-3 pt-2 border-t border-neutral-800/80 flex items-center justify-between text-[11px] font-mono text-neutral-400">
+                      <div className="mt-3 pt-2 border-t border-neutral-300/80 flex items-center justify-between text-[11px] font-mono text-neutral-600">
                         <span className="flex items-center gap-1 text-emerald-400 font-semibold">
                           <Users className="w-3 h-3" /> {trend.activeViewers} dabar apžiūri
                         </span>
@@ -352,7 +352,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
                         onApplyTrendingStyle(trend);
                         onCloseModal();
                       }}
-                      className="mt-4 w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-400/20 active:scale-95 cursor-pointer"
+                      className="mt-4 w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-400/20 active:scale-95 cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Pritaikyti šį stilių 3D modelyje</span>
@@ -363,11 +363,11 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 border-t border-neutral-800 bg-neutral-950 flex items-center justify-between text-xs text-neutral-400">
+            <div className="px-6 py-4 border-t border-neutral-300 bg-neutral-100 flex items-center justify-between text-xs text-neutral-600">
               <span>Duomenys atnaujinami realiu laiku iš bendruomenės užsakymų</span>
               <button
                 onClick={onCloseModal}
-                className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-medium transition cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium transition cursor-pointer"
               >
                 Uždaryti
               </button>

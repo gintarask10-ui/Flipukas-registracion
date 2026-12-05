@@ -143,13 +143,13 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-neutral-950/85 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-neutral-100/85 backdrop-blur-md transition-opacity"
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-3xl bg-neutral-900 border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-3xl bg-neutral-200 border border-neutral-300 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-neutral-800 bg-neutral-950/90 flex items-center justify-between gap-4">
+        <div className="px-6 py-5 border-b border-neutral-300 bg-neutral-100/90 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
               <Truck className="w-5 h-5" />
@@ -163,7 +163,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                   LIVE
                 </span>
               </div>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-neutral-600">
                 Realaus laiko individualaus 3D drabužio gamybos ir pristatymo eiga
               </p>
             </div>
@@ -171,7 +171,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
+            className="p-2 rounded-xl text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -191,10 +191,10 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
         {/* Main Content Area */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 flex flex-col gap-6">
           {/* Top Info Banner: Order ID, Carrier, Tracking Code */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-neutral-950 border border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-4 sm:p-5 rounded-2xl bg-neutral-100 border border-neutral-300 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
-                <span className="text-xs text-neutral-400">Užsakymo numeris:</span>
+                <span className="text-xs text-neutral-600">Užsakymo numeris:</span>
                 <span className="font-mono font-bold text-white text-sm">
                   {activeOrder.id}
                 </span>
@@ -202,7 +202,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                   <select
                     value={activeOrder.id}
                     onChange={(e) => setSelectedOrderId(e.target.value)}
-                    className="ml-2 px-2 py-1 bg-neutral-900 border border-neutral-750 rounded-lg text-xs text-amber-400 font-mono focus:outline-none"
+                    className="ml-2 px-2 py-1 bg-neutral-200 border border-neutral-300 rounded-lg text-xs text-amber-400 font-mono focus:outline-none"
                   >
                     {orders.map((o) => (
                       <option key={o.id} value={o.id}>
@@ -213,18 +213,18 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-300 mt-1">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-800 mt-1">
                 <span className="flex items-center gap-1.5 font-medium">
-                  <Building className="w-3.5 h-3.5 text-neutral-400" />
+                  <Building className="w-3.5 h-3.5 text-neutral-600" />
                   {activeOrder.carrier}
                 </span>
-                <span className="text-neutral-600">•</span>
-                <span className="flex items-center gap-1 font-mono text-neutral-200">
+                <span className="text-neutral-500">•</span>
+                <span className="flex items-center gap-1 font-mono text-neutral-900">
                   Nr.: {activeOrder.trackingNumber}
                   <button
                     onClick={handleCopyTracking}
                     title="Kopijuoti sekimo kodą"
-                    className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white transition ml-1"
+                    className="p-1 rounded hover:bg-neutral-300 text-neutral-600 hover:text-neutral-900 transition ml-1"
                   >
                     {copiedTracking ? (
                       <Check className="w-3.5 h-3.5 text-emerald-400" />
@@ -237,8 +237,8 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
             </div>
 
             {/* Estimated Delivery Status Box */}
-            <div className="px-4 py-3 rounded-xl bg-neutral-900/90 border border-neutral-800 flex flex-col items-start md:items-end">
-              <span className="text-[11px] font-mono uppercase text-neutral-400 tracking-wider">
+            <div className="px-4 py-3 rounded-xl bg-neutral-200/90 border border-neutral-300 flex flex-col items-start md:items-end">
+              <span className="text-[11px] font-mono uppercase text-neutral-600 tracking-wider">
                 Numatomas atvykimas
               </span>
               <span className="text-sm font-bold text-amber-400 font-mono mt-0.5">
@@ -261,7 +261,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
               </span>
             </div>
 
-            <div className="w-full h-3 bg-neutral-950 rounded-full overflow-hidden p-0.5 border border-neutral-800">
+            <div className="w-full h-3 bg-neutral-100 rounded-full overflow-hidden p-0.5 border border-neutral-300">
               <div
                 className="h-full bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 rounded-full transition-all duration-700 ease-out"
                 style={{ width: `${activeMeta.percent}%` }}
@@ -270,10 +270,10 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
           </div>
 
           {/* Live Timeline Stepper */}
-          <div className="relative flex flex-col gap-0 border border-neutral-800 rounded-2xl bg-neutral-950/60 p-4 sm:p-5 overflow-hidden">
-            <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-4 flex items-center justify-between">
+          <div className="relative flex flex-col gap-0 border border-neutral-300 rounded-2xl bg-neutral-100/60 p-4 sm:p-5 overflow-hidden">
+            <div className="text-xs font-mono uppercase tracking-widest text-neutral-600 mb-4 flex items-center justify-between">
               <span>Gamybos ir pristatymo etapai</span>
-              <span className="text-[11px] text-neutral-500 font-sans">
+              <span className="text-[11px] text-neutral-400 font-sans">
                 Atnaujinta prieš kelias akimirkas
               </span>
             </div>
@@ -291,7 +291,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                     {idx < ORDER_STATUS_ORDER.length - 1 && (
                       <div
                         className={`absolute left-4 top-8 w-0.5 h-8 transition-colors ${
-                          isPassed ? 'bg-amber-400/80' : 'bg-neutral-800'
+                          isPassed ? 'bg-amber-400/80' : 'bg-neutral-300'
                         }`}
                       />
                     )}
@@ -300,10 +300,10 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                     <div
                       className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 z-10 transition-all ${
                         isCurrent
-                          ? 'bg-amber-400 text-neutral-950 ring-4 ring-amber-400/20 shadow-lg'
+                          ? 'bg-amber-400 text-neutral-100 ring-4 ring-amber-400/20 shadow-lg'
                           : isPassed
                           ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                          : 'bg-neutral-900 text-neutral-600 border border-neutral-800'
+                          : 'bg-neutral-200 text-neutral-500 border border-neutral-300'
                       }`}
                     >
                       {getStepIcon(stepKey)}
@@ -318,7 +318,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                               ? 'text-amber-400'
                               : isPassed
                               ? 'text-white'
-                              : 'text-neutral-500'
+                              : 'text-neutral-400'
                           }`}
                         >
                           {stepMeta.titleLt}
@@ -338,14 +338,14 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
 
                       <p
                         className={`text-xs mt-1 ${
-                          isUpcoming ? 'text-neutral-600' : 'text-neutral-400'
+                          isUpcoming ? 'text-neutral-500' : 'text-neutral-600'
                         }`}
                       >
                         {stepMeta.descLt}
                       </p>
 
-                      <div className="flex items-center gap-1.5 text-[10px] text-neutral-500 font-mono mt-1">
-                        <MapPin className="w-3 h-3 text-neutral-500" />
+                      <div className="flex items-center gap-1.5 text-[10px] text-neutral-400 font-mono mt-1">
+                        <MapPin className="w-3 h-3 text-neutral-400" />
                         <span>{stepMeta.locationLt}</span>
                       </div>
                     </div>
@@ -356,7 +356,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
           </div>
 
           {/* Interactive Simulation Controls Panel */}
-          <div className="p-4 rounded-2xl bg-gradient-to-br from-neutral-950 to-neutral-900 border border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="p-4 rounded-2xl bg-gradient-to-br from-neutral-100 to-neutral-200 border border-neutral-300 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <button
                 type="button"
@@ -364,8 +364,8 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                 disabled={activeOrder.status === 'delivered'}
                 className={`py-2 px-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
                   isAutoSimulating
-                    ? 'bg-amber-400 text-neutral-950 shadow-md'
-                    : 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200'
+                    ? 'bg-amber-400 text-neutral-100 shadow-md'
+                    : 'bg-neutral-300 hover:bg-neutral-400 text-neutral-900'
                 }`}
               >
                 {isAutoSimulating ? (
@@ -385,7 +385,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                 type="button"
                 onClick={handleAdvanceStatus}
                 disabled={activeOrder.status === 'delivered'}
-                className="py-2 px-3 rounded-xl border border-neutral-700 bg-neutral-900 hover:bg-neutral-800 text-xs text-white font-medium flex items-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="py-2 px-3 rounded-xl border border-neutral-400 bg-neutral-200 hover:bg-neutral-300 text-xs text-white font-medium flex items-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <span>Kitas žingsnis</span>
                 <ChevronRight className="w-3.5 h-3.5 text-amber-400" />
@@ -396,7 +396,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
               type="button"
               onClick={handleStepBackStatus}
               disabled={activeOrder.status === 'confirmed'}
-              className="text-xs text-neutral-400 hover:text-white transition flex items-center gap-1 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+              className="text-xs text-neutral-600 hover:text-neutral-900 transition flex items-center gap-1 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
             >
               <RefreshCw className="w-3 h-3" />
               <span>Atstatyti ankstesnę būseną</span>
@@ -404,15 +404,15 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
           </div>
 
           {/* Recipient & Ordered Garments Summary */}
-          <div className="p-4 rounded-2xl bg-neutral-950/70 border border-neutral-800 text-xs">
+          <div className="p-4 rounded-2xl bg-neutral-100/70 border border-neutral-300 text-xs">
             <div className="font-bold text-white mb-2 flex items-center gap-2">
               <Package className="w-4 h-4 text-amber-400" />
               <span>Pristatymo detalės ir užsakyti gaminiai</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-neutral-400">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-neutral-600">
               <div>
-                <span className="text-neutral-500 block">Gavėjas:</span>
-                <span className="text-neutral-200 font-medium">
+                <span className="text-neutral-400 block">Gavėjas:</span>
+                <span className="text-neutral-900 font-medium">
                   {activeOrder.customerName} ({activeOrder.customerEmail})
                 </span>
                 <span className="block mt-0.5">
@@ -420,10 +420,10 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                 </span>
               </div>
               <div>
-                <span className="text-neutral-500 block">Užsakyti drabužiai:</span>
+                <span className="text-neutral-400 block">Užsakyti drabužiai:</span>
                 <div className="space-y-1 mt-0.5">
                   {activeOrder.items.map((item) => (
-                    <div key={item.id} className="text-neutral-300 font-mono text-[11px]">
+                    <div key={item.id} className="text-neutral-800 font-mono text-[11px]">
                       • {item.title} ({item.size}) — {item.fabricName}
                     </div>
                   ))}
@@ -437,15 +437,15 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 border-t border-neutral-800 bg-neutral-950 flex items-center justify-between">
-          <span className="text-xs text-neutral-400 flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-neutral-500" />
+        <div className="px-6 py-4 border-t border-neutral-300 bg-neutral-100 flex items-center justify-between">
+          <span className="text-xs text-neutral-600 flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-neutral-400" />
             <span>Atnaujinimai sinchronizuojami su Omniva & DPD API</span>
           </span>
 
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs transition cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs transition cursor-pointer"
           >
             Užverti sekimą
           </button>

@@ -1108,26 +1108,26 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 overflow-hidden">
       {/* Main Studio Modal Window */}
-      <div className="w-full max-w-6xl h-[92vh] max-h-[880px] bg-white text-neutral-900 rounded-3xl shadow-2xl border border-neutral-200 flex flex-col overflow-hidden">
+      <div className="w-full max-w-6xl h-[92vh] max-h-[880px] bg-white text-neutral-200 rounded-3xl shadow-2xl border border-neutral-900 flex flex-col overflow-hidden">
         {/* Top Canva Header Bar */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-neutral-200 bg-neutral-50 text-xs">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-neutral-900 bg-neutral-700 text-xs">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-neutral-950 font-bold shadow-sm">
+              <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-neutral-100 font-bold shadow-sm">
                 FP
               </div>
               <div>
-                <span className="font-bold text-sm text-neutral-900 font-display">Flipukas Canva Studija</span>
-                <span className="hidden sm:inline-block text-[11px] text-neutral-500 ml-2">Drabužių Grafika & Siuvinėjimas</span>
+                <span className="font-bold text-sm text-neutral-200 font-display">Flipukas Canva Studija</span>
+                <span className="hidden sm:inline-block text-[11px] text-neutral-400 ml-2">Drabužių Grafika & Siuvinėjimas</span>
               </div>
             </div>
 
             {/* Undo / Redo */}
-            <div className="flex items-center gap-1 ml-4 border-l border-neutral-200 pl-3">
+            <div className="flex items-center gap-1 ml-4 border-l border-neutral-900 pl-3">
               <button
                 onClick={handleUndo}
                 disabled={historyIndex <= 0}
-                className="p-1.5 rounded-lg border border-neutral-200 hover:bg-neutral-200 disabled:opacity-40 text-neutral-700 transition"
+                className="p-1.5 rounded-lg border border-neutral-900 hover:bg-neutral-900 disabled:opacity-40 text-neutral-400 transition"
                 title="Atšaukti (Ctrl+Z)"
               >
                 <Undo2 className="w-4 h-4" />
@@ -1135,7 +1135,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
               <button
                 onClick={handleRedo}
                 disabled={historyIndex >= history.length - 1}
-                className="p-1.5 rounded-lg border border-neutral-200 hover:bg-neutral-200 disabled:opacity-40 text-neutral-700 transition"
+                className="p-1.5 rounded-lg border border-neutral-900 hover:bg-neutral-900 disabled:opacity-40 text-neutral-400 transition"
                 title="Pakartoti (Ctrl+Y)"
               >
                 <Redo2 className="w-4 h-4" />
@@ -1144,7 +1144,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
           </div>
 
           {/* Center Placement on Garment Selector */}
-          <div className="flex items-center gap-1 bg-neutral-200/80 p-1 rounded-xl">
+          <div className="flex items-center gap-1 bg-neutral-900/80 p-1 rounded-xl">
             <button
               onClick={() => {
                 setPlacement('chest');
@@ -1152,8 +1152,8 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
               }}
               className={`px-3 py-1.5 rounded-lg font-medium text-xs transition ${
                 placement === 'chest'
-                  ? 'bg-white text-neutral-950 shadow-sm font-bold'
-                  : 'text-neutral-600 hover:text-neutral-900'
+                  ? 'bg-white text-neutral-100 shadow-sm font-bold'
+                  : 'text-neutral-500 hover:text-neutral-200'
               }`}
             >
               Krūtinė (Priekis)
@@ -1165,8 +1165,8 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
               }}
               className={`px-3 py-1.5 rounded-lg font-medium text-xs transition ${
                 placement === 'back'
-                  ? 'bg-white text-neutral-950 shadow-sm font-bold'
-                  : 'text-neutral-600 hover:text-neutral-900'
+                  ? 'bg-white text-neutral-100 shadow-sm font-bold'
+                  : 'text-neutral-500 hover:text-neutral-200'
               }`}
             >
               Didysis Printas (Nugara)
@@ -1178,8 +1178,8 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
               }}
               className={`px-3 py-1.5 rounded-lg font-medium text-xs transition ${
                 placement === 'pocket'
-                  ? 'bg-white text-neutral-950 shadow-sm font-bold'
-                  : 'text-neutral-600 hover:text-neutral-900'
+                  ? 'bg-white text-neutral-100 shadow-sm font-bold'
+                  : 'text-neutral-500 hover:text-neutral-200'
               }`}
             >
               Kišenė / Širdis
@@ -1193,7 +1193,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
               onClick={() => setShowGrid(!showGrid)}
               title="Rodyti tinklelio linijas"
               className={`p-2 rounded-xl border text-xs transition ${
-                showGrid ? 'bg-amber-100 border-amber-300 text-amber-900' : 'border-neutral-200 hover:bg-neutral-100 text-neutral-600'
+                showGrid ? 'bg-amber-100 border-amber-300 text-amber-900' : 'border-neutral-900 hover:bg-neutral-700 text-neutral-500'
               }`}
             >
               <Grid className="w-4 h-4" />
@@ -1207,7 +1207,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                 setWorkspaceTheme(next);
               }}
               title="Keisti drobės foną (Šviesus / Tamsus / Drabužio spalva)"
-              className="p-2 rounded-xl border border-neutral-200 hover:bg-neutral-100 text-neutral-600 text-xs flex items-center gap-1.5"
+              className="p-2 rounded-xl border border-neutral-900 hover:bg-neutral-700 text-neutral-500 text-xs flex items-center gap-1.5"
             >
               {workspaceTheme === 'light' ? (
                 <>
@@ -1221,7 +1221,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                 </>
               ) : (
                 <>
-                  <div className="w-3.5 h-3.5 rounded-full border border-neutral-400" style={{ backgroundColor: garmentColor }} />
+                  <div className="w-3.5 h-3.5 rounded-full border border-neutral-600" style={{ backgroundColor: garmentColor }} />
                   <span className="hidden sm:inline text-[11px]">Drabužis</span>
                 </>
               )}
@@ -1230,7 +1230,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             {/* Download PNG */}
             <button
               onClick={handleDownloadPNG}
-              className="p-2 rounded-xl border border-neutral-200 hover:bg-neutral-100 text-neutral-700 text-xs flex items-center gap-1"
+              className="p-2 rounded-xl border border-neutral-900 hover:bg-neutral-700 text-neutral-400 text-xs flex items-center gap-1"
               title="Atsisiųsti PNG failą"
             >
               <Download className="w-4 h-4" />
@@ -1244,7 +1244,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                 }
                 onClose();
               }}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-500 hover:to-yellow-500 text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-md shadow-amber-400/20 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-500 hover:to-yellow-500 text-neutral-100 font-bold text-xs flex items-center gap-1.5 shadow-md shadow-amber-400/20 cursor-pointer"
             >
               <Check className="w-4 h-4 stroke-[3]" />
               <span>Išsaugoti ant 3D</span>
@@ -1252,7 +1252,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-neutral-500 hover:text-neutral-900 hover:bg-neutral-200"
+              className="p-2 rounded-xl text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900"
             >
               <X className="w-4 h-4" />
             </button>
@@ -1262,11 +1262,11 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
         {/* Modal Body: Left Sidebar + Center Canvas Studio */}
         <div className="flex-1 flex overflow-hidden">
           {/* Left Vertical Icon Bar (Canva style) */}
-          <div className="w-18 bg-neutral-100 border-r border-neutral-200 flex flex-col items-center py-4 gap-3 shrink-0">
+          <div className="w-18 bg-neutral-700 border-r border-neutral-900 flex flex-col items-center py-4 gap-3 shrink-0">
             <button
               onClick={() => setActiveTab('shapes')}
               className={`w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition ${
-                activeTab === 'shapes' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-600 hover:bg-neutral-200'
+                activeTab === 'shapes' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-500 hover:bg-neutral-900'
               }`}
             >
               <Shapes className="w-5 h-5" />
@@ -1276,7 +1276,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             <button
               onClick={() => setActiveTab('stickers')}
               className={`w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition ${
-                activeTab === 'stickers' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-600 hover:bg-neutral-200'
+                activeTab === 'stickers' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-500 hover:bg-neutral-900'
               }`}
             >
               <Sparkles className="w-5 h-5" />
@@ -1286,7 +1286,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             <button
               onClick={() => setActiveTab('text')}
               className={`w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition ${
-                activeTab === 'text' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-600 hover:bg-neutral-200'
+                activeTab === 'text' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-500 hover:bg-neutral-900'
               }`}
             >
               <Type className="w-5 h-5" />
@@ -1296,7 +1296,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             <button
               onClick={() => setActiveTab('draw')}
               className={`w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition ${
-                activeTab === 'draw' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-600 hover:bg-neutral-200'
+                activeTab === 'draw' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-500 hover:bg-neutral-900'
               }`}
             >
               <Paintbrush className="w-5 h-5" />
@@ -1306,7 +1306,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             <button
               onClick={() => setActiveTab('upload')}
               className={`w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition ${
-                activeTab === 'upload' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-600 hover:bg-neutral-200'
+                activeTab === 'upload' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-500 hover:bg-neutral-900'
               }`}
             >
               <Upload className="w-5 h-5" />
@@ -1316,7 +1316,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             <button
               onClick={() => setActiveTab('templates')}
               className={`w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition ${
-                activeTab === 'templates' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-600 hover:bg-neutral-200'
+                activeTab === 'templates' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-500 hover:bg-neutral-900'
               }`}
             >
               <LayoutTemplate className="w-5 h-5" />
@@ -1325,13 +1325,13 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
           </div>
 
           {/* Secondary Options Drawer (Wide Canva flyout) */}
-          <div className="w-72 bg-neutral-50/70 border-r border-neutral-200 flex flex-col overflow-y-auto p-4 shrink-0">
+          <div className="w-72 bg-neutral-700/70 border-r border-neutral-900 flex flex-col overflow-y-auto p-4 shrink-0">
             {/* Tab: Shapes */}
             {activeTab === 'shapes' && (
               <div className="flex flex-col gap-4">
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-500 mb-1">Geometrinės Figūros</h4>
-                  <p className="text-[11px] text-neutral-500">Pasirink figūrą, kurią nori įdėti ant drabužio:</p>
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-400 mb-1">Geometrinės Figūros</h4>
+                  <p className="text-[11px] text-neutral-400">Pasirink figūrą, kurią nori įdėti ant drabužio:</p>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2">
@@ -1342,7 +1342,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                     { id: 'heart', label: 'Širdelė', icon: Heart, color: 'text-rose-500' },
                     { id: 'lightning', label: 'Žaibas', icon: Zap, color: 'text-amber-500' },
                     { id: 'circle', label: 'Apskritimas', icon: Circle, color: 'text-emerald-500' },
-                    { id: 'rect', label: 'Kvadratas', icon: Square, color: 'text-neutral-700' },
+                    { id: 'rect', label: 'Kvadratas', icon: Square, color: 'text-neutral-400' },
                     { id: 'diamond', label: 'Rombas', icon: DiamondIcon, color: 'text-purple-500' },
                     { id: 'triangle', label: 'Trikampis', icon: TriangleIcon, color: 'text-cyan-500' },
                   ].map((item) => {
@@ -1351,7 +1351,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                       <button
                         key={item.id}
                         onClick={() => addShape(item.id as any)}
-                        className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 hover:shadow-sm flex flex-col items-center gap-1.5 transition text-neutral-700"
+                        className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-400 hover:shadow-sm flex flex-col items-center gap-1.5 transition text-neutral-400"
                       >
                         <IconComp className={`w-6 h-6 ${item.color}`} />
                         <span className="text-[11px] font-medium">{item.label}</span>
@@ -1366,65 +1366,65 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             {activeTab === 'stickers' && (
               <div className="flex flex-col gap-4">
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-500 mb-1">Mados Ženklai & Lipdukai</h4>
-                  <p className="text-[11px] text-neutral-500">Gatvės stiliaus, technologijų ir baltiškos grafikos elementai:</p>
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-400 mb-1">Mados Ženklai & Lipdukai</h4>
+                  <p className="text-[11px] text-neutral-400">Gatvės stiliaus, technologijų ir baltiškos grafikos elementai:</p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <button
                     onClick={() => addBadge('barcode')}
-                    className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
+                    className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
                   >
                     <span className="font-mono text-xs tracking-tighter font-bold">|||| | || |||</span>
-                    <span className="text-[11px] font-semibold text-neutral-800">Brūkšninis Kodas</span>
+                    <span className="text-[11px] font-semibold text-neutral-300">Brūkšninis Kodas</span>
                   </button>
 
                   <button
                     onClick={() => addBadge('flame')}
-                    className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
+                    className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
                   >
                     <Flame className="w-5 h-5 text-red-500" />
-                    <span className="text-[11px] font-semibold text-neutral-800">Liepsna</span>
+                    <span className="text-[11px] font-semibold text-neutral-300">Liepsna</span>
                   </button>
 
                   <button
                     onClick={() => addBadge('smile')}
-                    className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
+                    className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
                   >
                     <Smile className="w-5 h-5 text-amber-500" />
-                    <span className="text-[11px] font-semibold text-neutral-800">Acid Smile</span>
+                    <span className="text-[11px] font-semibold text-neutral-300">Acid Smile</span>
                   </button>
 
                   <button
                     onClick={() => addBadge('vytis')}
-                    className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
+                    className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
                   >
                     <Shield className="w-5 h-5 text-amber-600" />
-                    <span className="text-[11px] font-semibold text-neutral-800">Gedimino Stulpai</span>
+                    <span className="text-[11px] font-semibold text-neutral-300">Gedimino Stulpai</span>
                   </button>
 
                   <button
                     onClick={() => addBadge('crown')}
-                    className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
+                    className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
                   >
                     <Crown className="w-5 h-5 text-amber-500" />
-                    <span className="text-[11px] font-semibold text-neutral-800">Karūna</span>
+                    <span className="text-[11px] font-semibold text-neutral-300">Karūna</span>
                   </button>
 
                   <button
                     onClick={() => addBadge('butterfly')}
-                    className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
+                    className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
                   >
                     <Sparkles className="w-5 h-5 text-purple-500" />
-                    <span className="text-[11px] font-semibold text-neutral-800">Drugelis</span>
+                    <span className="text-[11px] font-semibold text-neutral-300">Drugelis</span>
                   </button>
 
                   <button
                     onClick={() => addBadge('cross')}
-                    className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
+                    className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-400 flex flex-col items-center gap-1 text-center"
                   >
-                    <div className="w-4 h-5 border-2 border-neutral-800 flex items-center justify-center font-bold text-xs">+</div>
-                    <span className="text-[11px] font-semibold text-neutral-800">Gothic Kryžius</span>
+                    <div className="w-4 h-5 border-2 border-neutral-300 flex items-center justify-center font-bold text-xs">+</div>
+                    <span className="text-[11px] font-semibold text-neutral-300">Gothic Kryžius</span>
                   </button>
                 </div>
               </div>
@@ -1434,26 +1434,26 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             {activeTab === 'text' && (
               <div className="flex flex-col gap-4">
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-500 mb-1">Teksto Redaktorius</h4>
-                  <p className="text-[11px] text-neutral-500">Pridėk tekstą ir pasirink jo šriftą bei stilių:</p>
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-400 mb-1">Teksto Redaktorius</h4>
+                  <p className="text-[11px] text-neutral-400">Pridėk tekstą ir pasirink jo šriftą bei stilių:</p>
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <button
                     onClick={() => addText('DIDELĖ ANTRAŠTĖ')}
-                    className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 text-left font-display font-extrabold text-base text-neutral-900"
+                    className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-400 text-left font-display font-extrabold text-base text-neutral-200"
                   >
                     + Didelė antraštė
                   </button>
                   <button
                     onClick={() => addText('VILNIUS TECHWEAR', 'stitch')}
-                    className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 text-left font-mono text-xs text-amber-600 font-bold"
+                    className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-400 text-left font-mono text-xs text-amber-600 font-bold"
                   >
                     + Siuvinėtas techninis tekstas
                   </button>
                   <button
                     onClick={() => addText('CYBER SHIFT', 'glow')}
-                    className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 text-left font-display text-sm text-sky-600 font-bold"
+                    className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-400 text-left font-display text-sm text-sky-600 font-bold"
                   >
                     + Neoninis švytintis tekstas
                   </button>
@@ -1465,8 +1465,8 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             {activeTab === 'draw' && (
               <div className="flex flex-col gap-4">
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-500 mb-1">Laisvas Piešimas & Siūlės</h4>
-                  <p className="text-[11px] text-neutral-500">Vilk pele ant drobės, kad pieštum ar siuvinėtum:</p>
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-400 mb-1">Laisvas Piešimas & Siūlės</h4>
+                  <p className="text-[11px] text-neutral-400">Vilk pele ant drobės, kad pieštum ar siuvinėtum:</p>
                 </div>
 
                 {/* Tool choices */}
@@ -1474,7 +1474,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                   <button
                     onClick={() => setDrawTool('stitch')}
                     className={`p-2.5 rounded-xl border flex flex-col items-center gap-1 transition ${
-                      drawTool === 'stitch' ? 'bg-amber-100 border-amber-400 font-bold text-amber-900' : 'bg-white border-neutral-200 text-neutral-700'
+                      drawTool === 'stitch' ? 'bg-amber-100 border-amber-400 font-bold text-amber-900' : 'bg-white border-neutral-900 text-neutral-400'
                     }`}
                   >
                     <Feather className="w-4 h-4 text-amber-600" />
@@ -1484,7 +1484,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                   <button
                     onClick={() => setDrawTool('spray')}
                     className={`p-2.5 rounded-xl border flex flex-col items-center gap-1 transition ${
-                      drawTool === 'spray' ? 'bg-amber-100 border-amber-400 font-bold text-amber-900' : 'bg-white border-neutral-200 text-neutral-700'
+                      drawTool === 'spray' ? 'bg-amber-100 border-amber-400 font-bold text-amber-900' : 'bg-white border-neutral-900 text-neutral-400'
                     }`}
                   >
                     <Paintbrush className="w-4 h-4 text-red-500" />
@@ -1494,7 +1494,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                   <button
                     onClick={() => setDrawTool('brush')}
                     className={`p-2.5 rounded-xl border flex flex-col items-center gap-1 transition ${
-                      drawTool === 'brush' ? 'bg-amber-100 border-amber-400 font-bold text-amber-900' : 'bg-white border-neutral-200 text-neutral-700'
+                      drawTool === 'brush' ? 'bg-amber-100 border-amber-400 font-bold text-amber-900' : 'bg-white border-neutral-900 text-neutral-400'
                     }`}
                   >
                     <Paintbrush className="w-4 h-4 text-sky-500" />
@@ -1504,17 +1504,17 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                   <button
                     onClick={() => setDrawTool('eraser')}
                     className={`p-2.5 rounded-xl border flex flex-col items-center gap-1 transition ${
-                      drawTool === 'eraser' ? 'bg-amber-100 border-amber-400 font-bold text-amber-900' : 'bg-white border-neutral-200 text-neutral-700'
+                      drawTool === 'eraser' ? 'bg-amber-100 border-amber-400 font-bold text-amber-900' : 'bg-white border-neutral-900 text-neutral-400'
                     }`}
                   >
-                    <Eraser className="w-4 h-4 text-neutral-600" />
+                    <Eraser className="w-4 h-4 text-neutral-500" />
                     <span className="text-[11px]">Trintukas</span>
                   </button>
                 </div>
 
                 {/* Brush Width Slider */}
                 <div>
-                  <div className="flex justify-between text-xs text-neutral-600 mb-1">
+                  <div className="flex justify-between text-xs text-neutral-500 mb-1">
                     <span>Storis:</span>
                     <span className="font-mono">{drawWidth} px</span>
                   </div>
@@ -1530,14 +1530,14 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
 
                 {/* Color Palette for Drawing */}
                 <div>
-                  <div className="text-xs text-neutral-600 mb-2 font-medium">Siūlo / Dažų spalva:</div>
+                  <div className="text-xs text-neutral-500 mb-2 font-medium">Siūlo / Dažų spalva:</div>
                   <div className="grid grid-cols-6 gap-1.5">
                     {FASHION_PALETTE.slice(0, 18).map((col) => (
                       <button
                         key={col}
                         onClick={() => setDrawColor(col)}
                         className={`w-7 h-7 rounded-lg border transition ${
-                          drawColor === col ? 'ring-2 ring-amber-500 scale-110 border-white' : 'border-neutral-300'
+                          drawColor === col ? 'ring-2 ring-amber-500 scale-110 border-white' : 'border-neutral-800'
                         }`}
                         style={{ backgroundColor: col }}
                       />
@@ -1551,8 +1551,8 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             {activeTab === 'upload' && (
               <div className="flex flex-col gap-4">
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-500 mb-1">Įkelti Savo Nuotrauką</h4>
-                  <p className="text-[11px] text-neutral-500">Įkelk savo PNG, JPG logotipą ar nuotrauką ant drabužio:</p>
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-400 mb-1">Įkelti Savo Nuotrauką</h4>
+                  <p className="text-[11px] text-neutral-400">Įkelk savo PNG, JPG logotipą ar nuotrauką ant drabužio:</p>
                 </div>
 
                 <input
@@ -1569,7 +1569,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                 >
                   <Upload className="w-8 h-8 text-amber-500" />
                   <span className="text-xs font-bold">Pasirinkti failą iš kompiuterio</span>
-                  <span className="text-[10px] text-neutral-500">PNG su skaidriu fonu, JPG arba SVG</span>
+                  <span className="text-[10px] text-neutral-400">PNG su skaidriu fonu, JPG arba SVG</span>
                 </button>
               </div>
             )}
@@ -1578,58 +1578,58 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             {activeTab === 'templates' && (
               <div className="flex flex-col gap-3">
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-500 mb-1">Paruošti Šablonai</h4>
-                  <p className="text-[11px] text-neutral-500">Vieno paspaudimo mados dizainai:</p>
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-400 mb-1">Paruošti Šablonai</h4>
+                  <p className="text-[11px] text-neutral-400">Vieno paspaudimo mados dizainai:</p>
                 </div>
 
                 <button
                   onClick={() => loadPreset('cyber')}
-                  className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-sky-400 text-left shadow-sm transition"
+                  className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-sky-400 text-left shadow-sm transition"
                 >
                   <div className="text-xs font-bold text-sky-600">Cyberpunk Vilnius 8-Star</div>
-                  <div className="text-[11px] text-neutral-500 mt-0.5">Futuristinė žvaigždė & koordinatės</div>
+                  <div className="text-[11px] text-neutral-400 mt-0.5">Futuristinė žvaigždė & koordinatės</div>
                 </button>
 
                 <button
                   onClick={() => loadPreset('varsity')}
-                  className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-400 text-left shadow-sm transition"
+                  className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-400 text-left shadow-sm transition"
                 >
                   <div className="text-xs font-bold text-amber-600">Vintage Varsity 1996</div>
-                  <div className="text-[11px] text-neutral-500 mt-0.5">Lenktas lanko tekstas & herbas</div>
+                  <div className="text-[11px] text-neutral-400 mt-0.5">Lenktas lanko tekstas & herbas</div>
                 </button>
 
                 <button
                   onClick={() => loadPreset('flames')}
-                  className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-red-400 text-left shadow-sm transition"
+                  className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-red-400 text-left shadow-sm transition"
                 >
                   <div className="text-xs font-bold text-red-600">Streetwear Flame Rebel</div>
-                  <div className="text-[11px] text-neutral-500 mt-0.5">Ugnies grafika & brūkšninis kodas</div>
+                  <div className="text-[11px] text-neutral-400 mt-0.5">Ugnies grafika & brūkšninis kodas</div>
                 </button>
 
                 <button
                   onClick={() => loadPreset('heritage')}
-                  className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-amber-500 text-left shadow-sm transition"
+                  className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-amber-500 text-left shadow-sm transition"
                 >
                   <div className="text-xs font-bold text-amber-700">Baltic Modern Heritage</div>
-                  <div className="text-[11px] text-neutral-500 mt-0.5">Gedimino stulpai & Lietuva</div>
+                  <div className="text-[11px] text-neutral-400 mt-0.5">Gedimino stulpai & Lietuva</div>
                 </button>
 
                 <button
                   onClick={() => loadPreset('smile')}
-                  className="p-3 rounded-xl bg-white border border-neutral-200 hover:border-yellow-400 text-left shadow-sm transition"
+                  className="p-3 rounded-xl bg-white border border-neutral-900 hover:border-yellow-400 text-left shadow-sm transition"
                 >
                   <div className="text-xs font-bold text-yellow-600">Acid Smile Y2K</div>
-                  <div className="text-[11px] text-neutral-500 mt-0.5">Pozityvi gatvės estetika</div>
+                  <div className="text-[11px] text-neutral-400 mt-0.5">Pozityvi gatvės estetika</div>
                 </button>
               </div>
             )}
           </div>
 
           {/* Center Main Canvas Board (Bright, Clean, High Productivity) */}
-          <div className="flex-1 flex flex-col bg-slate-100 p-5 overflow-auto relative">
+          <div className="flex-1 flex flex-col bg-slate-700 p-5 overflow-auto relative">
             {/* Top Element Floating Toolbar (When item is selected) */}
             {selectedElement ? (
-              <div className="mb-3 p-2.5 rounded-2xl bg-white border border-neutral-200 shadow-md flex flex-wrap items-center gap-2.5 text-xs">
+              <div className="mb-3 p-2.5 rounded-2xl bg-white border border-neutral-900 shadow-md flex flex-wrap items-center gap-2.5 text-xs">
                 {/* Text editing field */}
                 {selectedElement.type === 'text' && (
                   <div className="flex items-center gap-1.5">
@@ -1642,7 +1642,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                           prev.map((el) => (el.id === selectedElement.id ? { ...el, text: val } : el))
                         );
                       }}
-                      className="px-2.5 py-1.5 bg-neutral-100 border border-neutral-300 rounded-lg text-neutral-900 text-xs w-36 font-medium focus:ring-1 focus:ring-amber-400 outline-none"
+                      className="px-2.5 py-1.5 bg-neutral-700 border border-neutral-800 rounded-lg text-neutral-200 text-xs w-36 font-medium focus:ring-1 focus:ring-amber-400 outline-none"
                     />
 
                     {/* Font Family Selector */}
@@ -1654,7 +1654,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                           prev.map((el) => (el.id === selectedElement.id ? { ...el, fontFamily: font } : el))
                         );
                       }}
-                      className="px-2 py-1.5 bg-neutral-100 border border-neutral-300 rounded-lg text-neutral-900 text-xs font-medium cursor-pointer"
+                      className="px-2 py-1.5 bg-neutral-700 border border-neutral-800 rounded-lg text-neutral-200 text-xs font-medium cursor-pointer"
                     >
                       <option value="Outfit">Outfit (Modern)</option>
                       <option value="Space Mono">Space Mono (Tech)</option>
@@ -1675,7 +1675,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                         );
                       }}
                       className={`px-2 py-1 rounded-lg border text-xs font-medium transition ${
-                        selectedElement.isCurved ? 'bg-amber-100 border-amber-300 text-amber-900 font-bold' : 'border-neutral-200 text-neutral-600'
+                        selectedElement.isCurved ? 'bg-amber-100 border-amber-300 text-amber-900 font-bold' : 'border-neutral-900 text-neutral-500'
                       }`}
                       title="Lenkti tekstą lanku"
                     >
@@ -1686,7 +1686,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
 
                 {/* Fill Color Picker */}
                 <div className="flex items-center gap-1.5">
-                  <span className="text-neutral-500 text-[11px]">Spalva:</span>
+                  <span className="text-neutral-400 text-[11px]">Spalva:</span>
                   <input
                     type="color"
                     value={selectedElement.fill.startsWith('#') ? selectedElement.fill : '#ffffff'}
@@ -1696,13 +1696,13 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                         prev.map((el) => (el.id === selectedElement.id ? { ...el, fill: col } : el))
                       );
                     }}
-                    className="w-7 h-7 rounded-lg border border-neutral-300 cursor-pointer bg-transparent"
+                    className="w-7 h-7 rounded-lg border border-neutral-800 cursor-pointer bg-transparent"
                   />
                 </div>
 
                 {/* Stroke Color & Width */}
                 <div className="flex items-center gap-1.5">
-                  <span className="text-neutral-500 text-[11px]">Apvadas:</span>
+                  <span className="text-neutral-400 text-[11px]">Apvadas:</span>
                   <input
                     type="color"
                     value={selectedElement.stroke.startsWith('#') ? selectedElement.stroke : '#f59e0b'}
@@ -1714,7 +1714,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                         )
                       );
                     }}
-                    className="w-7 h-7 rounded-lg border border-neutral-300 cursor-pointer bg-transparent"
+                    className="w-7 h-7 rounded-lg border border-neutral-800 cursor-pointer bg-transparent"
                   />
                   <input
                     type="range"
@@ -1734,7 +1734,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
 
                 {/* Scale / Size Slider */}
                 <div className="flex items-center gap-1.5">
-                  <span className="text-neutral-500 text-[11px]">Dydis:</span>
+                  <span className="text-neutral-400 text-[11px]">Dydis:</span>
                   <input
                     type="range"
                     min={30}
@@ -1766,7 +1766,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
 
                 {/* Opacity Slider */}
                 <div className="flex items-center gap-1.5">
-                  <span className="text-neutral-500 text-[11px]">Skaidrumas:</span>
+                  <span className="text-neutral-400 text-[11px]">Skaidrumas:</span>
                   <input
                     type="range"
                     min={0.1}
@@ -1792,7 +1792,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                       )
                     );
                   }}
-                  className="p-1.5 rounded-lg border border-neutral-200 hover:bg-neutral-100 text-neutral-700"
+                  className="p-1.5 rounded-lg border border-neutral-900 hover:bg-neutral-700 text-neutral-400"
                   title="Pasukti 45 laipsniais"
                 >
                   <RotateCw className="w-3.5 h-3.5" />
@@ -1805,7 +1805,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                       prev.map((el) => (el.id === selectedElement.id ? { ...el, flipX: !el.flipX } : el))
                     );
                   }}
-                  className="p-1.5 rounded-lg border border-neutral-200 hover:bg-neutral-100 text-neutral-700"
+                  className="p-1.5 rounded-lg border border-neutral-900 hover:bg-neutral-700 text-neutral-400"
                   title="Apversti horizontaliai"
                 >
                   <FlipHorizontal className="w-3.5 h-3.5" />
@@ -1818,7 +1818,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                       prev.map((el) => (el.id === selectedElement.id ? { ...el, x: 512 } : el))
                     );
                   }}
-                  className="p-1.5 rounded-lg border border-neutral-200 hover:bg-neutral-100 text-neutral-700"
+                  className="p-1.5 rounded-lg border border-neutral-900 hover:bg-neutral-700 text-neutral-400"
                   title="Centruoti horizontaliai"
                 >
                   <AlignHorizontalJustifyCenter className="w-3.5 h-3.5" />
@@ -1836,7 +1836,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                     pushState([...elements, clone]);
                     setSelectedId(clone.id);
                   }}
-                  className="p-1.5 rounded-lg border border-neutral-200 hover:bg-neutral-100 text-neutral-700"
+                  className="p-1.5 rounded-lg border border-neutral-900 hover:bg-neutral-700 text-neutral-400"
                   title="Dubliuoti elementą"
                 >
                   <Copy className="w-3.5 h-3.5" />
@@ -1849,19 +1849,19 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                     pushState(next);
                     setSelectedId(null);
                   }}
-                  className="p-1.5 rounded-lg border border-neutral-200 hover:bg-red-50 text-red-600 ml-auto"
+                  className="p-1.5 rounded-lg border border-neutral-900 hover:bg-red-50 text-red-600 ml-auto"
                   title="Ištrinti elementą"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             ) : (
-              <div className="mb-3 text-xs text-neutral-500 font-medium flex items-center justify-between">
+              <div className="mb-3 text-xs text-neutral-400 font-medium flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Move className="w-3.5 h-3.5 text-neutral-400" />
+                  <Move className="w-3.5 h-3.5 text-neutral-600" />
                   <span>Spausk ant bet kurio elemento, kad jį perkeltum, padidintum ar keistum spalvą.</span>
                 </div>
-                <div className="font-mono text-[11px] text-neutral-400">
+                <div className="font-mono text-[11px] text-neutral-600">
                   Pozicija: {placement === 'chest' ? 'Krūtinė (Priekis)' : placement === 'back' ? 'Nugara' : 'Kišenė'}
                 </div>
               </div>
@@ -1870,7 +1870,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             {/* Canvas Stage Workspace */}
             <div className="flex-1 flex items-center justify-center min-h-[380px]">
               <div
-                className="relative rounded-2xl shadow-xl overflow-hidden border border-neutral-300"
+                className="relative rounded-2xl shadow-xl overflow-hidden border border-neutral-800"
                 style={{
                   backgroundColor:
                     workspaceTheme === 'garment'
@@ -1881,11 +1881,11 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
                 }}
               >
                 {/* Seam guide lines simulating real clothing pattern bounds */}
-                <div className="absolute inset-5 border border-dashed border-neutral-400/30 rounded-xl pointer-events-none flex flex-col justify-between p-3">
-                  <div className="text-[10px] font-mono text-neutral-400/70 tracking-widest uppercase">
+                <div className="absolute inset-5 border border-dashed border-neutral-600/30 rounded-xl pointer-events-none flex flex-col justify-between p-3">
+                  <div className="text-[10px] font-mono text-neutral-600/70 tracking-widest uppercase">
                     SIUVINĖJIMO IR SPAUDOS ZONA // {placement.toUpperCase()}
                   </div>
-                  <div className="text-right text-[10px] font-mono text-neutral-400/70 tracking-widest uppercase">
+                  <div className="text-right text-[10px] font-mono text-neutral-600/70 tracking-widest uppercase">
                     1024 × 560 HD TEXTURE
                   </div>
                 </div>
@@ -1904,7 +1904,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             </div>
 
             {/* Bottom Status bar */}
-            <div className="mt-3 flex items-center justify-between text-xs text-neutral-500 font-mono">
+            <div className="mt-3 flex items-center justify-between text-xs text-neutral-400 font-mono">
               <span>HD 1024x560 tekstūra gyvai sinchronizuojama su 3D WebGL modeliu</span>
               <span>Flipukas Studio 2026</span>
             </div>

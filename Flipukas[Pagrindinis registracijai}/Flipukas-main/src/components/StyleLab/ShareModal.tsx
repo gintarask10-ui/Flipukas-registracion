@@ -174,7 +174,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
       }
     } else if (cardTheme === 'amber-sunset') {
       const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, '#1c1917');
+      grad.addColorStop(0, '#f5f1e6');
       grad.addColorStop(0.65, '#292524');
       grad.addColorStop(1, '#451a03');
       ctx.fillStyle = grad;
@@ -451,7 +451,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
           <path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z" />
         </svg>
       ),
-      color: 'bg-[#E60023] hover:bg-[#b8001c] text-white border-transparent font-bold',
+      color: 'bg-[#E60023] hover:bg-[#b8001c] text-[#3d2f08] border-transparent font-bold',
       action: handleShareToPinterest,
     },
     {
@@ -461,7 +461,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
         </svg>
       ),
-      color: 'bg-black hover:bg-neutral-800 text-white border-neutral-700',
+      color: 'bg-black hover:bg-neutral-300 text-white border-neutral-400',
       action: () => {
         const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
           shareText
@@ -565,11 +565,11 @@ export const ShareModal: React.FC<ShareModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-fade-in">
-      <div className="bg-neutral-900 border border-neutral-800 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div className="bg-neutral-200 border border-neutral-300 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-800 bg-neutral-950/80">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-300 bg-neutral-100/80">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-amber-400 text-neutral-950 flex items-center justify-center font-bold">
+            <div className="w-9 h-9 rounded-xl bg-amber-400 text-neutral-100 flex items-center justify-center font-bold">
               <Share2 className="w-5 h-5" />
             </div>
             <div>
@@ -579,7 +579,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                   Social HD
                 </span>
               </h3>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-neutral-600">
                 Atsisiųsk aukštos raiškos 2D nuotrauką arba pasidalink tiesiogiai socialiniuose tinkluose
               </p>
             </div>
@@ -587,7 +587,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
+            className="p-2 rounded-xl text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -605,7 +605,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
         <div className="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           {/* Left Column: Live 2D Snapshot Preview (7 cols) */}
           <div className="md:col-span-7 flex flex-col gap-4">
-            <div className="text-xs font-mono uppercase tracking-wider text-neutral-400 flex items-center justify-between">
+            <div className="text-xs font-mono uppercase tracking-wider text-neutral-600 flex items-center justify-between">
               <span>Peržiūros Kortelė</span>
               <span className="text-amber-400 font-bold">
                 {format === 'square'
@@ -621,9 +621,9 @@ export const ShareModal: React.FC<ShareModalProps> = ({
             </div>
 
             {/* Preview Canvas Display */}
-            <div className="w-full aspect-square max-h-[380px] sm:max-h-[420px] rounded-2xl border border-neutral-800 bg-neutral-950 flex items-center justify-center p-3 relative overflow-hidden group">
+            <div className="w-full aspect-square max-h-[380px] sm:max-h-[420px] rounded-2xl border border-neutral-300 bg-neutral-100 flex items-center justify-center p-3 relative overflow-hidden group">
               {isGenerating ? (
-                <div className="flex flex-col items-center gap-2 text-neutral-400 text-xs font-mono">
+                <div className="flex flex-col items-center gap-2 text-neutral-600 text-xs font-mono">
                   <div className="w-7 h-7 border-2 border-amber-400 border-t-transparent rounded-full animate-spin" />
                   <span>Generuojamas 2D kadras...</span>
                 </div>
@@ -634,7 +634,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                   className="max-h-full max-w-full object-contain rounded-xl shadow-xl transition-transform duration-300 group-hover:scale-[1.01]"
                 />
               ) : (
-                <div className="text-neutral-500 text-xs font-mono">
+                <div className="text-neutral-400 text-xs font-mono">
                   Nepavyko nuskaityti 3D modelio
                 </div>
               )}
@@ -645,7 +645,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
               <button
                 onClick={handleDownloadImage}
                 disabled={isGenerating || !previewDataUrl}
-                className="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition active:scale-95 cursor-pointer disabled:opacity-50"
+                className="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition active:scale-95 cursor-pointer disabled:opacity-50"
               >
                 <Download className="w-4 h-4" />
                 <span>Atsisiųsti HD</span>
@@ -654,7 +654,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
               <button
                 onClick={handleCopyImageToClipboard}
                 disabled={isGenerating || !previewDataUrl}
-                className="py-2.5 px-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-medium text-xs flex items-center justify-center gap-2 border border-neutral-700 transition active:scale-95 cursor-pointer disabled:opacity-50"
+                className="py-2.5 px-3 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium text-xs flex items-center justify-center gap-2 border border-neutral-400 transition active:scale-95 cursor-pointer disabled:opacity-50"
               >
                 {copiedImage ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedImage ? 'Nukopijuota!' : 'Kopijuoti foto'}</span>
@@ -663,7 +663,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
               <button
                 onClick={handleNativeShare}
                 disabled={isGenerating || !previewDataUrl}
-                className="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-medium text-xs flex items-center justify-center gap-2 border border-neutral-700 transition active:scale-95 cursor-pointer disabled:opacity-50"
+                className="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium text-xs flex items-center justify-center gap-2 border border-neutral-400 transition active:scale-95 cursor-pointer disabled:opacity-50"
               >
                 <Send className="w-4 h-4 text-amber-400" />
                 <span>Sistema / Tel.</span>
@@ -675,7 +675,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
           <div className="md:col-span-5 flex flex-col gap-5">
             {/* 1. Format Presets */}
             <div>
-              <label className="text-xs font-semibold text-neutral-200 block mb-2">
+              <label className="text-xs font-semibold text-neutral-900 block mb-2">
                 1. Kortelės Formatas:
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -694,11 +694,11 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                     className={`p-2.5 rounded-xl border text-left transition-all ${
                       format === f.id
                         ? 'border-amber-400 bg-amber-400/10 text-white font-medium ring-1 ring-amber-400/30'
-                        : 'border-neutral-800 bg-neutral-950 text-neutral-400 hover:text-white hover:border-neutral-700'
+                        : 'border-neutral-300 bg-neutral-100 text-neutral-600 hover:text-neutral-900 hover:border-neutral-400'
                     }`}
                   >
-                    <div className="text-xs font-semibold text-neutral-200">{f.label}</div>
-                    <div className="text-[10px] text-neutral-500">{f.desc}</div>
+                    <div className="text-xs font-semibold text-neutral-900">{f.label}</div>
+                    <div className="text-[10px] text-neutral-400">{f.desc}</div>
                   </button>
                 ))}
               </div>
@@ -707,14 +707,14 @@ export const ShareModal: React.FC<ShareModalProps> = ({
             {/* 2. Visual Theme (if not transparent) */}
             {format !== 'transparent' && (
               <div>
-                <label className="text-xs font-semibold text-neutral-200 block mb-2">
+                <label className="text-xs font-semibold text-neutral-900 block mb-2">
                   2. Fono Aplinka:
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {(
                     [
-                      { id: 'studio-light', label: 'Šviesi Studija', swatch: 'bg-slate-200 border-slate-300' },
-                      { id: 'dark-obsidian', label: 'Tamsi Naktis', swatch: 'bg-neutral-950 border-neutral-700' },
+                      { id: 'studio-light', label: 'Šviesi Studija', swatch: 'bg-slate-900 border-slate-800' },
+                      { id: 'dark-obsidian', label: 'Tamsi Naktis', swatch: 'bg-neutral-100 border-neutral-400' },
                       { id: 'amber-sunset', label: 'Gintaro Šviesa', swatch: 'bg-amber-950 border-amber-800' },
                     ] as const
                   ).map((t) => (
@@ -724,7 +724,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                       className={`p-2 rounded-xl border text-center transition-all flex flex-col items-center gap-1.5 ${
                         theme === t.id
                           ? 'border-amber-400 bg-amber-400/10 text-white font-medium'
-                          : 'border-neutral-800 bg-neutral-950 text-neutral-400 hover:text-white'
+                          : 'border-neutral-300 bg-neutral-100 text-neutral-600 hover:text-neutral-900'
                       }`}
                     >
                       <div className={`w-5 h-5 rounded-full border ${t.swatch}`} />
@@ -736,10 +736,10 @@ export const ShareModal: React.FC<ShareModalProps> = ({
             )}
 
             {/* 3. Branding Watermark Toggle */}
-            <div className="flex items-center justify-between p-3 rounded-xl border border-neutral-800 bg-neutral-950">
+            <div className="flex items-center justify-between p-3 rounded-xl border border-neutral-300 bg-neutral-100">
               <div className="text-xs">
-                <span className="text-neutral-200 font-medium block">Drabužio aprašas & Logotipas</span>
-                <span className="text-[10px] text-neutral-500">Pavadinimas, audinys, kaina ir spalvų paletė</span>
+                <span className="text-neutral-900 font-medium block">Drabužio aprašas & Logotipas</span>
+                <span className="text-[10px] text-neutral-400">Pavadinimas, audinys, kaina ir spalvų paletė</span>
               </div>
               <input
                 type="checkbox"
@@ -752,7 +752,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
             {/* 4. Social Media Direct Share */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-semibold text-neutral-200">
+                <label className="text-xs font-semibold text-neutral-900">
                   Tiesioginis Dalinimasis Socialiniuose Tinkluose:
                 </label>
                 <span className="text-[10px] text-amber-400 font-mono">1-Click HD Export</span>
@@ -782,7 +782,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                 <button
                   onClick={handleShareToPinterest}
                   disabled={isGenerating || !previewDataUrl}
-                  className="p-3 rounded-2xl bg-[#E60023] hover:bg-[#b8001c] text-white font-bold text-xs flex items-center justify-between shadow-lg shadow-rose-900/25 transition active:scale-98 cursor-pointer disabled:opacity-50"
+                  className="p-3 rounded-2xl bg-[#E60023] hover:bg-[#b8001c] text-[#3d2f08] font-bold text-xs flex items-center justify-between shadow-lg shadow-rose-900/25 transition active:scale-98 cursor-pointer disabled:opacity-50"
                 >
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
@@ -817,16 +817,16 @@ export const ShareModal: React.FC<ShareModalProps> = ({
             </div>
 
             {/* 5. Copy Link Box */}
-            <div className="pt-2 border-t border-neutral-800 flex items-center gap-2">
+            <div className="pt-2 border-t border-neutral-300 flex items-center gap-2">
               <input
                 type="text"
                 readOnly
                 value={shareUrl}
-                className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3 py-2 text-xs font-mono text-neutral-400 truncate focus:outline-none"
+                className="w-full bg-neutral-100 border border-neutral-300 rounded-xl px-3 py-2 text-xs font-mono text-neutral-600 truncate focus:outline-none"
               />
               <button
                 onClick={handleCopyLink}
-                className="shrink-0 px-3 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium border border-neutral-700 transition flex items-center gap-1.5 cursor-pointer"
+                className="shrink-0 px-3 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white text-xs font-medium border border-neutral-400 transition flex items-center gap-1.5 cursor-pointer"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedLink ? 'Kopijuota' : 'Kopijuoti'}</span>

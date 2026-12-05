@@ -27,14 +27,14 @@ export const PatternTool: React.FC<PatternToolProps> = ({
   const PRESET_COLORS = [
     { label: 'Gintaras', hex: '#d97706' },
     { label: 'Sniego Balta', hex: '#ffffff' },
-    { label: 'Obsidianas', hex: '#18181b' },
+    { label: 'Obsidianas', hex: '#e7e5e4' },
     { label: 'Kiber Mėlyna', hex: '#38bdf8' },
     { label: 'Raudona', hex: '#ef4444' },
     { label: 'Alyvuogė', hex: '#4d5e46' },
   ];
 
   return (
-    <div className="bg-neutral-900/70 p-5 rounded-2xl border border-neutral-800 flex flex-col gap-4">
+    <div className="bg-neutral-200/70 p-5 rounded-2xl border border-neutral-300 flex flex-col gap-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -43,12 +43,12 @@ export const PatternTool: React.FC<PatternToolProps> = ({
             Raštų Generatorius (Custom Pattern Tool)
           </h4>
         </div>
-        <span className="text-[11px] font-mono text-neutral-400">
+        <span className="text-[11px] font-mono text-neutral-600">
           Realaus laiko audinio tekstūravimas
         </span>
       </div>
 
-      <p className="text-xs text-neutral-400 leading-relaxed">
+      <p className="text-xs text-neutral-600 leading-relaxed">
         Pasirink norimą raštą, kuris vientisai (tileable) padengs 3D drabužio medžiagą realiu laiku:
       </p>
 
@@ -63,13 +63,13 @@ export const PatternTool: React.FC<PatternToolProps> = ({
               className={`p-3 rounded-xl border text-left transition-all flex flex-col justify-between ${
                 isSelected
                   ? 'border-amber-400 bg-amber-400/10 text-white ring-1 ring-amber-400/30'
-                  : 'border-neutral-800 bg-neutral-950/80 text-neutral-400 hover:text-white hover:border-neutral-700'
+                  : 'border-neutral-300 bg-neutral-100/80 text-neutral-600 hover:text-neutral-900 hover:border-neutral-400'
               }`}
             >
               <div className="text-lg mb-1">{p.icon}</div>
               <div>
-                <div className="text-xs font-semibold text-neutral-200">{p.label}</div>
-                <div className="text-[10px] text-neutral-500 truncate">{p.desc}</div>
+                <div className="text-xs font-semibold text-neutral-900">{p.label}</div>
+                <div className="text-[10px] text-neutral-400 truncate">{p.desc}</div>
               </div>
             </button>
           );
@@ -77,10 +77,10 @@ export const PatternTool: React.FC<PatternToolProps> = ({
       </div>
 
       {patternConfig.type !== 'none' && (
-        <div className="flex flex-col gap-3 pt-3 border-t border-neutral-800">
+        <div className="flex flex-col gap-3 pt-3 border-t border-neutral-300">
           {/* Pattern Accent Color */}
           <div className="flex items-center justify-between">
-            <span className="text-xs text-neutral-300 font-medium">Rašto atspalvis:</span>
+            <span className="text-xs text-neutral-800 font-medium">Rašto atspalvis:</span>
             <div className="flex items-center gap-1.5">
               {PRESET_COLORS.map((c) => (
                 <button
@@ -90,7 +90,7 @@ export const PatternTool: React.FC<PatternToolProps> = ({
                   className={`w-6 h-6 rounded-full border transition-transform ${
                     patternConfig.secondaryColor === c.hex
                       ? 'scale-110 border-amber-400 ring-2 ring-amber-400/30'
-                      : 'border-neutral-700 hover:scale-105'
+                      : 'border-neutral-400 hover:scale-105'
                   }`}
                   style={{ backgroundColor: c.hex }}
                 />
@@ -100,7 +100,7 @@ export const PatternTool: React.FC<PatternToolProps> = ({
 
           {/* Scale Slider */}
           <div className="flex items-center justify-between gap-4">
-            <span className="text-xs text-neutral-400">Rašto tankis (Mastelis):</span>
+            <span className="text-xs text-neutral-600">Rašto tankis (Mastelis):</span>
             <div className="flex items-center gap-2">
               <input
                 type="range"
@@ -120,7 +120,7 @@ export const PatternTool: React.FC<PatternToolProps> = ({
 
           {/* Opacity Slider */}
           <div className="flex items-center justify-between gap-4">
-            <span className="text-xs text-neutral-400">Rašto ryškumas:</span>
+            <span className="text-xs text-neutral-600">Rašto ryškumas:</span>
             <div className="flex items-center gap-2">
               <input
                 type="range"
@@ -141,7 +141,7 @@ export const PatternTool: React.FC<PatternToolProps> = ({
 
           {/* Rotation Angle */}
           <div className="flex items-center justify-between gap-4">
-            <span className="text-xs text-neutral-400">Pasukimo kampas:</span>
+            <span className="text-xs text-neutral-600">Pasukimo kampas:</span>
             <div className="flex items-center gap-2">
               <input
                 type="range"

@@ -180,9 +180,9 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
   // Render Visual Spec Card for an item
   const renderVisualCard = (item: ComparisonCandidate, isLeft: boolean) => {
     return (
-      <div className="flex flex-col gap-3 p-4 rounded-2xl bg-neutral-950/80 border border-neutral-800">
+      <div className="flex flex-col gap-3 p-4 rounded-2xl bg-neutral-100/80 border border-neutral-300">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-mono uppercase px-2 py-0.5 rounded-full bg-neutral-800 text-neutral-300 border border-neutral-700">
+          <span className="text-[11px] font-mono uppercase px-2 py-0.5 rounded-full bg-neutral-300 text-neutral-800 border border-neutral-400">
             {isLeft ? 'Modelis A' : 'Modelis B'}
           </span>
           <span className="text-xs font-mono font-bold text-amber-400">
@@ -192,7 +192,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
 
         {/* Thumbnail or Color/Style graphic */}
         <div
-          className="relative h-44 rounded-xl overflow-hidden border border-neutral-800 flex items-center justify-center shadow-inner"
+          className="relative h-44 rounded-xl overflow-hidden border border-neutral-300 flex items-center justify-center shadow-inner"
           style={{ backgroundColor: `${item.customization.primaryColor}25` }}
         >
           {item.snapshotUrl ? (
@@ -214,7 +214,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
               <span className="text-xs font-bold text-white tracking-wide">
                 {item.product.name}
               </span>
-              <span className="text-[10px] text-neutral-400 font-mono mt-0.5">
+              <span className="text-[10px] text-neutral-600 font-mono mt-0.5">
                 {item.fabric.nameLt}
               </span>
             </div>
@@ -222,13 +222,13 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
 
           {/* Floating Badges */}
           <div className="absolute top-2 left-2 flex flex-col gap-1">
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-950/80 text-amber-400 border border-neutral-700/80 backdrop-blur-md">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-100/80 text-amber-400 border border-neutral-400/80 backdrop-blur-md">
               {item.fabric.badge}
             </span>
           </div>
 
           <div className="absolute bottom-2 right-2">
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-neutral-950/90 text-white border border-neutral-700 uppercase">
+            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-neutral-100/90 text-white border border-neutral-400 uppercase">
               {item.customization.size} • {item.customization.fitMode}
             </span>
           </div>
@@ -238,19 +238,19 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
           <h4 className="font-display font-bold text-sm text-white truncate">
             {item.product.name}
           </h4>
-          <p className="text-xs text-neutral-400 truncate">
+          <p className="text-xs text-neutral-600 truncate">
             {item.product.categoryLt}
           </p>
         </div>
 
         {/* Quick Action Buttons */}
-        <div className="grid grid-cols-2 gap-2 pt-1 border-t border-neutral-800/80">
+        <div className="grid grid-cols-2 gap-2 pt-1 border-t border-neutral-300/80">
           <button
             onClick={() => {
               onLoadInLab(item.product, item.customization);
               onClose();
             }}
-            className="py-2 px-2.5 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-neutral-200 hover:text-white border border-neutral-700 transition flex items-center justify-center gap-1.5 cursor-pointer"
+            className="py-2 px-2.5 rounded-xl text-xs font-semibold bg-neutral-200 hover:bg-neutral-300 text-neutral-900 hover:text-neutral-900 border border-neutral-400 transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5 text-cyan-400" />
             <span className="truncate">Atidaryti 3D Lab</span>
@@ -261,7 +261,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
               onAddToCart(item.product, item.customization, item.fabric, item.price);
               onClose();
             }}
-            className="py-2 px-2.5 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-neutral-950 transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-400/20 active:scale-95 cursor-pointer"
+            className="py-2 px-2.5 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-neutral-100 transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-400/20 active:scale-95 cursor-pointer"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span className="truncate">Į krepšelį</span>
@@ -286,11 +286,11 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
 
     return (
       <tr
-        className={`border-b border-neutral-800/60 transition ${
+        className={`border-b border-neutral-300/60 transition ${
           isDifferent ? 'bg-amber-400/[0.03]' : 'bg-transparent'
         }`}
       >
-        <td className="py-3 px-4 text-xs font-medium text-neutral-400 w-1/3">
+        <td className="py-3 px-4 text-xs font-medium text-neutral-600 w-1/3">
           <div className="flex items-center gap-1.5">
             {icon}
             <span>{label}</span>
@@ -301,14 +301,14 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
         </td>
         <td
           className={`py-3 px-4 text-xs font-mono w-1/3 ${
-            isDifferent ? 'text-amber-200 font-semibold' : 'text-neutral-300'
+            isDifferent ? 'text-amber-200 font-semibold' : 'text-neutral-800'
           }`}
         >
           {valA}
         </td>
         <td
           className={`py-3 px-4 text-xs font-mono w-1/3 ${
-            isDifferent ? 'text-amber-200 font-semibold' : 'text-neutral-300'
+            isDifferent ? 'text-amber-200 font-semibold' : 'text-neutral-800'
           }`}
         >
           {valB}
@@ -322,13 +322,13 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-neutral-950/85 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-neutral-100/85 backdrop-blur-md transition-opacity"
       />
 
       {/* Main Container */}
-      <div className="relative w-full max-w-5xl bg-neutral-900 border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-5xl bg-neutral-200 border border-neutral-300 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-neutral-800 flex items-center justify-between gap-4 bg-neutral-950/80">
+        <div className="px-6 py-5 border-b border-neutral-300 flex items-center justify-between gap-4 bg-neutral-100/80">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
               <Scale className="w-5 h-5" />
@@ -337,7 +337,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
               <h3 className="font-display font-bold text-lg text-white">
                 Side-by-Side 3D Drabužių Lyginimas
               </h3>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-neutral-600">
                 Tiesioginis dviejų konfigūracijų palyginimas: kaina, audiniai, spalvos ir kirpimas
               </p>
             </div>
@@ -349,8 +349,8 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
               onClick={() => setOnlyDifferences(!onlyDifferences)}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 ${
                 onlyDifferences
-                  ? 'bg-amber-400 text-neutral-950 font-bold'
-                  : 'bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-700'
+                  ? 'bg-amber-400 text-neutral-100 font-bold'
+                  : 'bg-neutral-300 text-neutral-800 hover:text-neutral-900 border border-neutral-400'
               }`}
             >
               <span>{onlyDifferences ? 'Rodyti visus parametrus' : 'Rodyti tik skirtumus'}</span>
@@ -358,7 +358,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
+              className="p-2 rounded-xl text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -366,16 +366,16 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
         </div>
 
         {/* Candidate Selectors Bar */}
-        <div className="px-6 py-3 bg-neutral-950/60 border-b border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="px-6 py-3 bg-neutral-100/60 border-b border-neutral-300 flex flex-col sm:flex-row items-center justify-between gap-3">
           {/* Select A */}
           <div className="w-full sm:flex-1">
-            <label className="text-[10px] font-mono uppercase text-neutral-400 block mb-1">
+            <label className="text-[10px] font-mono uppercase text-neutral-600 block mb-1">
               Pasirinkite Modelį A:
             </label>
             <select
               value={candidateAId}
               onChange={(e) => setCandidateAId(e.target.value)}
-              className="w-full bg-neutral-900 text-xs text-neutral-200 px-3 py-2 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+              className="w-full bg-neutral-200 text-xs text-neutral-900 px-3 py-2 rounded-xl border border-neutral-400 focus:outline-none focus:border-amber-400"
             >
               {candidates.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -389,20 +389,20 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
           <button
             onClick={handleSwap}
             title="Sukeisti modelius vietomis"
-            className="p-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white border border-neutral-700 transition shrink-0 active:scale-95 cursor-pointer"
+            className="p-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-neutral-800 hover:text-neutral-900 border border-neutral-400 transition shrink-0 active:scale-95 cursor-pointer"
           >
             <ArrowLeftRight className="w-4 h-4 text-amber-400" />
           </button>
 
           {/* Select B */}
           <div className="w-full sm:flex-1">
-            <label className="text-[10px] font-mono uppercase text-neutral-400 block mb-1">
+            <label className="text-[10px] font-mono uppercase text-neutral-600 block mb-1">
               Pasirinkite Modelį B:
             </label>
             <select
               value={candidateBId}
               onChange={(e) => setCandidateBId(e.target.value)}
-              className="w-full bg-neutral-900 text-xs text-neutral-200 px-3 py-2 rounded-xl border border-neutral-700 focus:outline-none focus:border-amber-400"
+              className="w-full bg-neutral-200 text-xs text-neutral-900 px-3 py-2 rounded-xl border border-neutral-400 focus:outline-none focus:border-amber-400"
             >
               {candidates.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -422,13 +422,13 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
           </div>
 
           {/* Price Difference Highlight Banner */}
-          <div className="p-4 rounded-2xl bg-neutral-950 border border-neutral-800 flex items-center justify-between gap-4">
+          <div className="p-4 rounded-2xl bg-neutral-100 border border-neutral-300 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold font-mono text-xs">
                 Δ €
               </div>
               <div>
-                <span className="text-xs text-neutral-400 block">Kainų palyginimas:</span>
+                <span className="text-xs text-neutral-600 block">Kainų palyginimas:</span>
                 <span className="text-sm font-bold text-white">
                   {priceDiff === 0 ? (
                     'Abu modeliai kainuoja vienodai'
@@ -446,7 +446,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
             </div>
 
             <div className="text-right">
-              <span className="text-xs text-neutral-400 block">Kainų skirtumas:</span>
+              <span className="text-xs text-neutral-600 block">Kainų skirtumas:</span>
               <span className="text-base font-mono font-bold text-amber-400">
                 {Math.abs(priceDiff).toFixed(2)} €
               </span>
@@ -454,10 +454,10 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
           </div>
 
           {/* Detailed Specification Comparison Table */}
-          <div className="rounded-2xl border border-neutral-800 overflow-hidden bg-neutral-950/60 shadow-lg">
+          <div className="rounded-2xl border border-neutral-300 overflow-hidden bg-neutral-100/60 shadow-lg">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-neutral-900/80 border-b border-neutral-800 text-neutral-400 text-[11px] font-mono uppercase tracking-wider">
+                <tr className="bg-neutral-200/80 border-b border-neutral-300 text-neutral-600 text-[11px] font-mono uppercase tracking-wider">
                   <th className="py-3 px-4 w-1/3">Parametras</th>
                   <th className="py-3 px-4 w-1/3 text-white font-bold">{itemA.product.name}</th>
                   <th className="py-3 px-4 w-1/3 text-white font-bold">{itemB.product.name}</th>
@@ -465,7 +465,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
               </thead>
               <tbody>
                 {/* 1. PRICE SECTION */}
-                <tr className="bg-neutral-900/40 border-b border-neutral-800">
+                <tr className="bg-neutral-200/40 border-b border-neutral-300">
                   <td colSpan={3} className="py-2 px-4 text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
                     1. Kainodara & Vertė
                   </td>
@@ -493,7 +493,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
                 )}
 
                 {/* 2. FABRIC & TEXTILE SECTION */}
-                <tr className="bg-neutral-900/40 border-b border-neutral-800">
+                <tr className="bg-neutral-200/40 border-b border-neutral-300">
                   <td colSpan={3} className="py-2 px-4 text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
                     2. Audinys & Tekstilės Technologija
                   </td>
@@ -527,7 +527,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
                       <span
                         key={i}
                         className={`w-2 h-2 rounded-full ${
-                          i < (itemA.fabric.breathability || 4) ? 'bg-cyan-400' : 'bg-neutral-800'
+                          i < (itemA.fabric.breathability || 4) ? 'bg-cyan-400' : 'bg-neutral-300'
                         }`}
                       />
                     ))}
@@ -537,7 +537,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
                       <span
                         key={i}
                         className={`w-2 h-2 rounded-full ${
-                          i < (itemB.fabric.breathability || 4) ? 'bg-cyan-400' : 'bg-neutral-800'
+                          i < (itemB.fabric.breathability || 4) ? 'bg-cyan-400' : 'bg-neutral-300'
                         }`}
                       />
                     ))}
@@ -553,7 +553,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
                       <span
                         key={i}
                         className={`w-2 h-2 rounded-full ${
-                          i < (itemA.fabric.warmth || 4) ? 'bg-rose-400' : 'bg-neutral-800'
+                          i < (itemA.fabric.warmth || 4) ? 'bg-rose-400' : 'bg-neutral-300'
                         }`}
                       />
                     ))}
@@ -563,7 +563,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
                       <span
                         key={i}
                         className={`w-2 h-2 rounded-full ${
-                          i < (itemB.fabric.warmth || 4) ? 'bg-rose-400' : 'bg-neutral-800'
+                          i < (itemB.fabric.warmth || 4) ? 'bg-rose-400' : 'bg-neutral-300'
                         }`}
                       />
                     ))}
@@ -589,7 +589,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
                 )}
 
                 {/* 3. STYLE & COLORS SECTION */}
-                <tr className="bg-neutral-900/40 border-b border-neutral-800">
+                <tr className="bg-neutral-200/40 border-b border-neutral-300">
                   <td colSpan={3} className="py-2 px-4 text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
                     3. Stilius & Spalvų Gama
                   </td>
@@ -667,7 +667,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
                 )}
 
                 {/* 4. SIZE & FIT SECTION */}
-                <tr className="bg-neutral-900/40 border-b border-neutral-800">
+                <tr className="bg-neutral-200/40 border-b border-neutral-300">
                   <td colSpan={3} className="py-2 px-4 text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
                     4. Dydis & Kirpimo Siluetas
                   </td>
@@ -695,7 +695,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
                 )}
 
                 {/* 5. 3D LIGHTING & ENVIRONMENT */}
-                <tr className="bg-neutral-900/40 border-b border-neutral-800">
+                <tr className="bg-neutral-200/40 border-b border-neutral-300">
                   <td colSpan={3} className="py-2 px-4 text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
                     5. 3D Studijos Aplinka
                   </td>
@@ -721,13 +721,13 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 border-t border-neutral-800 bg-neutral-950 flex items-center justify-between text-xs text-neutral-400">
+        <div className="px-6 py-4 border-t border-neutral-300 bg-neutral-100 flex items-center justify-between text-xs text-neutral-600">
           <span>
             Palyginote 2 skirtingus modelius • Galite bet kurį akimirksniu užkrauti 3D laboratorijoje
           </span>
           <button
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-medium transition cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium transition cursor-pointer"
           >
             Uždaryti
           </button>

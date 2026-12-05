@@ -187,7 +187,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#d4af37', '#f5e6b8', '#10b981'],
+        colors: ['#d4af37', '#8a6d1c', '#10b981'],
       });
     } catch {
       // ignore
@@ -205,13 +205,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-neutral-950/80 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-neutral-100/80 backdrop-blur-sm transition-opacity"
       />
 
       {/* Luxury Drawer Container */}
-      <div className="relative w-full max-w-md bg-gradient-to-b from-[#13131a] to-[#0c0c10] border-l border-[#d4af37]/25 h-full flex flex-col z-10 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-md bg-gradient-to-b from-[#fdfbf5] to-[#faf8f3] border-l border-[#d4af37]/25 h-full flex flex-col z-10 shadow-2xl overflow-hidden">
         {/* Drawer Header */}
-        <div className="px-6 py-5 border-b border-stone-800 flex items-center justify-between bg-black/40">
+        <div className="px-6 py-5 border-b border-stone-300 flex items-center justify-between bg-black/40">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center text-[#d4af37]">
               <ShoppingBag className="w-4 h-4" />
@@ -231,7 +231,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
+            className="p-1.5 rounded-lg text-stone-600 hover:text-neutral-900 hover:bg-stone-300 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -243,18 +243,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <>
               {items.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-16">
-                  <div className="w-16 h-16 rounded-2xl bg-stone-900 border border-stone-800 flex items-center justify-center text-stone-500 mb-4 shadow-inner">
+                  <div className="w-16 h-16 rounded-2xl bg-stone-200 border border-stone-300 flex items-center justify-center text-stone-600 mb-4 shadow-inner">
                     <ShoppingBag className="w-7 h-7 text-[#d4af37]" />
                   </div>
                   <h4 className="text-lg font-serif-luxury font-bold text-white mb-1">
                     Krepšelis tuščias
                   </h4>
-                  <p className="text-xs text-stone-400 max-w-xs mb-6 leading-relaxed">
+                  <p className="text-xs text-stone-600 max-w-xs mb-6 leading-relaxed">
                     Apsilankyk 3D Laboratorijoje, sukurk savo unikalų drabužio variantą ir įdėk į krepšelį!
                   </p>
                   <button
                     onClick={onClose}
-                    className="px-5 py-2.5 luxury-button-gold text-stone-950 text-xs font-bold rounded-xl transition-all shadow-md"
+                    className="px-5 py-2.5 luxury-button-gold text-stone-100 text-xs font-bold rounded-xl transition-all shadow-md"
                   >
                     Grįžti į parduotuvę
                   </button>
@@ -264,14 +264,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   {items.map((item) => (
                     <div
                       key={item.cartItemId}
-                      className="p-4 rounded-2xl bg-[#0f0f14]/85 border border-stone-800/90 hover:border-[#d4af37]/35 transition-all flex gap-3.5 shadow-md"
+                      className="p-4 rounded-2xl bg-[#0f0f14]/85 border border-stone-300/90 hover:border-[#d4af37]/35 transition-all flex gap-3.5 shadow-md"
                     >
                       {/* Product Thumbnail */}
                       <img
                         src={item.product.image}
                         alt={item.product.name}
                         referrerPolicy="no-referrer"
-                        className="w-20 h-20 rounded-xl object-cover bg-stone-950 border border-stone-800 shrink-0"
+                        className="w-20 h-20 rounded-xl object-cover bg-stone-100 border border-stone-300 shrink-0"
                       />
 
                       {/* Info & Customization Details */}
@@ -283,7 +283,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             </h4>
                             <button
                               onClick={() => onRemoveItem(item.cartItemId)}
-                              className="text-stone-500 hover:text-rose-400 transition-colors p-0.5"
+                              className="text-stone-600 hover:text-rose-400 transition-colors p-0.5"
                               title="Pašalinti"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -291,10 +291,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           </div>
 
                           {/* 3D customization tags */}
-                          <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] font-mono text-stone-400">
+                          <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] font-mono text-stone-600">
                             <span className="flex items-center gap-1">
                               <span
-                                className="w-2.5 h-2.5 rounded-full border border-stone-600 inline-block"
+                                className="w-2.5 h-2.5 rounded-full border border-stone-500 inline-block"
                                 style={{ backgroundColor: item.customization.primaryColor }}
                               />
                               <span>Spalva</span>
@@ -304,17 +304,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           </div>
 
                           {item.customization.customText && item.customization.badgeType === 'custom' && (
-                            <div className="text-[10px] font-mono text-[#f5e6b8] mt-1">
+                            <div className="text-[10px] font-mono text-[#8a6d1c] mt-1">
                               Monograma: „{item.customization.customText}“
                             </div>
                           )}
 
                           {(item.customization.seamstressNotes || item.customization.seamstressInstructions?.privateNote) && (
-                            <div className="mt-2 p-2 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/25 text-[10px] text-[#f5e6b8] flex items-start gap-1.5 leading-relaxed">
+                            <div className="mt-2 p-2 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/25 text-[10px] text-[#8a6d1c] flex items-start gap-1.5 leading-relaxed">
                               <Scissors className="w-3.5 h-3.5 text-[#d4af37] shrink-0 mt-0.5" />
                               <div className="min-w-0">
                                 <span className="font-bold text-white">Siuvėjos instrukcija:</span>{' '}
-                                <span className="text-stone-300 italic">
+                                <span className="text-stone-800 italic">
                                   „{item.customization.seamstressNotes || item.customization.seamstressInstructions?.privateNote}“
                                 </span>
                                 {(item.customization.seamstressInstructions?.sleeveAdjustmentCm ?? 0) !== 0 && (
@@ -328,11 +328,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         </div>
 
                         {/* Quantity & Price */}
-                        <div className="flex items-center justify-between mt-3 pt-2 border-t border-stone-800/60">
-                          <div className="flex items-center gap-1.5 bg-black/60 border border-stone-800 rounded-lg p-0.5">
+                        <div className="flex items-center justify-between mt-3 pt-2 border-t border-stone-300/60">
+                          <div className="flex items-center gap-1.5 bg-black/60 border border-stone-300 rounded-lg p-0.5">
                             <button
                               onClick={() => onUpdateQuantity(item.cartItemId, item.quantity - 1)}
-                              className="w-6 h-6 flex items-center justify-center text-stone-400 hover:text-white"
+                              className="w-6 h-6 flex items-center justify-center text-stone-600 hover:text-neutral-900"
                             >
                               <Minus className="w-3 h-3" />
                             </button>
@@ -341,13 +341,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             </span>
                             <button
                               onClick={() => onUpdateQuantity(item.cartItemId, item.quantity + 1)}
-                              className="w-6 h-6 flex items-center justify-center text-stone-400 hover:text-white"
+                              className="w-6 h-6 flex items-center justify-center text-stone-600 hover:text-neutral-900"
                             >
                               <Plus className="w-3 h-3" />
                             </button>
                           </div>
 
-                          <div className="text-sm font-mono font-bold text-[#f5e6b8] tabular-nums">
+                          <div className="text-sm font-mono font-bold text-[#8a6d1c] tabular-nums">
                             {(item.unitPrice * item.quantity).toFixed(2)} €
                           </div>
                         </div>
@@ -356,9 +356,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   ))}
 
                   {/* Promo Code / Milestone Voucher Input Section */}
-                  <div className="mt-2 p-4 rounded-2xl bg-black/40 border border-stone-800/80 space-y-3">
+                  <div className="mt-2 p-4 rounded-2xl bg-black/40 border border-stone-300/80 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-stone-300 flex items-center gap-1.5">
+                      <span className="text-xs font-medium text-stone-800 flex items-center gap-1.5">
                         <Tag className="w-3.5 h-3.5 text-[#d4af37]" />
                         <span>Pasiekimų / Lojalumo Nuolaidos Kodas</span>
                       </span>
@@ -378,10 +378,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         <div className="flex items-center gap-2">
                           <Sparkles className="w-4 h-4 text-[#d4af37]" />
                           <div>
-                            <span className="font-mono font-bold text-[#f5e6b8] block">
+                            <span className="font-mono font-bold text-[#8a6d1c] block">
                               {appliedPromo.code} (-{appliedPromo.percent}%)
                             </span>
-                            <span className="text-[11px] text-stone-300">
+                            <span className="text-[11px] text-stone-800">
                               {appliedPromo.labelLt}
                             </span>
                           </div>
@@ -397,11 +397,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           value={promoInput}
                           onChange={(e) => setPromoInput(e.target.value)}
                           placeholder="pvz. ATELIER5, COUTURE15"
-                          className="flex-1 px-3 py-2 bg-stone-950 border border-stone-800 rounded-xl text-xs font-mono uppercase text-white placeholder-stone-600 focus:outline-none focus:border-[#d4af37]"
+                          className="flex-1 px-3 py-2 bg-stone-100 border border-stone-300 rounded-xl text-xs font-mono uppercase text-white placeholder-stone-500 focus:outline-none focus:border-[#d4af37]"
                         />
                         <button
                           type="submit"
-                          className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold transition cursor-pointer"
+                          className="px-4 py-2 rounded-xl bg-stone-300 hover:bg-stone-400 text-stone-900 text-xs font-bold transition cursor-pointer"
                         >
                           Taikyti
                         </button>
@@ -427,66 +427,66 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
           {step === 'checkout' && (
             <form onSubmit={handleCheckoutSubmit} className="flex flex-col gap-4">
-              <div className="text-xs text-stone-400 mb-1 leading-relaxed">
+              <div className="text-xs text-stone-600 mb-1 leading-relaxed">
                 Įveskite duomenis individualios 3D konfigūracijos pagaminimui Vilniaus Atelier ceche:
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-stone-300 mb-1">Vardas ir Pavardė</label>
+                <label className="block text-xs font-medium text-stone-800 mb-1">Vardas ir Pavardė</label>
                 <input
                   required
                   type="text"
                   placeholder="Vardenis Pavardenis"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3 py-2 bg-black/60 border border-stone-800 rounded-xl text-xs text-white placeholder-stone-600 focus:outline-none focus:border-[#d4af37]"
+                  className="w-full px-3 py-2 bg-black/60 border border-stone-300 rounded-xl text-xs text-white placeholder-stone-500 focus:outline-none focus:border-[#d4af37]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-stone-300 mb-1">El. paštas</label>
+                  <label className="block text-xs font-medium text-stone-800 mb-1">El. paštas</label>
                   <input
                     required
                     type="email"
                     placeholder="vardas@pastas.lt"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3 py-2 bg-black/60 border border-stone-800 rounded-xl text-xs text-white placeholder-stone-600 focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 bg-black/60 border border-stone-300 rounded-xl text-xs text-white placeholder-stone-500 focus:outline-none focus:border-[#d4af37]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-stone-300 mb-1">Telefono nr.</label>
+                  <label className="block text-xs font-medium text-stone-800 mb-1">Telefono nr.</label>
                   <input
                     required
                     type="tel"
                     placeholder="+370 600 00000"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3 py-2 bg-black/60 border border-stone-800 rounded-xl text-xs text-white placeholder-stone-600 focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 bg-black/60 border border-stone-300 rounded-xl text-xs text-white placeholder-stone-500 focus:outline-none focus:border-[#d4af37]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-stone-300 mb-1">Gatvė, namas, butas</label>
+                <label className="block text-xs font-medium text-stone-800 mb-1">Gatvė, namas, butas</label>
                 <input
                   required
                   type="text"
                   placeholder="Gedimino pr. 10-4"
                   value={formData.address}
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                  className="w-full px-3 py-2 bg-black/60 border border-stone-800 rounded-xl text-xs text-white placeholder-stone-600 focus:outline-none focus:border-[#d4af37]"
+                  className="w-full px-3 py-2 bg-black/60 border border-stone-300 rounded-xl text-xs text-white placeholder-stone-500 focus:outline-none focus:border-[#d4af37]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-stone-300 mb-1">Miestas</label>
+                  <label className="block text-xs font-medium text-stone-800 mb-1">Miestas</label>
                   <select
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full px-3 py-2 bg-black/60 border border-stone-800 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 bg-black/60 border border-stone-300 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37]"
                   >
                     <option value="Vilnius">Vilnius</option>
                     <option value="Kaunas">Kaunas</option>
@@ -497,23 +497,23 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-stone-300 mb-1">Pašto kodas</label>
+                  <label className="block text-xs font-medium text-stone-800 mb-1">Pašto kodas</label>
                   <input
                     required
                     type="text"
                     placeholder="LT-01103"
                     value={formData.postalCode}
                     onChange={(e) => setFormData({ ...formData, postalCode: e.target.value })}
-                    className="w-full px-3 py-2 bg-black/60 border border-stone-800 rounded-xl text-xs text-white placeholder-stone-600 focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 bg-black/60 border border-stone-300 rounded-xl text-xs text-white placeholder-stone-500 focus:outline-none focus:border-[#d4af37]"
                   />
                 </div>
               </div>
 
               {/* Payment selector */}
               <div className="pt-2">
-                <label className="block text-xs font-medium text-stone-300 mb-1.5">Apmokėjimo būdas</label>
+                <label className="block text-xs font-medium text-stone-800 mb-1.5">Apmokėjimo būdas</label>
                 <div className="grid grid-cols-2 gap-2 text-xs">
-                  <label className="p-3 rounded-xl border border-stone-800 bg-stone-900/60 flex items-center gap-2 cursor-pointer hover:border-[#d4af37]/40">
+                  <label className="p-3 rounded-xl border border-stone-300 bg-stone-200/60 flex items-center gap-2 cursor-pointer hover:border-[#d4af37]/40">
                     <input
                       type="radio"
                       name="payment"
@@ -521,9 +521,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       onChange={() => setFormData({ ...formData, paymentMethod: 'card' })}
                       className="accent-[#d4af37]"
                     />
-                    <span className="text-stone-200">Kortelė / Apple Pay</span>
+                    <span className="text-stone-900">Kortelė / Apple Pay</span>
                   </label>
-                  <label className="p-3 rounded-xl border border-stone-800 bg-stone-900/60 flex items-center gap-2 cursor-pointer hover:border-[#d4af37]/40">
+                  <label className="p-3 rounded-xl border border-stone-300 bg-stone-200/60 flex items-center gap-2 cursor-pointer hover:border-[#d4af37]/40">
                     <input
                       type="radio"
                       name="payment"
@@ -531,15 +531,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       onChange={() => setFormData({ ...formData, paymentMethod: 'cod' })}
                       className="accent-[#d4af37]"
                     />
-                    <span className="text-stone-200">Mokėjimas kurjeriui</span>
+                    <span className="text-stone-900">Mokėjimas kurjeriui</span>
                   </label>
                 </div>
               </div>
 
-              <div className="p-3.5 bg-black/50 rounded-xl border border-stone-800 text-[11px] text-stone-400 font-mono mt-2 space-y-1">
+              <div className="p-3.5 bg-black/50 rounded-xl border border-stone-300 text-[11px] text-stone-600 font-mono mt-2 space-y-1">
                 <div className="flex justify-between">
                   <span>Mokėtina suma:</span>
-                  <strong className="text-[#f5e6b8]">{total} €</strong>
+                  <strong className="text-[#8a6d1c]">{total} €</strong>
                 </div>
                 <div>Pristatymo terminas: 1–2 d.d. per Omniva / DPD kurjerį.</div>
               </div>
@@ -548,13 +548,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep('cart')}
-                  className="px-4 py-3 border border-stone-800 text-stone-300 rounded-xl text-xs font-medium hover:bg-stone-900"
+                  className="px-4 py-3 border border-stone-300 text-stone-800 rounded-xl text-xs font-medium hover:bg-stone-200"
                 >
                   Atgal
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 luxury-button-gold text-stone-950 font-bold rounded-xl text-xs transition-colors shadow-lg"
+                  className="flex-1 py-3 luxury-button-gold text-stone-100 font-bold rounded-xl text-xs transition-colors shadow-lg"
                 >
                   Patvirtinti ir Užsakyti ({total} €)
                 </button>
@@ -571,21 +571,21 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <h4 className="text-xl font-serif-luxury font-bold text-white mb-1">
                 Užsakymas sėkmingai priimtas!
               </h4>
-              <p className="text-xs text-stone-400 max-w-xs mb-5 leading-relaxed">
+              <p className="text-xs text-stone-600 max-w-xs mb-5 leading-relaxed">
                 Tavo 3D modelio parametrai perduoti į Vilniaus Atelier cechą lazeriniam kirpimui.
               </p>
 
-              <div className="w-full p-4 rounded-2xl bg-black/60 border border-stone-800 text-xs font-mono text-left mb-6 space-y-2">
-                <div className="flex justify-between border-b border-stone-800/80 pb-2">
-                  <span className="text-stone-500">Užsakymo Nr.:</span>
-                  <span className="text-[#f5e6b8] font-bold">{orderNumber}</span>
+              <div className="w-full p-4 rounded-2xl bg-black/60 border border-stone-300 text-xs font-mono text-left mb-6 space-y-2">
+                <div className="flex justify-between border-b border-stone-300/80 pb-2">
+                  <span className="text-stone-600">Užsakymo Nr.:</span>
+                  <span className="text-[#8a6d1c] font-bold">{orderNumber}</span>
                 </div>
-                <div className="flex justify-between border-b border-stone-800/80 pb-2">
-                  <span className="text-stone-500">Gavėjas:</span>
-                  <span className="text-stone-200">{formData.name || 'Pirkėjas'} · {formData.city}</span>
+                <div className="flex justify-between border-b border-stone-300/80 pb-2">
+                  <span className="text-stone-600">Gavėjas:</span>
+                  <span className="text-stone-900">{formData.name || 'Pirkėjas'} · {formData.city}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Būsena:</span>
+                  <span className="text-stone-600">Būsena:</span>
                   <span className="text-emerald-400 font-semibold">Ruošiama gamybai · Lazerinis kirpimas</span>
                 </div>
               </div>
@@ -600,7 +600,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       setStep('cart');
                       onClose();
                     }}
-                    className="w-full py-3 luxury-button-gold text-stone-950 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                    className="w-full py-3 luxury-button-gold text-stone-100 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg cursor-pointer"
                   >
                     <span>Sekti Užsakymo Būseną Realiu Laiku</span>
                   </button>
@@ -608,7 +608,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <button
                   type="button"
                   onClick={handleFinish}
-                  className="w-full py-2.5 bg-stone-900 border border-stone-800 text-stone-300 hover:text-white font-medium text-xs rounded-xl hover:bg-stone-800 transition-colors cursor-pointer"
+                  className="w-full py-2.5 bg-stone-200 border border-stone-300 text-stone-800 hover:text-neutral-900 font-medium text-xs rounded-xl hover:bg-stone-300 transition-colors cursor-pointer"
                 >
                   Grįžti į pagrindinį puslapį
                 </button>
@@ -619,10 +619,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Drawer Footer (if still in cart step) */}
         {step === 'cart' && items.length > 0 && (
-          <div className="p-6 border-t border-stone-800 bg-black/50 flex flex-col gap-3">
-            <div className="flex justify-between text-xs text-stone-400">
+          <div className="p-6 border-t border-stone-300 bg-black/50 flex flex-col gap-3">
+            <div className="flex justify-between text-xs text-stone-600">
               <span>Tarpinė suma</span>
-              <span className="font-mono tabular-nums text-stone-200">{subtotal.toFixed(2)} €</span>
+              <span className="font-mono tabular-nums text-stone-900">{subtotal.toFixed(2)} €</span>
             </div>
 
             {appliedPromo && (
@@ -632,21 +632,21 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
             )}
 
-            <div className="flex justify-between text-xs text-stone-400">
+            <div className="flex justify-between text-xs text-stone-600">
               <span>Pristatymas (Lietuva)</span>
-              <span className="font-mono tabular-nums text-stone-200">
+              <span className="font-mono tabular-nums text-stone-900">
                 {shipping === 0 ? 'Nemokamas' : `${shipping.toFixed(2)} €`}
               </span>
             </div>
 
-            <div className="flex justify-between text-sm font-semibold text-white pt-2 border-t border-stone-800">
+            <div className="flex justify-between text-sm font-semibold text-white pt-2 border-t border-stone-300">
               <span className="font-serif-luxury font-bold text-base">Iš viso</span>
-              <span className="font-mono tabular-nums text-[#f5e6b8] text-lg font-bold">{total.toFixed(2)} €</span>
+              <span className="font-mono tabular-nums text-[#8a6d1c] text-lg font-bold">{total.toFixed(2)} €</span>
             </div>
 
             <button
               onClick={() => setStep('checkout')}
-              className="w-full py-3.5 luxury-button-gold text-stone-950 font-bold text-xs rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 mt-1 cursor-pointer"
+              className="w-full py-3.5 luxury-button-gold text-stone-100 font-bold text-xs rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 mt-1 cursor-pointer"
             >
               <span>Pereiti prie apmokėjimo</span>
               <ArrowRight className="w-4 h-4" />

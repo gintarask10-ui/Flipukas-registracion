@@ -53,7 +53,7 @@ export const MacroViewControls: React.FC<MacroViewControlsProps> = ({
   ];
 
   return (
-    <div className="bg-neutral-900/70 p-5 rounded-2xl border border-neutral-800 flex flex-col gap-4">
+    <div className="bg-neutral-200/70 p-5 rounded-2xl border border-neutral-300 flex flex-col gap-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -67,7 +67,7 @@ export const MacroViewControls: React.FC<MacroViewControlsProps> = ({
         </span>
       </div>
 
-      <p className="text-xs text-neutral-400 leading-relaxed">
+      <p className="text-xs text-neutral-600 leading-relaxed">
         Pasirink norimą drabužio zoną, kad kamera akimirksniu prisiartintų iki audinio pluošto lygio:
       </p>
 
@@ -82,14 +82,14 @@ export const MacroViewControls: React.FC<MacroViewControlsProps> = ({
               className={`p-3 rounded-xl border text-left transition-all flex items-start justify-between gap-2 ${
                 isSelected
                   ? 'border-amber-400 bg-amber-400/10 text-white ring-1 ring-amber-400/30'
-                  : 'border-neutral-800 bg-neutral-950/80 text-neutral-400 hover:text-white hover:border-neutral-700'
+                  : 'border-neutral-300 bg-neutral-100/80 text-neutral-600 hover:text-neutral-900 hover:border-neutral-400'
               }`}
             >
               <div>
-                <div className="text-xs font-semibold text-neutral-200">{z.label}</div>
-                <div className="text-[11px] text-neutral-500 mt-0.5 leading-tight">{z.desc}</div>
+                <div className="text-xs font-semibold text-neutral-900">{z.label}</div>
+                <div className="text-[11px] text-neutral-400 mt-0.5 leading-tight">{z.desc}</div>
               </div>
-              <span className="text-[10px] font-mono font-bold text-amber-400 px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-800 shrink-0">
+              <span className="text-[10px] font-mono font-bold text-amber-400 px-1.5 py-0.5 rounded bg-neutral-200 border border-neutral-300 shrink-0">
                 {z.zoomFactor}
               </span>
             </button>
@@ -98,12 +98,12 @@ export const MacroViewControls: React.FC<MacroViewControlsProps> = ({
       </div>
 
       {/* Fabric Macro Technical Card */}
-      <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800 text-xs font-mono flex flex-col gap-2">
-        <div className="flex items-center justify-between text-neutral-300 font-semibold">
+      <div className="p-3.5 rounded-xl bg-neutral-100 border border-neutral-300 text-xs font-mono flex flex-col gap-2">
+        <div className="flex items-center justify-between text-neutral-800 font-semibold">
           <span>Audinio specifikacija:</span>
           <span className="text-amber-400">{fabricName}</span>
         </div>
-        <div className="grid grid-cols-2 gap-2 text-[11px] text-neutral-400 pt-1 border-t border-neutral-900">
+        <div className="grid grid-cols-2 gap-2 text-[11px] text-neutral-600 pt-1 border-t border-neutral-200">
           <div>Tankis: 380 GSM natūrali medvilnė</div>
           <div>Siūlas: 28/2 Ne šukuotinis verpalas</div>
           <div>Siūlė: Dviejų adatų grandininis apsiuvas</div>

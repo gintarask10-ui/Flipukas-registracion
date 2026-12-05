@@ -182,7 +182,7 @@ export const StyleLabSkeleton: React.FC<StyleLabSkeletonProps> = ({
 
   return (
     <div
-      className={`absolute inset-0 z-20 flex flex-col items-center justify-between p-6 bg-neutral-950/90 backdrop-blur-md transition-opacity duration-500 pointer-events-none select-none ${
+      className={`absolute inset-0 z-20 flex flex-col items-center justify-between p-6 bg-neutral-100/90 backdrop-blur-md transition-opacity duration-500 pointer-events-none select-none ${
         isLoading ? 'opacity-100' : 'opacity-0'
       }`}
     >
@@ -192,7 +192,7 @@ export const StyleLabSkeleton: React.FC<StyleLabSkeletonProps> = ({
           <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
           <span className="font-semibold uppercase tracking-wider">3D PBR Kraunama</span>
         </div>
-        <div className="flex items-center gap-3 text-xs font-mono text-neutral-400">
+        <div className="flex items-center gap-3 text-xs font-mono text-neutral-600">
           <span>{product.name}</span>
           <span>·</span>
           <span className="text-amber-400/90">{progress}%</span>
@@ -216,7 +216,7 @@ export const StyleLabSkeleton: React.FC<StyleLabSkeletonProps> = ({
         </div>
 
         {/* Floating Textile Specification Badge */}
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-neutral-900/90 border border-neutral-800 backdrop-blur-md shadow-lg text-[11px] font-mono text-neutral-300">
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-neutral-200/90 border border-neutral-300 backdrop-blur-md shadow-lg text-[11px] font-mono text-neutral-800">
           <span
             className="w-2.5 h-2.5 rounded-full border border-white/20"
             style={{ backgroundColor: primaryColor }}
@@ -224,7 +224,7 @@ export const StyleLabSkeleton: React.FC<StyleLabSkeletonProps> = ({
           <span className="text-white font-medium">{fabric.nameLt}</span>
           {fabric.gsm && (
             <>
-              <span className="text-neutral-600">|</span>
+              <span className="text-neutral-500">|</span>
               <span className="text-amber-400">{fabric.gsm} GSM</span>
             </>
           )}
@@ -232,9 +232,9 @@ export const StyleLabSkeleton: React.FC<StyleLabSkeletonProps> = ({
       </div>
 
       {/* Bottom PBR Loading Checklist & Progress Bar */}
-      <div className="w-full max-w-md bg-neutral-900/80 border border-neutral-800 rounded-2xl p-4 shadow-xl backdrop-blur-md flex flex-col gap-3">
+      <div className="w-full max-w-md bg-neutral-200/80 border border-neutral-300 rounded-2xl p-4 shadow-xl backdrop-blur-md flex flex-col gap-3">
         {/* Progress Bar */}
-        <div className="w-full h-1.5 bg-neutral-800 rounded-full overflow-hidden">
+        <div className="w-full h-1.5 bg-neutral-300 rounded-full overflow-hidden">
           <div
             className="h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-full transition-all duration-300 ease-out shadow-[0_0_10px_rgba(251,191,36,0.5)]"
             style={{ width: `${progress}%` }}
@@ -245,16 +245,16 @@ export const StyleLabSkeleton: React.FC<StyleLabSkeletonProps> = ({
         <div className="flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-amber-400 animate-pulse" />
-            <span className="text-neutral-200 font-medium">
+            <span className="text-neutral-900 font-medium">
               {steps[loadingStep]?.title || 'Ruošiamas 3D modelis...'}
             </span>
           </div>
-          <span className="font-mono text-[10px] text-neutral-500">
+          <span className="font-mono text-[10px] text-neutral-400">
             {loadingStep + 1} / {steps.length}
           </span>
         </div>
 
-        <p className="text-[11px] text-neutral-400 font-mono truncate">
+        <p className="text-[11px] text-neutral-600 font-mono truncate">
           {steps[loadingStep]?.detail}
         </p>
       </div>

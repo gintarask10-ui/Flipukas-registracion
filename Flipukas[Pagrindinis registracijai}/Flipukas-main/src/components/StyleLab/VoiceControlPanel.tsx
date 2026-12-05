@@ -845,7 +845,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
           className={`relative p-2.5 rounded-lg border text-xs font-mono font-bold transition-all flex items-center gap-2 shadow-lg backdrop-blur-md cursor-pointer select-none ${
             isListening
               ? 'bg-rose-500/20 border-rose-500/80 text-rose-300 ring-2 ring-rose-500/50 shadow-rose-500/30 animate-pulse'
-              : 'bg-neutral-900/90 border-neutral-700/80 text-neutral-300 hover:text-white hover:bg-neutral-800'
+              : 'bg-neutral-200/90 border-neutral-400/80 text-neutral-800 hover:text-neutral-900 hover:bg-neutral-300'
           }`}
         >
           {isListening ? (
@@ -876,7 +876,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
         <button
           onClick={() => setIsHelpOpen(true)}
           title="Peržiūrėti palaikomas balso komandas ir išbandyti 1 paspaudimu"
-          className="p-2.5 rounded-lg border border-neutral-700/80 bg-neutral-900/80 text-neutral-400 hover:text-amber-300 hover:bg-neutral-800 text-xs font-mono transition-all backdrop-blur-md"
+          className="p-2.5 rounded-lg border border-neutral-400/80 bg-neutral-200/80 text-neutral-600 hover:text-amber-300 hover:bg-neutral-300 text-xs font-mono transition-all backdrop-blur-md"
         >
           <HelpCircle className="w-3.5 h-3.5" />
         </button>
@@ -889,9 +889,9 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
             className={`p-3.5 rounded-2xl border backdrop-blur-xl shadow-2xl flex items-center gap-3 ${
               feedbackMessage
                 ? feedbackMessage.success
-                  ? 'bg-neutral-900/95 border-emerald-500/60 text-emerald-200 shadow-emerald-500/20'
-                  : 'bg-neutral-900/95 border-amber-500/60 text-amber-200 shadow-amber-500/20'
-                : 'bg-neutral-900/95 border-rose-500/50 text-white shadow-rose-500/20'
+                  ? 'bg-neutral-200/95 border-emerald-500/60 text-emerald-200 shadow-emerald-500/20'
+                  : 'bg-neutral-200/95 border-amber-500/60 text-amber-200 shadow-amber-500/20'
+                : 'bg-neutral-200/95 border-rose-500/50 text-white shadow-rose-500/20'
             }`}
           >
             <div
@@ -915,7 +915,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
             </div>
 
             <div className="flex-1 min-w-0">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-600">
                 {feedbackMessage
                   ? feedbackMessage.success
                     ? '✓ Balso komanda atlikta'
@@ -934,11 +934,11 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
       {isHelpOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
           <div
-            className="w-full max-w-2xl bg-neutral-900 border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            className="w-full max-w-2xl bg-neutral-200 border border-neutral-300 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="px-6 py-4 border-b border-neutral-800 bg-neutral-950/80 flex items-center justify-between">
+            <div className="px-6 py-4 border-b border-neutral-300 bg-neutral-100/80 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
                   <Mic className="w-5 h-5" />
@@ -950,7 +950,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
                       AI Speech
                     </span>
                   </h3>
-                  <p className="text-xs text-neutral-400">
+                  <p className="text-xs text-neutral-600">
                     Balsu keisk drabužio spalvą, apšvietimą, šablonus ir 3D parametrus
                   </p>
                 </div>
@@ -958,7 +958,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
 
               <button
                 onClick={() => setIsHelpOpen(false)}
-                className="p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
+                className="p-2 rounded-xl text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -967,11 +967,11 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
             {/* Body */}
             <div className="p-6 overflow-y-auto flex flex-col gap-6">
               {/* Active Mic Status & Test Trigger */}
-              <div className="p-4 rounded-2xl border border-neutral-800 bg-neutral-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="p-4 rounded-2xl border border-neutral-300 bg-neutral-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div
                     className={`w-3.5 h-3.5 rounded-full ${
-                      isListening ? 'bg-rose-500 animate-ping' : 'bg-neutral-600'
+                      isListening ? 'bg-rose-500 animate-ping' : 'bg-neutral-500'
                     }`}
                   />
                   <div>
@@ -981,7 +981,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
                         <span className="text-[10px] text-amber-400">(Naudok demonstracinius mygtukus žemiau)</span>
                       )}
                     </div>
-                    <div className="text-[11px] text-neutral-400">
+                    <div className="text-[11px] text-neutral-600">
                       Sakykite komandą anglų arba lietuvių kalba
                     </div>
                   </div>
@@ -993,7 +993,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
                     className={`flex-1 sm:flex-none px-4 py-2 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer ${
                       isListening
                         ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/30'
-                        : 'bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-lg shadow-amber-400/20'
+                        : 'bg-amber-400 hover:bg-amber-300 text-neutral-100 shadow-lg shadow-amber-400/20'
                     }`}
                   >
                     {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -1006,7 +1006,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
                     className={`p-2 rounded-xl border transition ${
                       audioFeedbackEnabled
                         ? 'border-amber-400/40 text-amber-400 bg-amber-400/10'
-                        : 'border-neutral-800 text-neutral-500 bg-neutral-900'
+                        : 'border-neutral-300 text-neutral-400 bg-neutral-200'
                     }`}
                   >
                     {audioFeedbackEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
@@ -1021,7 +1021,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Išbandyk komandas 1 paspaudimu (Click to Test):</span>
                   </h4>
-                  <span className="text-[10px] text-neutral-500">Spustelk bet kurį pavyzdį</span>
+                  <span className="text-[10px] text-neutral-400">Spustelk bet kurį pavyzdį</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1029,17 +1029,17 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
                     <button
                       key={cmd.command}
                       onClick={() => executeCommand(cmd.command)}
-                      className="p-3 rounded-xl border border-neutral-800 bg-neutral-950/60 hover:bg-neutral-800/80 hover:border-amber-400/50 text-left transition flex items-center justify-between group active:scale-98 cursor-pointer"
+                      className="p-3 rounded-xl border border-neutral-300 bg-neutral-100/60 hover:bg-neutral-300/80 hover:border-amber-400/50 text-left transition flex items-center justify-between group active:scale-98 cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-800 text-neutral-300 group-hover:bg-amber-400/10 group-hover:text-amber-300">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-300 text-neutral-800 group-hover:bg-amber-400/10 group-hover:text-amber-300">
                           {cmd.category}
                         </span>
                         <span className="text-xs font-mono text-white group-hover:text-amber-300 font-medium">
                           {cmd.label}
                         </span>
                       </div>
-                      <ChevronRight className="w-3.5 h-3.5 text-neutral-600 group-hover:text-amber-400 group-hover:translate-x-0.5 transition" />
+                      <ChevronRight className="w-3.5 h-3.5 text-neutral-500 group-hover:text-amber-400 group-hover:translate-x-0.5 transition" />
                     </button>
                   ))}
                 </div>
@@ -1048,69 +1048,69 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
               {/* Category Breakdown Guide */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 {/* 1. Lighting presets */}
-                <div className="p-3.5 rounded-xl border border-neutral-800/80 bg-neutral-950/40">
+                <div className="p-3.5 rounded-xl border border-neutral-300/80 bg-neutral-100/40">
                   <div className="font-bold text-amber-300 mb-1 flex items-center gap-1.5">
                     <Sun className="w-3.5 h-3.5" />
                     <span>3D Apšvietimas (Lighting)</span>
                   </div>
-                  <ul className="text-neutral-400 space-y-1 text-[11px] list-disc list-inside">
-                    <li><code className="text-neutral-200">"show me neon lighting"</code> – Neon Night</li>
-                    <li><code className="text-neutral-200">"studio white"</code> – 5500K fotostudija</li>
-                    <li><code className="text-neutral-200">"golden hour"</code> – Saulėlydžio šviesa</li>
-                    <li><code className="text-neutral-200">"brighter"</code> / <code className="text-neutral-200">"dimmer"</code> – Ryškumas</li>
+                  <ul className="text-neutral-600 space-y-1 text-[11px] list-disc list-inside">
+                    <li><code className="text-neutral-900">"show me neon lighting"</code> – Neon Night</li>
+                    <li><code className="text-neutral-900">"studio white"</code> – 5500K fotostudija</li>
+                    <li><code className="text-neutral-900">"golden hour"</code> – Saulėlydžio šviesa</li>
+                    <li><code className="text-neutral-900">"brighter"</code> / <code className="text-neutral-900">"dimmer"</code> – Ryškumas</li>
                   </ul>
                 </div>
 
                 {/* 2. Color adjustments */}
-                <div className="p-3.5 rounded-xl border border-neutral-800/80 bg-neutral-950/40">
+                <div className="p-3.5 rounded-xl border border-neutral-300/80 bg-neutral-100/40">
                   <div className="font-bold text-cyan-300 mb-1 flex items-center gap-1.5">
                     <Palette className="w-3.5 h-3.5" />
                     <span>Spalvos (Colors)</span>
                   </div>
-                  <ul className="text-neutral-400 space-y-1 text-[11px] list-disc list-inside">
-                    <li><code className="text-neutral-200">"change color to blue"</code> – Karališka mėlyna</li>
-                    <li><code className="text-neutral-200">"color red / green / yellow"</code> – Pagrindinė</li>
-                    <li><code className="text-neutral-200">"accent color pink"</code> – Akcentinė linija</li>
-                    <li><code className="text-neutral-200">"hardware gold"</code> – Užtrauktukai ir metalas</li>
+                  <ul className="text-neutral-600 space-y-1 text-[11px] list-disc list-inside">
+                    <li><code className="text-neutral-900">"change color to blue"</code> – Karališka mėlyna</li>
+                    <li><code className="text-neutral-900">"color red / green / yellow"</code> – Pagrindinė</li>
+                    <li><code className="text-neutral-900">"accent color pink"</code> – Akcentinė linija</li>
+                    <li><code className="text-neutral-900">"hardware gold"</code> – Užtrauktukai ir metalas</li>
                   </ul>
                 </div>
 
                 {/* 3. Preset Templates */}
-                <div className="p-3.5 rounded-xl border border-neutral-800/80 bg-neutral-950/40">
+                <div className="p-3.5 rounded-xl border border-neutral-300/80 bg-neutral-100/40">
                   <div className="font-bold text-emerald-300 mb-1 flex items-center gap-1.5">
                     <Zap className="w-3.5 h-3.5" />
                     <span>Šablonai (Templates)</span>
                   </div>
-                  <ul className="text-neutral-400 space-y-1 text-[11px] list-disc list-inside">
-                    <li><code className="text-neutral-200">"apply cyberpunk preset"</code> – Kiberpank 2099</li>
-                    <li><code className="text-neutral-200">"apply minimalist preset"</code> – Monochromas</li>
-                    <li><code className="text-neutral-200">"apply floral preset"</code> – Botaninis / Eco</li>
-                    <li><code className="text-neutral-200">"apply streetwear preset"</code> – Acid grafika</li>
+                  <ul className="text-neutral-600 space-y-1 text-[11px] list-disc list-inside">
+                    <li><code className="text-neutral-900">"apply cyberpunk preset"</code> – Kiberpank 2099</li>
+                    <li><code className="text-neutral-900">"apply minimalist preset"</code> – Monochromas</li>
+                    <li><code className="text-neutral-900">"apply floral preset"</code> – Botaninis / Eco</li>
+                    <li><code className="text-neutral-900">"apply streetwear preset"</code> – Acid grafika</li>
                   </ul>
                 </div>
 
                 {/* 4. Controls & Export */}
-                <div className="p-3.5 rounded-xl border border-neutral-800/80 bg-neutral-950/40">
+                <div className="p-3.5 rounded-xl border border-neutral-300/80 bg-neutral-100/40">
                   <div className="font-bold text-purple-300 mb-1 flex items-center gap-1.5">
                     <Camera className="w-3.5 h-3.5" />
                     <span>Kamera & Eksportas</span>
                   </div>
-                  <ul className="text-neutral-400 space-y-1 text-[11px] list-disc list-inside">
-                    <li><code className="text-neutral-200">"take snapshot"</code> – Išsaugoti nuotrauką</li>
-                    <li><code className="text-neutral-200">"share design"</code> – Instagram/Pinterest dalinimasis</li>
-                    <li><code className="text-neutral-200">"open AR view"</code> – Papildyta realybė</li>
-                    <li><code className="text-neutral-200">"rotate model"</code> – Įjungti / išjungti sukimą</li>
+                  <ul className="text-neutral-600 space-y-1 text-[11px] list-disc list-inside">
+                    <li><code className="text-neutral-900">"take snapshot"</code> – Išsaugoti nuotrauką</li>
+                    <li><code className="text-neutral-900">"share design"</code> – Instagram/Pinterest dalinimasis</li>
+                    <li><code className="text-neutral-900">"open AR view"</code> – Papildyta realybė</li>
+                    <li><code className="text-neutral-900">"rotate model"</code> – Įjungti / išjungti sukimą</li>
                   </ul>
                 </div>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-3 border-t border-neutral-800 bg-neutral-950/80 flex items-center justify-between text-xs text-neutral-400">
+            <div className="px-6 py-3 border-t border-neutral-300 bg-neutral-100/80 flex items-center justify-between text-xs text-neutral-600">
               <span>Paskutinė vykdyta: <strong className="text-amber-400 font-mono">{lastExecutedCommand || '—'}</strong></span>
               <button
                 onClick={() => setIsHelpOpen(false)}
-                className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-medium transition cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium transition cursor-pointer"
               >
                 Uždaryti
               </button>

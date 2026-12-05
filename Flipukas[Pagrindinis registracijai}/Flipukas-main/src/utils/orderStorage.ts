@@ -83,7 +83,7 @@ const SAMPLE_INITIAL_ORDER: Order = {
       productName: 'Aero-Shift Hoodie',
       size: 'L',
       fabricName: 'GORE-TEX Aero',
-      primaryColor: '#161618',
+      primaryColor: '#efede6',
       price: 130.0,
       quantity: 1,
     },

@@ -133,7 +133,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
   const getTierCrest = (tier: string, isUnlocked: boolean) => {
     if (!isUnlocked) {
       return (
-        <div className="w-12 h-12 rounded-2xl bg-stone-900/80 border border-stone-800 flex items-center justify-center text-stone-500 shadow-inner">
+        <div className="w-12 h-12 rounded-2xl bg-stone-200/80 border border-stone-300 flex items-center justify-center text-stone-600 shadow-inner">
           <Lock className="w-5 h-5" />
         </div>
       );
@@ -154,8 +154,8 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
         );
       case 'silver':
         return (
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-stone-800 via-slate-600/40 to-stone-400/50 border border-slate-300/50 flex items-center justify-center text-slate-100 shadow-[0_0_15px_rgba(226,232,240,0.2)]">
-            <ShieldCheck className="w-6 h-6 text-slate-200" />
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-stone-300 via-slate-500/40 to-stone-600/50 border border-slate-800/50 flex items-center justify-center text-slate-700 shadow-[0_0_15px_rgba(226,232,240,0.2)]">
+            <ShieldCheck className="w-6 h-6 text-slate-900" />
           </div>
         );
       default:
@@ -187,7 +187,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
   return (
     <div className="flex flex-col gap-5">
       {/* Editorial Luxury Header Banner */}
-      <div className="relative p-6 rounded-3xl bg-gradient-to-br from-[#16161e] via-[#111116] to-[#0d0d11] border border-[#d4af37]/30 shadow-xl overflow-hidden">
+      <div className="relative p-6 rounded-3xl bg-gradient-to-br from-[#16161e] via-[#efebe0] to-[#0d0d11] border border-[#d4af37]/30 shadow-xl overflow-hidden">
         <div className="absolute top-0 right-0 w-72 h-72 bg-[#d4af37]/5 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-amber-600/5 rounded-full blur-2xl pointer-events-none" />
 
@@ -200,30 +200,30 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
             </div>
             <h3 className="text-xl sm:text-2xl font-serif-luxury font-bold text-white tracking-tight flex items-center gap-2.5">
               <span>Atelier Ženkleliai ir Apdovanojimai</span>
-              <span className="text-xs font-mono font-normal px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 text-[#f5e6b8] border border-[#d4af37]/40">
+              <span className="text-xs font-mono font-normal px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 text-[#8a6d1c] border border-[#d4af37]/40">
                 {unlockedMilestonesCount}/{STYLE_MILESTONES.length} pasiekta
               </span>
             </h3>
-            <p className="text-xs text-stone-300 mt-1 max-w-xl leading-relaxed">
+            <p className="text-xs text-stone-800 mt-1 max-w-xl leading-relaxed">
               Kurdami ir saugodami savo 3D konfigūracijas bei atlikdami stiliaus iššūkius, pelnote virtualius mados namų ženklelius bei asmeninius nuolaidų kodus.
             </p>
           </div>
 
           {/* Quick Metrics Cluster */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="px-4 py-3 rounded-2xl bg-black/40 border border-stone-800/80 text-center">
-              <div className="text-lg font-mono font-bold text-[#f5e6b8] tabular-nums">
+            <div className="px-4 py-3 rounded-2xl bg-black/40 border border-stone-300/80 text-center">
+              <div className="text-lg font-mono font-bold text-[#8a6d1c] tabular-nums">
                 {savedDesignsCount}
               </div>
-              <div className="text-[10px] uppercase font-mono text-stone-400 tracking-wider">
+              <div className="text-[10px] uppercase font-mono text-stone-600 tracking-wider">
                 3D Modeliai
               </div>
             </div>
-            <div className="px-4 py-3 rounded-2xl bg-black/40 border border-stone-800/80 text-center">
+            <div className="px-4 py-3 rounded-2xl bg-black/40 border border-stone-300/80 text-center">
               <div className="text-lg font-mono font-bold text-emerald-400 tabular-nums">
                 {completedChallengesCount}/{STYLE_CHALLENGES.length}
               </div>
-              <div className="text-[10px] uppercase font-mono text-stone-400 tracking-wider">
+              <div className="text-[10px] uppercase font-mono text-stone-600 tracking-wider">
                 Iššūkiai
               </div>
             </div>
@@ -231,7 +231,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
               <div className="text-lg font-mono font-bold text-[#d4af37] tabular-nums">
                 {availableVouchers.length}
               </div>
-              <div className="text-[10px] uppercase font-mono text-stone-400 tracking-wider">
+              <div className="text-[10px] uppercase font-mono text-stone-600 tracking-wider">
                 Kuponai
               </div>
             </div>
@@ -240,14 +240,14 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
 
         {/* Toast alert */}
         {celebrationToast && (
-          <div className="mt-4 p-3 rounded-xl bg-[#d4af37]/20 border border-[#d4af37]/50 text-[#f5e6b8] text-xs flex items-center justify-between gap-2 shadow-lg animate-fadeIn">
+          <div className="mt-4 p-3 rounded-xl bg-[#d4af37]/20 border border-[#d4af37]/50 text-[#8a6d1c] text-xs flex items-center justify-between gap-2 shadow-lg animate-fadeIn">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#d4af37] shrink-0" />
               <span className="font-medium">{celebrationToast}</span>
             </div>
             <button
               onClick={() => setCelebrationToast(null)}
-              className="text-stone-400 hover:text-white text-xs"
+              className="text-stone-600 hover:text-neutral-900 text-xs"
             >
               Uždaryti
             </button>
@@ -256,14 +256,14 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
       </div>
 
       {/* Luxury Segmented Tabs */}
-      <div className="flex items-center gap-2 border-b border-stone-800 pb-2">
+      <div className="flex items-center gap-2 border-b border-stone-300 pb-2">
         <button
           type="button"
           onClick={() => setActiveTab('milestones')}
           className={`py-2 px-4 rounded-xl text-xs font-semibold transition cursor-pointer flex items-center gap-2 ${
             activeTab === 'milestones'
-              ? 'bg-[#d4af37]/20 text-[#f5e6b8] border border-[#d4af37]/40 shadow-sm'
-              : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900/60'
+              ? 'bg-[#d4af37]/20 text-[#8a6d1c] border border-[#d4af37]/40 shadow-sm'
+              : 'text-stone-600 hover:text-stone-900 hover:bg-stone-200/60'
           }`}
         >
           <Award className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -274,8 +274,8 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
           onClick={() => setActiveTab('challenges')}
           className={`py-2 px-4 rounded-xl text-xs font-semibold transition cursor-pointer flex items-center gap-2 ${
             activeTab === 'challenges'
-              ? 'bg-[#d4af37]/20 text-[#f5e6b8] border border-[#d4af37]/40 shadow-sm'
-              : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900/60'
+              ? 'bg-[#d4af37]/20 text-[#8a6d1c] border border-[#d4af37]/40 shadow-sm'
+              : 'text-stone-600 hover:text-stone-900 hover:bg-stone-200/60'
           }`}
         >
           <Flame className="w-3.5 h-3.5 text-amber-500" />
@@ -286,8 +286,8 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
           onClick={() => setActiveTab('vouchers')}
           className={`py-2 px-4 rounded-xl text-xs font-semibold transition cursor-pointer flex items-center gap-2 ${
             activeTab === 'vouchers'
-              ? 'bg-[#d4af37]/20 text-[#f5e6b8] border border-[#d4af37]/40 shadow-sm'
-              : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900/60'
+              ? 'bg-[#d4af37]/20 text-[#8a6d1c] border border-[#d4af37]/40 shadow-sm'
+              : 'text-stone-600 hover:text-stone-900 hover:bg-stone-200/60'
           }`}
         >
           <Tag className="w-3.5 h-3.5 text-emerald-400" />
@@ -308,8 +308,8 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                 key={milestone.id}
                 className={`p-5 rounded-2xl border transition-all flex flex-col justify-between gap-4 ${
                   isUnlocked
-                    ? 'bg-gradient-to-br from-[#16161d] to-[#101015] border-[#d4af37]/40 shadow-md shadow-[#d4af37]/5'
-                    : 'bg-[#101014]/60 border-stone-800/80 opacity-80'
+                    ? 'bg-gradient-to-br from-[#16161d] to-[#f0ece1] border-[#d4af37]/40 shadow-md shadow-[#d4af37]/5'
+                    : 'bg-[#101014]/60 border-stone-300/80 opacity-80'
                 }`}
               >
                 <div className="flex items-start gap-4">
@@ -326,7 +326,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                           <span>Pasiekta</span>
                         </span>
                       ) : (
-                        <span className="text-[10px] font-mono text-stone-400">
+                        <span className="text-[10px] font-mono text-stone-600">
                           {currentCount}/{milestone.requiredDesignsCount} modeliai
                         </span>
                       )}
@@ -335,7 +335,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                     <h4 className="text-base font-serif-luxury font-bold text-white mt-0.5">
                       {milestone.titleLt}
                     </h4>
-                    <p className="text-xs text-stone-300 mt-0.5 leading-relaxed">
+                    <p className="text-xs text-stone-800 mt-0.5 leading-relaxed">
                       {milestone.subtitleLt}
                     </p>
                   </div>
@@ -344,13 +344,13 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                 {/* Progress bar if locked */}
                 {!isUnlocked && (
                   <div className="space-y-1.5">
-                    <div className="w-full h-1.5 bg-stone-900 rounded-full overflow-hidden border border-stone-800">
+                    <div className="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden border border-stone-300">
                       <div
                         className="h-full bg-gradient-to-r from-amber-600 to-[#d4af37] transition-all duration-500 rounded-full"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
-                    <div className="flex justify-between text-[10px] font-mono text-stone-400">
+                    <div className="flex justify-between text-[10px] font-mono text-stone-600">
                       <span>Trūksta: {milestone.requiredDesignsCount - currentCount} modelio(-ių)</span>
                       <span>{progress}%</span>
                     </div>
@@ -358,10 +358,10 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                 )}
 
                 {/* Reward Strip */}
-                <div className="pt-3 border-t border-stone-800/80 flex items-center justify-between gap-3 text-xs">
+                <div className="pt-3 border-t border-stone-300/80 flex items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2">
                     <Gift className="w-3.5 h-3.5 text-[#d4af37]" />
-                    <span className="text-stone-300 text-[11px]">
+                    <span className="text-stone-800 text-[11px]">
                       Apdovanojimas: <strong className="text-white">-{milestone.rewardDiscountPercent}% nuolaida</strong> + {milestone.rewardPoints} tšk.
                     </span>
                   </div>
@@ -371,7 +371,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                       <button
                         type="button"
                         onClick={() => handleCopyCode(milestone.rewardPromoCode)}
-                        className="px-2.5 py-1 rounded-lg bg-[#d4af37]/15 hover:bg-[#d4af37]/25 text-[#f5e6b8] border border-[#d4af37]/30 text-[11px] font-mono font-bold transition flex items-center gap-1.5 cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg bg-[#d4af37]/15 hover:bg-[#d4af37]/25 text-[#8a6d1c] border border-[#d4af37]/30 text-[11px] font-mono font-bold transition flex items-center gap-1.5 cursor-pointer"
                         title="Kopijuoti nuolaidos kodą"
                       >
                         {copiedCode === milestone.rewardPromoCode ? (
@@ -391,7 +391,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                         <button
                           type="button"
                           onClick={() => onApplyPromoCodeToCart(milestone.rewardPromoCode)}
-                          className="px-2.5 py-1 rounded-lg bg-[#d4af37] hover:bg-[#e6ca85] text-stone-950 text-[11px] font-bold transition cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg bg-[#d4af37] hover:bg-[#e6ca85] text-[#3d2f08] text-[11px] font-bold transition cursor-pointer"
                           title="Taikyti šį kodą krepšelyje dabar"
                         >
                           Taikyti
@@ -417,8 +417,8 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                 key={challenge.id}
                 className={`p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   isDone
-                    ? 'bg-[#15151c]/90 border-emerald-500/30'
-                    : 'bg-[#121217]/70 border-stone-800 hover:border-stone-700'
+                    ? 'bg-[#ffffff]/90 border-emerald-500/30'
+                    : 'bg-[#121217]/70 border-stone-300 hover:border-stone-400'
                 }`}
               >
                 <div className="flex items-start gap-3.5">
@@ -426,7 +426,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                     className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
                       isDone
                         ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400'
-                        : 'bg-stone-900 border-stone-800 text-stone-400'
+                        : 'bg-stone-200 border-stone-300 text-stone-600'
                     }`}
                   >
                     {isDone ? <Check className="w-5 h-5 text-emerald-400" /> : getChallengeIcon(challenge.iconType)}
@@ -437,14 +437,14 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                       <span className="text-xs font-serif-luxury font-bold text-white">
                         {challenge.titleLt}
                       </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-stone-900 text-[#d4af37] border border-stone-800">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-stone-200 text-[#d4af37] border border-stone-300">
                         {challenge.badgeNameLt}
                       </span>
                     </div>
-                    <p className="text-xs text-stone-300 mt-0.5 leading-relaxed">
+                    <p className="text-xs text-stone-800 mt-0.5 leading-relaxed">
                       {challenge.descriptionLt}
                     </p>
-                    <p className="text-[11px] text-stone-400 font-mono mt-1">
+                    <p className="text-[11px] text-stone-600 font-mono mt-1">
                       Patarimas: {challenge.hintLt}
                     </p>
                   </div>
@@ -471,7 +471,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                     <button
                       type="button"
                       onClick={() => handleManualCompleteChallenge(challenge.id)}
-                      className="px-3.5 py-1.5 rounded-xl bg-[#d4af37] hover:bg-[#e6ca85] text-stone-950 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+                      className="px-3.5 py-1.5 rounded-xl bg-[#d4af37] hover:bg-[#e6ca85] text-[#3d2f08] text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Pažymėti atlikus</span>
@@ -488,19 +488,19 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
       {activeTab === 'vouchers' && (
         <div className="space-y-4">
           {availableVouchers.length === 0 ? (
-            <div className="py-12 text-center rounded-2xl bg-[#111116] border border-stone-800 p-6 flex flex-col items-center">
-              <Tag className="w-10 h-10 text-stone-600 mb-3" />
+            <div className="py-12 text-center rounded-2xl bg-[#efebe0] border border-stone-300 p-6 flex flex-col items-center">
+              <Tag className="w-10 h-10 text-stone-500 mb-3" />
               <h5 className="font-serif-luxury font-bold text-white text-base">
                 Kuponų dar neturite
               </h5>
-              <p className="text-xs text-stone-400 max-w-sm mt-1 mb-4">
+              <p className="text-xs text-stone-600 max-w-sm mt-1 mb-4">
                 Išsaugokite savo pirmąjį 3D modelį arba įvykdykite bent vieną stiliaus iššūkį, kad atrakintumėte iki 20% nuolaidos kodus!
               </p>
               {onOpenStyleLab && (
                 <button
                   type="button"
                   onClick={onOpenStyleLab}
-                  className="px-4 py-2 rounded-xl bg-[#d4af37] text-stone-950 font-bold text-xs hover:bg-[#e6ca85] transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#d4af37] text-[#3d2f08] font-bold text-xs hover:bg-[#e6ca85] transition cursor-pointer"
                 >
                   Eiti į 3D Laboratoriją
                 </button>
@@ -511,14 +511,14 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
               {availableVouchers.map((voucher, idx) => (
                 <div
                   key={`${voucher.code}-${idx}`}
-                  className="p-4 rounded-2xl bg-gradient-to-br from-[#16161f] to-[#101015] border border-[#d4af37]/35 flex items-center justify-between gap-3 shadow-md"
+                  className="p-4 rounded-2xl bg-gradient-to-br from-[#16161f] to-[#f0ece1] border border-[#d4af37]/35 flex items-center justify-between gap-3 shadow-md"
                 >
                   <div>
-                    <div className="flex items-center gap-1.5 text-xs text-stone-400">
+                    <div className="flex items-center gap-1.5 text-xs text-stone-600">
                       <span>Šaltinis:</span>
                       <span className="text-white font-medium">{voucher.source}</span>
                     </div>
-                    <div className="text-xl font-mono font-bold text-[#f5e6b8] tracking-wider mt-1">
+                    <div className="text-xl font-mono font-bold text-[#8a6d1c] tracking-wider mt-1">
                       {voucher.code}
                     </div>
                     <div className="text-xs font-mono text-emerald-400 mt-0.5">
@@ -530,7 +530,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                     <button
                       type="button"
                       onClick={() => handleCopyCode(voucher.code)}
-                      className="px-3 py-1.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-200 border border-stone-700 text-xs font-mono transition flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-900 border border-stone-400 text-xs font-mono transition flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       {copiedCode === voucher.code ? (
                         <>
@@ -549,7 +549,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                       <button
                         type="button"
                         onClick={() => onApplyPromoCodeToCart(voucher.code)}
-                        className="px-3 py-1.5 rounded-xl bg-[#d4af37] hover:bg-[#e6ca85] text-stone-950 font-bold text-xs transition cursor-pointer shadow-sm"
+                        className="px-3 py-1.5 rounded-xl bg-[#d4af37] hover:bg-[#e6ca85] text-[#3d2f08] font-bold text-xs transition cursor-pointer shadow-sm"
                       >
                         Taikyti krepšelyje
                       </button>

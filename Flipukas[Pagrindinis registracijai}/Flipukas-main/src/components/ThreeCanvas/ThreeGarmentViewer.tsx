@@ -261,7 +261,7 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
 
     const materials = {
       primary: new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color('#161618'),
+        color: new THREE.Color('#efede6'),
         roughness: 0.84,
         metalness: 0.01,
         bumpMap: bumpTex,
@@ -274,7 +274,7 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
         sheenColor: new THREE.Color('#38383e'),
       }),
       secondary: new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color('#27272a'),
+        color: new THREE.Color('#e7e5e4'),
         roughness: 0.86,
         metalness: 0.01,
         bumpMap: ribTex,
@@ -1155,12 +1155,12 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
                   <span className="absolute -inset-1 rounded-full bg-amber-500/30 blur-xs" />
 
                   {/* Core Pin */}
-                  <span className="relative w-6 h-6 rounded-full bg-neutral-950 border-2 border-amber-400 text-amber-300 text-[10px] font-mono font-bold flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-amber-400 group-hover:text-neutral-950 transition-all">
+                  <span className="relative w-6 h-6 rounded-full bg-neutral-100 border-2 border-amber-400 text-amber-300 text-[10px] font-mono font-bold flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-amber-400 group-hover:text-neutral-100 transition-all">
                     {idx + 1}
                   </span>
 
                   {/* Hover Tag Tooltip */}
-                  <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-neutral-950/95 border border-neutral-700/80 text-white text-[11px] font-medium whitespace-nowrap shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center gap-1.5 backdrop-blur-md">
+                  <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-neutral-100/95 border border-neutral-400/80 text-white text-[11px] font-medium whitespace-nowrap shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center gap-1.5 backdrop-blur-md">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                     <span>{hotspot.title}</span>
                   </span>
@@ -1172,7 +1172,7 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
       )}
 
       {/* Floating 3D Navigation HUD (Hotspots Toggle, Zoom In, Zoom Out, Reset, Rotate) */}
-      <div className="absolute bottom-4 right-4 z-20 flex items-center gap-1.5 bg-neutral-950/85 backdrop-blur-md p-1.5 rounded-xl border border-neutral-800 shadow-xl">
+      <div className="absolute bottom-4 right-4 z-20 flex items-center gap-1.5 bg-neutral-100/85 backdrop-blur-md p-1.5 rounded-xl border border-neutral-300 shadow-xl">
         {/* Toggle 3D Hotspots Button */}
         <button
           type="button"
@@ -1180,8 +1180,8 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
           title={showHotspots ? 'Paslėpti techninius 3D taškus' : 'Rodyti techninius 3D taškus'}
           className={`p-2 rounded-lg transition cursor-pointer active:scale-95 flex items-center gap-1.5 ${
             showHotspots
-              ? 'bg-amber-400 text-neutral-950 font-bold shadow-md'
-              : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 hover:text-white'
+              ? 'bg-amber-400 text-neutral-100 font-bold shadow-md'
+              : 'bg-neutral-200 hover:bg-neutral-300 text-neutral-900 hover:text-neutral-900'
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
@@ -1194,7 +1194,7 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
           type="button"
           onClick={handleZoomIn}
           title="Priartinti (Zoom +)"
-          className="p-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 hover:text-white transition cursor-pointer active:scale-95"
+          className="p-2 rounded-lg bg-neutral-200 hover:bg-neutral-300 text-neutral-900 hover:text-neutral-900 transition cursor-pointer active:scale-95"
         >
           <ZoomIn className="w-3.5 h-3.5" />
         </button>
@@ -1203,7 +1203,7 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
           type="button"
           onClick={handleZoomOut}
           title="Nutolinti (Zoom -)"
-          className="p-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 hover:text-white transition cursor-pointer active:scale-95"
+          className="p-2 rounded-lg bg-neutral-200 hover:bg-neutral-300 text-neutral-900 hover:text-neutral-900 transition cursor-pointer active:scale-95"
         >
           <ZoomOut className="w-3.5 h-3.5" />
         </button>
@@ -1212,7 +1212,7 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
           type="button"
           onClick={handleResetCamera}
           title="Atstatyti kamerą į pradinę poziciją"
-          className="p-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 hover:text-white transition cursor-pointer active:scale-95"
+          className="p-2 rounded-lg bg-neutral-200 hover:bg-neutral-300 text-neutral-900 hover:text-neutral-900 transition cursor-pointer active:scale-95"
         >
           <RotateCcw className="w-3.5 h-3.5" />
         </button>
@@ -1229,8 +1229,8 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
             }
             className={`p-2 rounded-lg transition cursor-pointer active:scale-95 flex items-center gap-1.5 ${
               hapticFeedback
-                ? 'bg-emerald-400 text-neutral-950 font-bold shadow-md'
-                : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 hover:text-white'
+                ? 'bg-emerald-400 text-neutral-100 font-bold shadow-md'
+                : 'bg-neutral-200 hover:bg-neutral-300 text-neutral-900 hover:text-neutral-900'
             }`}
           >
             <Fingerprint className="w-3.5 h-3.5" />
@@ -1247,8 +1247,8 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
             title={customization.autoRotate ? 'Sustabdyti sukimąsi' : '360° Automatinis sukimas'}
             className={`p-2 rounded-lg transition cursor-pointer active:scale-95 ${
               customization.autoRotate
-                ? 'bg-amber-400 text-neutral-950'
-                : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 hover:text-white'
+                ? 'bg-amber-400 text-neutral-100'
+                : 'bg-neutral-200 hover:bg-neutral-300 text-neutral-900 hover:text-neutral-900'
             }`}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${customization.autoRotate ? 'animate-spin' : ''}`} />
@@ -1258,7 +1258,7 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
 
       {/* Visual Haptic Active Badge */}
       {hapticFeedback && (
-        <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-xl bg-neutral-950/90 backdrop-blur-md border border-emerald-400/50 text-emerald-300 text-[11px] font-mono flex items-center gap-2 shadow-xl animate-fadeIn">
+        <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-xl bg-neutral-100/90 backdrop-blur-md border border-emerald-400/50 text-emerald-300 text-[11px] font-mono flex items-center gap-2 shadow-xl animate-fadeIn">
           <Fingerprint className="w-4 h-4 text-emerald-400 animate-pulse" />
           <span>Haptinis Režimas: Audinio reljefas & mikro-roughness aktyvūs</span>
         </div>
@@ -1287,11 +1287,11 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
 
       {/* Dynamic AI Contrast & Interaction Hint Bar */}
       <div
-        className={`absolute bottom-4 left-4 transition-opacity duration-300 pointer-events-none text-xs text-neutral-400 font-mono flex items-center gap-2 flex-wrap ${
+        className={`absolute bottom-4 left-4 transition-opacity duration-300 pointer-events-none text-xs text-neutral-600 font-mono flex items-center gap-2 flex-wrap ${
           isInteracting ? 'opacity-30' : isHovered ? 'opacity-95' : 'opacity-70'
         }`}
       >
-        <span className="px-2 py-0.5 rounded bg-neutral-950/80 border border-neutral-800 text-[10px] text-neutral-300">
+        <span className="px-2 py-0.5 rounded bg-neutral-100/80 border border-neutral-300 text-[10px] text-neutral-800">
           360° Sukti · Dešinys / Shift: Pan
         </span>
 

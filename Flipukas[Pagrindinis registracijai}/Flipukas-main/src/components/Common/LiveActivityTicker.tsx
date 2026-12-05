@@ -95,15 +95,15 @@ export const LiveActivityTicker: React.FC = () => {
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0 pointer-events-none'
       }`}
     >
-      <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#14141c]/95 to-[#0e0e13]/95 border border-[#d4af37]/30 shadow-2xl backdrop-blur-xl flex items-center justify-between gap-3 text-xs">
+      <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#efebe0]/95 to-[#f2eee3]/95 border border-[#d4af37]/30 shadow-2xl backdrop-blur-xl flex items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-black/60 border border-stone-800 flex items-center justify-center shrink-0 shadow-inner">
+          <div className="w-8 h-8 rounded-xl bg-black/60 border border-stone-300 flex items-center justify-center shrink-0 shadow-inner">
             {getIcon()}
           </div>
           <div>
-            <div className="text-[11px] text-stone-200 leading-tight">
+            <div className="text-[11px] text-stone-900 leading-tight">
               <strong className="text-white font-medium">{current.name}</strong>{' '}
-              <span className="text-stone-400 font-mono text-[10px]">({current.city})</span>{' '}
+              <span className="text-stone-600 font-mono text-[10px]">({current.city})</span>{' '}
               {current.actionLt}
             </div>
             <div className="text-[9px] font-mono text-[#d4af37] mt-0.5">
@@ -114,7 +114,7 @@ export const LiveActivityTicker: React.FC = () => {
 
         <button
           onClick={() => setIsDismissed(true)}
-          className="text-stone-500 hover:text-stone-300 p-1 rounded-lg transition shrink-0"
+          className="text-stone-600 hover:text-stone-800 p-1 rounded-lg transition shrink-0"
           title="Paslėpti pranešimus"
         >
           <X className="w-3 h-3" />

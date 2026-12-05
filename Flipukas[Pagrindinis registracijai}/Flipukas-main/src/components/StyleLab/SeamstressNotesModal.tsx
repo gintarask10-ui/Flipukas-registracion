@@ -100,7 +100,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
         particleCount: 35,
         spread: 50,
         origin: { y: 0.6 },
-        colors: ['#d4af37', '#f5e6b8', '#10b981'],
+        colors: ['#d4af37', '#8a6d1c', '#10b981'],
       });
     } catch {
       // ignore
@@ -127,16 +127,16 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-neutral-950/85 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-neutral-100/85 backdrop-blur-md transition-opacity"
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-2xl bg-gradient-to-br from-[#16161c] via-[#111116] to-[#0d0d12] border border-[#d4af37]/45 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-2xl bg-gradient-to-br from-[#16161c] via-[#efebe0] to-[#0d0d12] border border-[#d4af37]/45 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-stone-800 flex items-center justify-between gap-4 bg-black/40">
+        <div className="px-6 py-5 border-b border-stone-300 flex items-center justify-between gap-4 bg-black/40">
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#d4af37]/25 via-amber-600/20 to-yellow-500/10 border border-[#d4af37]/45 flex items-center justify-center text-[#d4af37] shadow-[0_0_20px_rgba(212,175,55,0.2)]">
-              <Scissors className="w-5 h-5 text-[#f5e6b8]" />
+              <Scissors className="w-5 h-5 text-[#8a6d1c]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -155,14 +155,14 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-stone-400 hover:text-white hover:bg-stone-800 transition cursor-pointer"
+            className="p-2 rounded-xl text-stone-600 hover:text-neutral-900 hover:bg-stone-300 transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5 text-xs text-stone-300">
+        <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5 text-xs text-stone-800">
           {toastMessage && (
             <div className="p-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 text-xs flex items-center gap-2.5 animate-fadeIn">
               <Check className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -171,14 +171,14 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
           )}
 
           {/* Intro Box */}
-          <div className="p-4 rounded-2xl bg-black/40 border border-stone-800 flex items-start gap-3">
+          <div className="p-4 rounded-2xl bg-black/40 border border-stone-300 flex items-start gap-3">
             <Info className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
             <div className="space-y-1">
               <div className="text-white font-medium">
-                Gaminys: <strong className="text-[#f5e6b8]">{product.name}</strong> · Audinys:{' '}
-                <strong className="text-[#f5e6b8]">{fabric.nameLt}</strong>
+                Gaminys: <strong className="text-[#8a6d1c]">{product.name}</strong> · Audinys:{' '}
+                <strong className="text-[#8a6d1c]">{fabric.nameLt}</strong>
               </div>
-              <p className="text-stone-400 leading-relaxed font-light">
+              <p className="text-stone-600 leading-relaxed font-light">
                 Šios instrukcijos bus tiesiogiai atspausdintos ant Vilniaus Atelier gamybinio lekalo.
                 Mūsų meistrai atsižvelgs į kiekvieną jūsų pageidavimą prieš pradedant rankinį kirpimą.
               </p>
@@ -196,7 +196,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
                   key={idx}
                   type="button"
                   onClick={() => handleApplyPreset(preset)}
-                  className="px-2.5 py-1 rounded-xl bg-stone-900/80 hover:bg-stone-800 text-stone-300 hover:text-[#f5e6b8] border border-stone-800 hover:border-[#d4af37]/40 text-[11px] transition cursor-pointer"
+                  className="px-2.5 py-1 rounded-xl bg-stone-200/80 hover:bg-stone-300 text-stone-800 hover:text-[#8a6d1c] border border-stone-300 hover:border-[#d4af37]/40 text-[11px] transition cursor-pointer"
                 >
                   + {preset}
                 </button>
@@ -211,7 +211,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
                 <FileText className="w-3.5 h-3.5 text-amber-400" />
                 <span>Asmeninė Siuvėjos Pastaba (Laisvas Tekstas):</span>
               </label>
-              <span className="text-[10px] font-mono text-stone-500">
+              <span className="text-[10px] font-mono text-stone-600">
                 {privateNote.length}/500 simbolių
               </span>
             </div>
@@ -221,12 +221,12 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
               value={privateNote}
               onChange={(e) => setPrivateNote(e.target.value)}
               placeholder="Įrašykite individualius pageidavimus siuvėjai (pvz., rankovių prigludimas, nestandartinis ilgis, jautrumas siūlėms, ypatingas siuvinėjimo išdėstymas)..."
-              className="w-full px-4 py-3 bg-stone-950 border border-stone-800 focus:border-[#d4af37] rounded-2xl text-xs text-white placeholder-stone-500 focus:outline-none transition leading-relaxed"
+              className="w-full px-4 py-3 bg-stone-100 border border-stone-300 focus:border-[#d4af37] rounded-2xl text-xs text-white placeholder-stone-600 focus:outline-none transition leading-relaxed"
             />
           </div>
 
           {/* Micro-Tailoring Sliders (Sleeve & Torso) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-black/40 border border-stone-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-black/40 border border-stone-300">
             {/* Sleeve length */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
@@ -247,7 +247,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
                 onChange={(e) => setSleeveAdjustmentCm(Number(e.target.value))}
                 className="w-full accent-[#d4af37] cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] font-mono text-stone-500">
+              <div className="flex justify-between text-[10px] font-mono text-stone-600">
                 <span>-5 cm (Trumpiau)</span>
                 <span>0 cm (Standartas)</span>
                 <span>+5 cm (Ilgiau)</span>
@@ -277,7 +277,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
                 onChange={(e) => setTorsoLengthAdjustmentCm(Number(e.target.value))}
                 className="w-full accent-[#d4af37] cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] font-mono text-stone-500">
+              <div className="flex justify-between text-[10px] font-mono text-stone-600">
                 <span>-5 cm (Crop)</span>
                 <span>0 cm (Standartas)</span>
                 <span>+8 cm (Pailgintas)</span>
@@ -296,7 +296,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
               <select
                 value={liningPreference}
                 onChange={(e) => setLiningPreference(e.target.value as any)}
-                className="w-full px-3.5 py-2.5 bg-stone-950 border border-stone-800 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37] cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-stone-100 border border-stone-300 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37] cursor-pointer"
               >
                 <option value="standard">Standartinis (to paties audinio vidinis pūkelis)</option>
                 <option value="silk-touch">Silk-Touch (šilko apvadas ties kaklu ir apykakle)</option>
@@ -314,7 +314,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
               <select
                 value={threadColor}
                 onChange={(e) => setThreadColor(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-stone-950 border border-stone-800 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37] cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-stone-100 border border-stone-300 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37] cursor-pointer"
               >
                 <option value="match-fabric">Tonuotas prie pagrindinio audinio (nematomos siūlės)</option>
                 <option value="gold-accent">Matinis šampano auksas (Atelier parašas)</option>
@@ -326,26 +326,26 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
 
           {/* Reinforcement Toggles */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-            <label className="flex items-center gap-2.5 p-3 rounded-xl bg-stone-950 border border-stone-800 hover:border-stone-700 transition cursor-pointer">
+            <label className="flex items-center gap-2.5 p-3 rounded-xl bg-stone-100 border border-stone-300 hover:border-stone-400 transition cursor-pointer">
               <input
                 type="checkbox"
                 checked={reinforcedPockets}
                 onChange={(e) => setReinforcedPockets(e.target.checked)}
                 className="rounded accent-[#d4af37] w-4 h-4 cursor-pointer"
               />
-              <span className="text-xs text-stone-200">
+              <span className="text-xs text-stone-900">
                 Sustiprintos kišenių apsiuvimo siūlės (Heavy-Duty)
               </span>
             </label>
 
-            <label className="flex items-center gap-2.5 p-3 rounded-xl bg-stone-950 border border-stone-800 hover:border-stone-700 transition cursor-pointer">
+            <label className="flex items-center gap-2.5 p-3 rounded-xl bg-stone-100 border border-stone-300 hover:border-stone-400 transition cursor-pointer">
               <input
                 type="checkbox"
                 checked={specialHem}
                 onChange={(e) => setSpecialHem(e.target.checked)}
                 className="rounded accent-[#d4af37] w-4 h-4 cursor-pointer"
               />
-              <span className="text-xs text-stone-200">
+              <span className="text-xs text-stone-900">
                 Dvigubas apačios apsiuvimas (Prancūziškas kraštas)
               </span>
             </label>
@@ -353,11 +353,11 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-stone-800 bg-black/40 flex items-center justify-between text-xs">
+        <div className="px-6 py-4 border-t border-stone-300 bg-black/40 flex items-center justify-between text-xs">
           <button
             type="button"
             onClick={handleClear}
-            className="text-stone-400 hover:text-rose-400 transition cursor-pointer font-mono text-[11px]"
+            className="text-stone-600 hover:text-rose-400 transition cursor-pointer font-mono text-[11px]"
           >
             Išvalyti viską
           </button>
@@ -366,14 +366,14 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-300 font-medium transition cursor-pointer border border-stone-800"
+              className="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-medium transition cursor-pointer border border-stone-300"
             >
               Atšaukti
             </button>
             <button
               type="button"
               onClick={handleSave}
-              className="px-5 py-2 rounded-xl luxury-button-gold text-stone-950 font-bold transition cursor-pointer shadow-md flex items-center gap-1.5"
+              className="px-5 py-2 rounded-xl luxury-button-gold text-stone-100 font-bold transition cursor-pointer shadow-md flex items-center gap-1.5"
             >
               <Check className="w-4 h-4" />
               <span>Išsaugoti Instrukcijas</span>

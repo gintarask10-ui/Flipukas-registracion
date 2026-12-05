@@ -212,9 +212,9 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
   if (!isOpen) return null;
 
   const content = (
-    <div className="flex flex-col gap-5 text-neutral-100">
+    <div className="flex flex-col gap-5 text-neutral-700">
       {/* Header Banner */}
-      <div className="flex items-center justify-between gap-3 pb-3 border-b border-neutral-800">
+      <div className="flex items-center justify-between gap-3 pb-3 border-b border-neutral-300">
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400">
             <Ruler className="w-5 h-5" />
@@ -228,7 +228,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
                 AI Fit 98%
               </span>
             </div>
-            <p className="text-xs text-neutral-400">
+            <p className="text-xs text-neutral-600">
               Įvesk savo matmenis ir sužinok tobulą dydį šiam modeliui ({product.name})
             </p>
           </div>
@@ -236,18 +236,18 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
 
         <div className="flex items-center gap-2">
           {/* Unit Toggle cm / in */}
-          <div className="flex rounded-lg bg-neutral-900 border border-neutral-800 p-0.5 text-xs font-mono">
+          <div className="flex rounded-lg bg-neutral-200 border border-neutral-300 p-0.5 text-xs font-mono">
             <button
               type="button"
               onClick={() => setUnit('cm')}
-              className={`px-2 py-1 rounded-md transition ${unit === 'cm' ? 'bg-amber-400 text-neutral-950 font-bold' : 'text-neutral-400 hover:text-white'}`}
+              className={`px-2 py-1 rounded-md transition ${unit === 'cm' ? 'bg-amber-400 text-neutral-100 font-bold' : 'text-neutral-600 hover:text-neutral-900'}`}
             >
               cm
             </button>
             <button
               type="button"
               onClick={() => setUnit('in')}
-              className={`px-2 py-1 rounded-md transition ${unit === 'in' ? 'bg-amber-400 text-neutral-950 font-bold' : 'text-neutral-400 hover:text-white'}`}
+              className={`px-2 py-1 rounded-md transition ${unit === 'in' ? 'bg-amber-400 text-neutral-100 font-bold' : 'text-neutral-600 hover:text-neutral-900'}`}
             >
               in
             </button>
@@ -257,7 +257,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition cursor-pointer"
+              className="p-1.5 rounded-lg text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -275,7 +275,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
 
       {/* Quick Measurement Presets */}
       <div>
-        <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 block mb-2">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-600 block mb-2">
           Greiti kūno siluetų šablonai:
         </span>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -290,7 +290,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
                 setWaist(p.waist);
                 setHips(p.hips);
               }}
-              className="px-2.5 py-1.5 rounded-xl border border-neutral-800 bg-neutral-900/80 hover:bg-neutral-800 text-neutral-300 hover:text-white text-[11px] font-mono transition text-left truncate cursor-pointer active:scale-98"
+              className="px-2.5 py-1.5 rounded-xl border border-neutral-300 bg-neutral-200/80 hover:bg-neutral-300 text-neutral-800 hover:text-neutral-900 text-[11px] font-mono transition text-left truncate cursor-pointer active:scale-98"
             >
               {p.label}
             </button>
@@ -299,11 +299,11 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
       </div>
 
       {/* Interactive Measurement Sliders */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-neutral-900/50 p-4 rounded-2xl border border-neutral-800/80">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-neutral-200/50 p-4 rounded-2xl border border-neutral-300/80">
         {/* Height Slider */}
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-neutral-300 font-medium">1. Ūgis</span>
+            <span className="text-neutral-800 font-medium">1. Ūgis</span>
             <span className="font-mono text-amber-400 font-bold">{formatLength(height)}</span>
           </div>
           <input
@@ -313,9 +313,9 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
             step={1}
             value={height}
             onChange={(e) => setHeight(Number(e.target.value))}
-            className="w-full accent-amber-400 bg-neutral-800 h-1.5 rounded-lg cursor-pointer"
+            className="w-full accent-amber-400 bg-neutral-300 h-1.5 rounded-lg cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-neutral-500 font-mono">
+          <div className="flex justify-between text-[10px] text-neutral-400 font-mono">
             <span>{formatLength(150)}</span>
             <span>{formatLength(205)}</span>
           </div>
@@ -324,7 +324,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
         {/* Weight Slider */}
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-neutral-300 font-medium">2. Svoris</span>
+            <span className="text-neutral-800 font-medium">2. Svoris</span>
             <span className="font-mono text-amber-400 font-bold">{weight} kg</span>
           </div>
           <input
@@ -334,9 +334,9 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
             step={1}
             value={weight}
             onChange={(e) => setWeight(Number(e.target.value))}
-            className="w-full accent-amber-400 bg-neutral-800 h-1.5 rounded-lg cursor-pointer"
+            className="w-full accent-amber-400 bg-neutral-300 h-1.5 rounded-lg cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-neutral-500 font-mono">
+          <div className="flex justify-between text-[10px] text-neutral-400 font-mono">
             <span>45 kg</span>
             <span>120 kg</span>
           </div>
@@ -345,7 +345,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
         {/* Chest Slider */}
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-neutral-300 font-medium">3. Krūtinės apimtis</span>
+            <span className="text-neutral-800 font-medium">3. Krūtinės apimtis</span>
             <span className="font-mono text-amber-400 font-bold">{formatLength(chest)}</span>
           </div>
           <input
@@ -355,9 +355,9 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
             step={1}
             value={chest}
             onChange={(e) => setChest(Number(e.target.value))}
-            className="w-full accent-amber-400 bg-neutral-800 h-1.5 rounded-lg cursor-pointer"
+            className="w-full accent-amber-400 bg-neutral-300 h-1.5 rounded-lg cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-neutral-500 font-mono">
+          <div className="flex justify-between text-[10px] text-neutral-400 font-mono">
             <span>{formatLength(80)}</span>
             <span>{formatLength(135)}</span>
           </div>
@@ -366,7 +366,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
         {/* Waist Slider */}
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-neutral-300 font-medium">4. Liemuo</span>
+            <span className="text-neutral-800 font-medium">4. Liemuo</span>
             <span className="font-mono text-amber-400 font-bold">{formatLength(waist)}</span>
           </div>
           <input
@@ -376,9 +376,9 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
             step={1}
             value={waist}
             onChange={(e) => setWaist(Number(e.target.value))}
-            className="w-full accent-amber-400 bg-neutral-800 h-1.5 rounded-lg cursor-pointer"
+            className="w-full accent-amber-400 bg-neutral-300 h-1.5 rounded-lg cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-neutral-500 font-mono">
+          <div className="flex justify-between text-[10px] text-neutral-400 font-mono">
             <span>{formatLength(65)}</span>
             <span>{formatLength(120)}</span>
           </div>
@@ -387,7 +387,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
 
       {/* Desired Fit Preference Selector */}
       <div>
-        <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 block mb-2">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-600 block mb-2">
           Norimas drabužio prigludimas:
         </span>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -406,22 +406,22 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
               className={`p-2.5 rounded-xl border text-left transition cursor-pointer flex flex-col gap-0.5 ${
                 fitPreference === item.id
                   ? 'border-amber-400 bg-amber-400/15 text-white shadow-sm'
-                  : 'border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800/80 text-neutral-400'
+                  : 'border-neutral-300 bg-neutral-200/60 hover:bg-neutral-300/80 text-neutral-600'
               }`}
             >
-              <span className={`text-xs font-semibold ${fitPreference === item.id ? 'text-amber-300' : 'text-neutral-200'}`}>
+              <span className={`text-xs font-semibold ${fitPreference === item.id ? 'text-amber-300' : 'text-neutral-900'}`}>
                 {item.label}
               </span>
-              <span className="text-[10px] font-mono text-neutral-500">{item.desc}</span>
+              <span className="text-[10px] font-mono text-neutral-400">{item.desc}</span>
             </button>
           ))}
         </div>
       </div>
 
       {/* AI Recommendation Result Showcase Card */}
-      <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 via-neutral-900/90 to-neutral-900 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+      <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 via-neutral-200/90 to-neutral-200 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-amber-400 text-neutral-950 font-display font-black text-3xl flex items-center justify-center shadow-lg shadow-amber-400/30 shrink-0">
+          <div className="w-16 h-16 rounded-2xl bg-amber-400 text-neutral-100 font-display font-black text-3xl flex items-center justify-center shadow-lg shadow-amber-400/30 shrink-0">
             {recommendation.bestSize}
           </div>
           <div>
@@ -433,7 +433,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
                 {recommendation.confidence}% Tikslumas
               </span>
             </div>
-            <p className="text-xs text-neutral-300 mt-1 max-w-sm">
+            <p className="text-xs text-neutral-800 mt-1 max-w-sm">
               Drabužio krūtinė yra {formatLength(recommendation.bestChart.chest)} (laisvumas: +{formatLength(recommendation.chestEase)} virš jūsų kūno).
             </p>
           </div>
@@ -442,7 +442,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
         <button
           type="button"
           onClick={handleApply}
-          className="w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-lg active:scale-98 shrink-0"
+          className="w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-lg active:scale-98 shrink-0"
         >
           <Sparkles className="w-4 h-4" />
           <span>Pritaikyti šį dydį 3D modeliui</span>
@@ -450,10 +450,10 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
       </div>
 
       {/* Live Size Matrix Comparison Grid */}
-      <div className="overflow-x-auto pb-1 scrollbar-none border border-neutral-800 rounded-xl bg-neutral-900/40">
+      <div className="overflow-x-auto pb-1 scrollbar-none border border-neutral-300 rounded-xl bg-neutral-200/40">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-neutral-800 text-[11px] font-mono text-neutral-400 bg-neutral-900/80">
+            <tr className="border-b border-neutral-300 text-[11px] font-mono text-neutral-600 bg-neutral-200/80">
               <th className="p-2.5">Dydis</th>
               <th className="p-2.5">Gaminio Krūtinė</th>
               <th className="p-2.5">Ilgis</th>
@@ -462,7 +462,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
               <th className="p-2.5 text-right">Pasirinkti</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-neutral-800/60 font-mono text-xs">
+          <tbody className="divide-y divide-neutral-300/60 font-mono text-xs">
             {(['XS', 'S', 'M', 'L', 'XL', 'XXL'] as const).map((sz) => {
               const szRow = chart[sz];
               const isRecommended = sz === recommendation.bestSize;
@@ -476,14 +476,14 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
                     isRecommended
                       ? 'bg-amber-500/15 font-semibold text-white'
                       : isCurrentlySelected
-                      ? 'bg-neutral-800/60 text-white'
-                      : 'text-neutral-400 hover:bg-neutral-800/30'
+                      ? 'bg-neutral-300/60 text-white'
+                      : 'text-neutral-600 hover:bg-neutral-300/30'
                   }`}
                 >
                   <td className="p-2.5 font-bold flex items-center gap-1.5">
                     <span>{sz}</span>
                     {isRecommended && (
-                      <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-400 text-neutral-950 font-black">
+                      <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-400 text-neutral-100 font-black">
                         AI IDEAL
                       </span>
                     )}
@@ -502,8 +502,8 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
                       onClick={() => onApplySize(sz, recommendation.matchedFitMode)}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer ${
                         isCurrentlySelected
-                          ? 'bg-neutral-700 text-white'
-                          : 'bg-neutral-800 hover:bg-amber-400 hover:text-neutral-950 text-neutral-300'
+                          ? 'bg-neutral-400 text-white'
+                          : 'bg-neutral-300 hover:bg-amber-400 hover:text-neutral-100 text-neutral-800'
                       }`}
                     >
                       {isCurrentlySelected ? 'Aktyvus' : 'Pasirinkti'}
@@ -522,7 +522,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
         <div
-          className="max-w-2xl w-full max-h-[90vh] overflow-y-auto bg-neutral-950 border border-neutral-800 rounded-3xl p-6 shadow-2xl"
+          className="max-w-2xl w-full max-h-[90vh] overflow-y-auto bg-neutral-100 border border-neutral-300 rounded-3xl p-6 shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           {content}
@@ -532,7 +532,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
   }
 
   return (
-    <div className="p-5 rounded-2xl bg-neutral-950/80 border border-neutral-800 shadow-xl">
+    <div className="p-5 rounded-2xl bg-neutral-100/80 border border-neutral-300 shadow-xl">
       {content}
     </div>
   );

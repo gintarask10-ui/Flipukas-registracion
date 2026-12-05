@@ -84,8 +84,8 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-amber-400 text-neutral-950 font-bold shadow'
-                  : 'bg-neutral-800/80 text-neutral-400 hover:text-white hover:bg-neutral-700'
+                  ? 'bg-amber-400 text-neutral-100 font-bold shadow'
+                  : 'bg-neutral-300/80 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-400'
               }`}
             >
               {cat === 'All' ? 'Visi šablonai' : cat}
@@ -95,13 +95,13 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
 
         {/* Search */}
         <div className="relative min-w-[200px]">
-          <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Ieškoti stiliaus..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-neutral-950/80 border border-neutral-800 text-xs text-neutral-200 placeholder:text-neutral-500 focus:outline-none focus:border-amber-400/50"
+            className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-neutral-100/80 border border-neutral-300 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-amber-400/50"
           />
         </div>
       </div>
@@ -117,8 +117,8 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
               key={template.id}
               className={`rounded-2xl border transition-all duration-200 overflow-hidden flex flex-col justify-between ${
                 isJustApplied || isActive
-                  ? 'border-amber-400 bg-neutral-900/90 ring-1 ring-amber-400/30 shadow-xl'
-                  : 'border-neutral-800 bg-neutral-900/50 hover:border-neutral-700 hover:bg-neutral-900/80'
+                  ? 'border-amber-400 bg-neutral-200/90 ring-1 ring-amber-400/30 shadow-xl'
+                  : 'border-neutral-300 bg-neutral-200/50 hover:border-neutral-400 hover:bg-neutral-200/80'
               }`}
             >
               {/* Header Visual Banner */}
@@ -143,31 +143,31 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
 
               {/* Body Details */}
               <div className="p-4 flex flex-col gap-3.5 flex-1 justify-between">
-                <p className="text-xs text-neutral-300 leading-relaxed">
+                <p className="text-xs text-neutral-800 leading-relaxed">
                   {template.description}
                 </p>
 
                 {/* Combined Elements Summary */}
-                <div className="flex flex-col gap-2 pt-2 border-t border-neutral-800/80">
+                <div className="flex flex-col gap-2 pt-2 border-t border-neutral-300/80">
                   {/* Colors & Pattern */}
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-neutral-400 font-mono text-[11px] flex items-center gap-1.5">
+                    <span className="text-neutral-600 font-mono text-[11px] flex items-center gap-1.5">
                       <Palette className="w-3.5 h-3.5 text-amber-400" />
                       Spalvų paletė:
                     </span>
                     <div className="flex items-center gap-1.5">
                       <span
-                        className="w-4 h-4 rounded-full border border-neutral-600 shadow-sm"
+                        className="w-4 h-4 rounded-full border border-neutral-500 shadow-sm"
                         style={{ backgroundColor: template.colors.primary }}
                         title="Pagrindinis audinys"
                       />
                       <span
-                        className="w-4 h-4 rounded-full border border-neutral-600 shadow-sm"
+                        className="w-4 h-4 rounded-full border border-neutral-500 shadow-sm"
                         style={{ backgroundColor: template.colors.secondary }}
                         title="Rankogaliai ir detalės"
                       />
                       <span
-                        className="w-4 h-4 rounded-full border border-neutral-600 shadow-sm"
+                        className="w-4 h-4 rounded-full border border-neutral-500 shadow-sm"
                         style={{ backgroundColor: template.colors.accent }}
                         title="Akcentai"
                       />
@@ -176,11 +176,11 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
 
                   {/* Pattern & Layers */}
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-neutral-400 font-mono text-[11px] flex items-center gap-1.5">
+                    <span className="text-neutral-600 font-mono text-[11px] flex items-center gap-1.5">
                       <Grid className="w-3.5 h-3.5 text-amber-400" />
                       Raštas & Sluoksniai:
                     </span>
-                    <div className="flex items-center gap-1 text-[11px] font-mono text-neutral-300">
+                    <div className="flex items-center gap-1 text-[11px] font-mono text-neutral-800">
                       <span className="capitalize">{template.pattern.type}</span>
                       <span>·</span>
                       <span className="text-amber-400 font-bold">
@@ -191,11 +191,11 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
 
                   {/* Lighting Preset */}
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-neutral-400 font-mono text-[11px] flex items-center gap-1.5">
+                    <span className="text-neutral-600 font-mono text-[11px] flex items-center gap-1.5">
                       <Sun className="w-3.5 h-3.5 text-amber-400" />
                       Rekomenduojama šviesa:
                     </span>
-                    <span className="text-[11px] font-mono capitalize text-neutral-300">
+                    <span className="text-[11px] font-mono capitalize text-neutral-800">
                       {template.lightingPreset === 'neon-night'
                         ? 'Neon Night'
                         : template.lightingPreset === 'golden-hour'
@@ -210,8 +210,8 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
                   onClick={() => handleApply(template)}
                   className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md ${
                     isJustApplied
-                      ? 'bg-emerald-500 text-neutral-950 font-extrabold'
-                      : 'bg-amber-400 hover:bg-amber-300 text-neutral-950 hover:scale-[1.01]'
+                      ? 'bg-emerald-500 text-neutral-100 font-extrabold'
+                      : 'bg-amber-400 hover:bg-amber-300 text-neutral-100 hover:scale-[1.01]'
                   }`}
                 >
                   {isJustApplied ? (
@@ -236,8 +236,8 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
 
   if (isInlineTab) {
     return (
-      <div className="bg-neutral-900/60 p-4 sm:p-5 rounded-2xl border border-neutral-800 flex flex-col gap-4">
-        <div className="flex items-center justify-between border-b border-neutral-800/80 pb-3">
+      <div className="bg-neutral-200/60 p-4 sm:p-5 rounded-2xl border border-neutral-300 flex flex-col gap-4">
+        <div className="flex items-center justify-between border-b border-neutral-300/80 pb-3">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
               <LayoutTemplate className="w-4 h-4" />
@@ -246,7 +246,7 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
               <h3 className="font-semibold text-white text-sm">
                 Preset Dizaino Šablonų Biblioteka
               </h3>
-              <p className="text-[11px] text-neutral-400">
+              <p className="text-[11px] text-neutral-600">
                 1-paspaudimu pritaikyk suderintus raštus, emblemas, tipografiją ir spalvas
               </p>
             </div>
@@ -261,11 +261,11 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className="w-full max-w-4xl max-h-[88vh] bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-4xl max-h-[88vh] bg-neutral-200 border border-neutral-300 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-neutral-800 flex items-center justify-between bg-neutral-950/60">
+        <div className="p-4 sm:p-5 border-b border-neutral-300 flex items-center justify-between bg-neutral-100/60">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
               <LayoutTemplate className="w-5 h-5" />
@@ -273,11 +273,11 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
             <div>
               <h3 className="font-semibold text-white text-base flex items-center gap-2">
                 Preset Dizaino Šablonų Biblioteka
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-400 text-neutral-950 font-bold uppercase">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-400 text-neutral-100 font-bold uppercase">
                   Kuratorystė
                 </span>
               </h3>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-neutral-600">
                 Pasirink autentišką estetinę temą – automatiškai suderinsime raštus, grafiką, audinį ir apšvietimą
               </p>
             </div>
@@ -285,7 +285,7 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
           {onClose && (
             <button
               onClick={onClose}
-              className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
+              className="p-2 rounded-lg text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -298,7 +298,7 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-neutral-800 bg-neutral-950/70 flex items-center justify-between text-xs text-neutral-400">
+        <div className="p-4 border-t border-neutral-300 bg-neutral-100/70 flex items-center justify-between text-xs text-neutral-600">
           <span className="flex items-center gap-1.5 font-mono text-[11px]">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             Pritaikius šabloną visus sluoksnius gali redaguoti sluoksnių skydelyje
@@ -306,7 +306,7 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
           {onClose && (
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-medium text-xs transition cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium text-xs transition cursor-pointer"
             >
               Uždaryti
             </button>

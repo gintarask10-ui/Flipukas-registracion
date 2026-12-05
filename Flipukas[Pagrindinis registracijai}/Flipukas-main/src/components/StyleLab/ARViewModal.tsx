@@ -256,7 +256,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
       } else {
         // High quality simulated modern living loft gradient
         const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-        bgGrad.addColorStop(0, '#1c1917');
+        bgGrad.addColorStop(0, '#f5f1e6');
         bgGrad.addColorStop(0.5, '#292524');
         bgGrad.addColorStop(1, '#0c0a09');
         ctx.fillStyle = bgGrad;
@@ -348,7 +348,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black select-none animate-in fade-in duration-200 overflow-hidden"
     >
       {/* 1. Live Camera Video Background / Simulated Environment */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden bg-neutral-950">
+      <div className="absolute inset-0 w-full h-full overflow-hidden bg-neutral-100">
         <video
           ref={videoRef}
           playsInline
@@ -361,11 +361,11 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
 
         {/* Fallback photorealistic ambient room backdrop if camera is off or denied */}
         {!isCameraActive && (
-          <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-stone-900 via-neutral-900 to-stone-950 flex flex-col justify-end">
+          <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-stone-200 via-neutral-200 to-stone-100 flex flex-col justify-end">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.06)_0,transparent_70%)] pointer-events-none" />
             {/* Perspective grid floor */}
             <div
-              className="w-full h-[40%] border-t border-neutral-700/40 opacity-30 pointer-events-none"
+              className="w-full h-[40%] border-t border-neutral-400/40 opacity-30 pointer-events-none"
               style={{
                 backgroundImage:
                   'linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)',
@@ -409,7 +409,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
             <div className="w-32 h-10 rounded-full border border-dashed border-amber-400/50" />
             <div className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-md shadow-amber-400" />
           </div>
-          <span className="text-[10px] font-mono text-amber-300 bg-black/75 px-2.5 py-0.5 rounded-full mt-1.5 backdrop-blur-md border border-neutral-800">
+          <span className="text-[10px] font-mono text-amber-300 bg-black/75 px-2.5 py-0.5 rounded-full mt-1.5 backdrop-blur-md border border-neutral-300">
             ✓ Paviršius užfiksuotas • Palieskite bet kur, kad perkeltumėte
           </span>
         </div>
@@ -418,7 +418,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
       {/* 3. Top Floating Navigation Bar */}
       <div className="absolute top-0 inset-x-0 p-3 sm:p-5 flex items-center justify-between z-20 bg-gradient-to-b from-black/80 via-black/40 to-transparent">
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="w-9 h-9 rounded-xl bg-amber-400 text-neutral-950 font-bold flex items-center justify-center shadow-lg shadow-amber-400/20">
+          <div className="w-9 h-9 rounded-xl bg-amber-400 text-neutral-100 font-bold flex items-center justify-center shadow-lg shadow-amber-400/20">
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
@@ -433,7 +433,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
                 1:1 Scale
               </span>
             </div>
-            <p className="text-[11px] text-neutral-300 drop-shadow">
+            <p className="text-[11px] text-neutral-800 drop-shadow">
               {product.name} ({customization.size}) • {fabric.nameLt}
             </p>
           </div>
@@ -446,7 +446,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
             <button
               onClick={handleLaunchWebXRSession}
               title="Paleisti tiesioginę WebXR Immersive sesiją"
-              className="px-2.5 py-2 rounded-xl bg-[#d4af37] text-stone-950 font-bold text-xs font-mono flex items-center gap-1.5 shadow-md hover:bg-[#e6c258] transition cursor-pointer"
+              className="px-2.5 py-2 rounded-xl bg-[#d4af37] text-[#3d2f08] font-bold text-xs font-mono flex items-center gap-1.5 shadow-md hover:bg-[#e6c258] transition cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">WebXR Start</span>
@@ -456,7 +456,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
           <button
             onClick={toggleFacingMode}
             title={facingMode === 'environment' ? 'Persijungti į priekinę (Selfie) kamerą' : 'Persijungti į galinę kamerą'}
-            className="p-2 sm:p-2.5 rounded-xl bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700/80 text-white backdrop-blur-md transition cursor-pointer"
+            className="p-2 sm:p-2.5 rounded-xl bg-neutral-200/80 hover:bg-neutral-300 border border-neutral-400/80 text-white backdrop-blur-md transition cursor-pointer"
           >
             <FlipHorizontal className="w-4 h-4 text-amber-400" />
           </button>
@@ -471,12 +471,12 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
               }
             }}
             title={isCameraActive ? 'Išjungti kamerą' : 'Įjungti kamerą'}
-            className="p-2 sm:p-2.5 rounded-xl bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700/80 text-white backdrop-blur-md transition cursor-pointer"
+            className="p-2 sm:p-2.5 rounded-xl bg-neutral-200/80 hover:bg-neutral-300 border border-neutral-400/80 text-white backdrop-blur-md transition cursor-pointer"
           >
             {isCameraActive ? (
               <Video className="w-4 h-4 text-emerald-400" />
             ) : (
-              <VideoOff className="w-4 h-4 text-neutral-400" />
+              <VideoOff className="w-4 h-4 text-neutral-600" />
             )}
           </button>
 
@@ -486,8 +486,8 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
             title="Nuskaityti telefonu (QR kodas)"
             className={`p-2 sm:p-2.5 rounded-xl border backdrop-blur-md transition cursor-pointer ${
               activeTab === 'qrcode'
-                ? 'bg-amber-400 text-neutral-950 font-bold border-amber-300'
-                : 'bg-neutral-900/80 hover:bg-neutral-800 border-neutral-700/80 text-white'
+                ? 'bg-amber-400 text-neutral-100 font-bold border-amber-300'
+                : 'bg-neutral-200/80 hover:bg-neutral-300 border-neutral-400/80 text-white'
             }`}
           >
             <QrCode className="w-4 h-4" />
@@ -497,7 +497,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
           <button
             onClick={toggleFullscreen}
             title="Per visą ekraną"
-            className="p-2 sm:p-2.5 rounded-xl bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700/80 text-white backdrop-blur-md transition cursor-pointer hidden sm:block"
+            className="p-2 sm:p-2.5 rounded-xl bg-neutral-200/80 hover:bg-neutral-300 border border-neutral-400/80 text-white backdrop-blur-md transition cursor-pointer hidden sm:block"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -505,7 +505,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
           {/* Close AR View */}
           <button
             onClick={onClose}
-            className="p-2 sm:p-2.5 rounded-xl bg-neutral-900/90 hover:bg-red-500/20 border border-neutral-700/80 text-white hover:text-red-400 backdrop-blur-md transition cursor-pointer"
+            className="p-2 sm:p-2.5 rounded-xl bg-neutral-200/90 hover:bg-red-500/20 border border-neutral-400/80 text-white hover:text-red-400 backdrop-blur-md transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -514,7 +514,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
 
       {/* 4. Notification / Camera Status Banner */}
       {cameraError && (
-        <div className="absolute top-16 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-20 bg-neutral-900/90 border border-amber-500/50 text-amber-300 text-xs px-3.5 py-2 rounded-xl backdrop-blur-md flex items-center justify-between gap-3 shadow-xl">
+        <div className="absolute top-16 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-20 bg-neutral-200/90 border border-amber-500/50 text-amber-300 text-xs px-3.5 py-2 rounded-xl backdrop-blur-md flex items-center justify-between gap-3 shadow-xl">
           <div className="flex items-center gap-2">
             <VideoOff className="w-3.5 h-3.5 text-amber-400 shrink-0" />
             <span>{cameraError}</span>
@@ -532,12 +532,12 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
       {activeTab === 'qrcode' && (
         <div className="absolute inset-0 z-30 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
           <div
-            className="max-w-sm w-full bg-neutral-900 border border-neutral-800 rounded-3xl p-6 flex flex-col items-center text-center shadow-2xl relative"
+            className="max-w-sm w-full bg-neutral-200 border border-neutral-300 rounded-3xl p-6 flex flex-col items-center text-center shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setActiveTab('camera')}
-              className="absolute top-4 right-4 p-2 rounded-full text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
+              className="absolute top-4 right-4 p-2 rounded-full text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition"
             >
               <X className="w-4 h-4" />
             </button>
@@ -549,7 +549,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
             <h3 className="font-bold text-white text-base">
               Nuskaitykite savo išmaniuoju telefonu
             </h3>
-            <p className="text-xs text-neutral-400 mt-1 mb-5">
+            <p className="text-xs text-neutral-600 mt-1 mb-5">
               Nukreipkite iPhone ar Android kamerą į šį kodą – pamatysite šį pritaikytą drabužį tiesiog savo kambaryje!
             </p>
 
@@ -595,14 +595,14 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
               </svg>
             </div>
 
-            <div className="flex items-center gap-2 text-[11px] font-mono text-neutral-400">
+            <div className="flex items-center gap-2 text-[11px] font-mono text-neutral-600">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
               <span>Suderinama su iOS Safari & Android Chrome</span>
             </div>
 
             <button
               onClick={() => setActiveTab('camera')}
-              className="mt-4 w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs transition cursor-pointer"
+              className="mt-4 w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs transition cursor-pointer"
             >
               Tęsti peržiūrą ekrane
             </button>
@@ -614,17 +614,17 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
       {capturedPhotoUrl && (
         <div className="absolute inset-0 z-40 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
           <div
-            className="max-w-2xl w-full bg-neutral-900 border border-neutral-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+            className="max-w-2xl w-full bg-neutral-200 border border-neutral-300 rounded-3xl overflow-hidden shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 border-b border-neutral-800 flex items-center justify-between bg-neutral-950/60">
+            <div className="p-4 border-b border-neutral-300 flex items-center justify-between bg-neutral-100/60">
               <div className="flex items-center gap-2 text-white font-semibold text-sm">
                 <Camera className="w-4 h-4 text-amber-400" />
                 <span>AR Nuotrauka Paruošta!</span>
               </div>
               <button
                 onClick={() => setCapturedPhotoUrl(null)}
-                className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
+                className="p-1.5 rounded-lg text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300 transition"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -634,18 +634,18 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
               <img
                 src={capturedPhotoUrl}
                 alt="AR drabužio nuotrauka"
-                className="max-h-[55vh] rounded-xl border border-neutral-800 object-contain shadow-2xl"
+                className="max-h-[55vh] rounded-xl border border-neutral-300 object-contain shadow-2xl"
               />
             </div>
 
-            <div className="p-4 border-t border-neutral-800 bg-neutral-950/80 flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-neutral-400">
+            <div className="p-4 border-t border-neutral-300 bg-neutral-100/80 flex flex-wrap items-center justify-between gap-3">
+              <div className="text-xs text-neutral-600">
                 Nuotrauka užfiksuota su tavo individualiu dizainu ir realia aplinka
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={handleCopyPhoto}
-                  className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-medium text-xs transition flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium text-xs transition flex items-center gap-1.5 cursor-pointer"
                 >
                   {copiedNotification ? (
                     <>
@@ -661,7 +661,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
                 </button>
                 <button
                   onClick={handleDownloadPhoto}
-                  className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-lg"
+                  className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-lg"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Atsisiųsti PNG</span>
@@ -675,14 +675,14 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
       {/* 7. Bottom Floating AR Control Center (Thumb-Friendly for Mobile) */}
       <div className="absolute bottom-0 inset-x-0 p-3 sm:p-5 flex flex-col items-center gap-3 z-20 bg-gradient-to-t from-black/90 via-black/60 to-transparent">
         {/* Quick presets pills */}
-        <div className="flex items-center gap-1.5 bg-neutral-900/80 p-1 rounded-2xl border border-neutral-800 backdrop-blur-md overflow-x-auto max-w-full scrollbar-none">
+        <div className="flex items-center gap-1.5 bg-neutral-200/80 p-1 rounded-2xl border border-neutral-300 backdrop-blur-md overflow-x-auto max-w-full scrollbar-none">
           {/* Scale Presets */}
           <button
             onClick={() => setArScale(0.4)}
             className={`px-3 py-1.5 rounded-xl text-xs font-mono transition cursor-pointer ${
               Math.abs(arScale - 0.4) < 0.05
-                ? 'bg-amber-400 text-neutral-950 font-bold shadow'
-                : 'text-neutral-400 hover:text-white'
+                ? 'bg-amber-400 text-neutral-100 font-bold shadow'
+                : 'text-neutral-600 hover:text-neutral-900'
             }`}
           >
             Miniatūra (35%)
@@ -691,8 +691,8 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
             onClick={() => setArScale(0.7)}
             className={`px-3 py-1.5 rounded-xl text-xs font-mono transition cursor-pointer ${
               Math.abs(arScale - 0.7) < 0.05
-                ? 'bg-amber-400 text-neutral-950 font-bold shadow'
-                : 'text-neutral-400 hover:text-white'
+                ? 'bg-amber-400 text-neutral-100 font-bold shadow'
+                : 'text-neutral-600 hover:text-neutral-900'
             }`}
           >
             Manekenas (70%)
@@ -701,14 +701,14 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
             onClick={() => setArScale(1.0)}
             className={`px-3 py-1.5 rounded-xl text-xs font-mono transition cursor-pointer ${
               Math.abs(arScale - 1.0) < 0.05
-                ? 'bg-amber-400 text-neutral-950 font-bold shadow'
-                : 'text-neutral-400 hover:text-white'
+                ? 'bg-amber-400 text-neutral-100 font-bold shadow'
+                : 'text-neutral-600 hover:text-neutral-900'
             }`}
           >
             1:1 Tikras dydis
           </button>
 
-          <span className="w-px h-4 bg-neutral-700/80 mx-1" />
+          <span className="w-px h-4 bg-neutral-400/80 mx-1" />
 
           {/* Turntable Auto-rotate */}
           <button
@@ -717,7 +717,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
             className={`px-3 py-1.5 rounded-xl text-xs font-mono flex items-center gap-1 transition cursor-pointer ${
               autoRotate
                 ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
-                : 'text-neutral-400 hover:text-white'
+                : 'text-neutral-600 hover:text-neutral-900'
             }`}
           >
             <RotateCw className={`w-3 h-3 ${autoRotate ? 'animate-spin' : ''}`} />
@@ -738,7 +738,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
                 onUpdateLighting(next);
               }}
               title="Priderinti apšvietimą prie kambario"
-              className="px-3 py-1.5 rounded-xl text-xs font-mono flex items-center gap-1 text-neutral-300 hover:text-white transition cursor-pointer"
+              className="px-3 py-1.5 rounded-xl text-xs font-mono flex items-center gap-1 text-neutral-800 hover:text-neutral-900 transition cursor-pointer"
             >
               <Sun className="w-3 h-3 text-amber-400" />
               <span className="capitalize">
@@ -758,7 +758,7 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
           <button
             onClick={() => setArElevation((prev) => Math.max(prev - 0.2, -0.6))}
             title="Nuleisti žemiau link grindų"
-            className="w-11 h-11 rounded-2xl bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700/80 text-white flex items-center justify-center backdrop-blur-md transition cursor-pointer active:scale-95"
+            className="w-11 h-11 rounded-2xl bg-neutral-200/80 hover:bg-neutral-300 border border-neutral-400/80 text-white flex items-center justify-center backdrop-blur-md transition cursor-pointer active:scale-95"
           >
             <span className="text-xs font-mono font-bold">- H</span>
           </button>
@@ -768,23 +768,23 @@ export const ARViewModal: React.FC<ARViewModalProps> = ({
             onClick={handleCapturePhoto}
             disabled={isCapturing}
             title="Užfiksuoti AR nuotrauką"
-            className="w-16 h-16 sm:w-18 sm:h-18 rounded-full border-4 border-amber-400 bg-white/90 hover:bg-white text-neutral-950 flex items-center justify-center shadow-2xl shadow-amber-400/40 transition-transform active:scale-90 cursor-pointer group"
+            className="w-16 h-16 sm:w-18 sm:h-18 rounded-full border-4 border-amber-400 bg-white/90 hover:bg-white text-neutral-100 flex items-center justify-center shadow-2xl shadow-amber-400/40 transition-transform active:scale-90 cursor-pointer group"
           >
-            <Camera className="w-7 h-7 sm:w-8 sm:h-8 text-neutral-950 group-hover:scale-110 transition-transform" />
+            <Camera className="w-7 h-7 sm:w-8 sm:h-8 text-neutral-100 group-hover:scale-110 transition-transform" />
           </button>
 
           {/* Elevation up */}
           <button
             onClick={() => setArElevation((prev) => Math.min(prev + 0.2, 0.6))}
             title="Pakelti aukščiau"
-            className="w-11 h-11 rounded-2xl bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700/80 text-white flex items-center justify-center backdrop-blur-md transition cursor-pointer active:scale-95"
+            className="w-11 h-11 rounded-2xl bg-neutral-200/80 hover:bg-neutral-300 border border-neutral-400/80 text-white flex items-center justify-center backdrop-blur-md transition cursor-pointer active:scale-95"
           >
             <span className="text-xs font-mono font-bold">+ H</span>
           </button>
         </div>
 
         {/* Bottom subtle hint */}
-        <div className="text-[11px] font-mono text-neutral-400 flex items-center gap-2 drop-shadow">
+        <div className="text-[11px] font-mono text-neutral-600 flex items-center gap-2 drop-shadow">
           <Move className="w-3 h-3 text-amber-400" />
           <span>Braukite pirštu, kad pasuktumėte 360° • Spustelėkite fotoaparatą, kad išsaugotumėte</span>
         </div>

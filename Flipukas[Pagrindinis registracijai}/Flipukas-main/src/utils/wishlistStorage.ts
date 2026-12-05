@@ -10,7 +10,7 @@ const DEFAULT_SAMPLE_WISHLIST: WishlistItem[] = [
     title: 'Cyberpunk 2099 Aero-Shift',
     product: PRODUCTS[0],
     customization: {
-      primaryColor: '#161618',
+      primaryColor: '#efede6',
       secondaryColor: '#374151',
       accentColor: '#06b6d4',
       hardwareColor: '#cbd5e1',
@@ -20,7 +20,7 @@ const DEFAULT_SAMPLE_WISHLIST: WishlistItem[] = [
       pattern: {
         type: 'cybergrid',
         scale: 4,
-        primaryColor: '#161618',
+        primaryColor: '#efede6',
         secondaryColor: '#06b6d4',
         opacity: 0.85,
         rotation: 0,

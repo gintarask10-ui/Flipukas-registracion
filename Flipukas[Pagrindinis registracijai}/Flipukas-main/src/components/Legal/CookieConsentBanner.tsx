@@ -112,7 +112,7 @@ export const CookieConsentBanner: React.FC = () => {
       aria-label="Slapukų sutikimo pranešimas"
       className="fixed bottom-0 left-0 right-0 z-50 p-3 sm:p-5 pointer-events-none animate-in fade-in slide-in-from-bottom duration-300"
     >
-      <div className="max-w-4xl mx-auto bg-neutral-950/95 backdrop-blur-xl border border-neutral-800 rounded-2xl shadow-2xl p-4 sm:p-6 text-neutral-200 pointer-events-auto">
+      <div className="max-w-4xl mx-auto bg-neutral-100/95 backdrop-blur-xl border border-neutral-300 rounded-2xl shadow-2xl p-4 sm:p-6 text-neutral-900 pointer-events-auto">
         <div className="flex flex-col gap-4">
           {/* Header Row */}
           <div className="flex items-start justify-between gap-4">
@@ -127,7 +127,7 @@ export const CookieConsentBanner: React.FC = () => {
                     ES BDAR / GDPR
                   </span>
                 </h3>
-                <p className="text-xs text-neutral-400 mt-0.5">
+                <p className="text-xs text-neutral-600 mt-0.5">
                   Užtikriname sklandų 3D laboratorijos veikimą ir gerbiame tavo pasirinkimus.
                 </p>
               </div>
@@ -136,50 +136,50 @@ export const CookieConsentBanner: React.FC = () => {
             <button
               onClick={handleRejectNonEssential}
               title="Atmesti nebūtinus ir uždaryti"
-              className="text-neutral-500 hover:text-neutral-300 p-1.5 rounded-lg hover:bg-neutral-900 transition"
+              className="text-neutral-400 hover:text-neutral-800 p-1.5 rounded-lg hover:bg-neutral-200 transition"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Description */}
-          <p className="text-xs text-neutral-300 leading-relaxed">
+          <p className="text-xs text-neutral-800 leading-relaxed">
             „Flipukas“ naudoja būtinus slapukus, kad veiktų 3D drabužių modeliavimas, krepšelis ir pirkimo sesija.
             Su tavo sutikimu taip pat naudojame funkcinius bei analitinius slapukus našumui gerinti ir tendencijoms pritaikyti.
           </p>
 
           {/* Granular Preference Accordion */}
           {isCustomizing && (
-            <div className="border border-neutral-800 rounded-xl bg-neutral-900/60 p-3 sm:p-4 flex flex-col gap-3">
+            <div className="border border-neutral-300 rounded-xl bg-neutral-200/60 p-3 sm:p-4 flex flex-col gap-3">
               {/* Category 1: Essential */}
-              <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-neutral-800">
+              <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-neutral-300">
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-xs text-white">Būtini slapukai (Techniniai)</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neutral-800 text-neutral-400">
+                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neutral-300 text-neutral-600">
                       Privalomi
                     </span>
                   </div>
-                  <p className="text-[11px] text-neutral-400 mt-0.5">
+                  <p className="text-[11px] text-neutral-600 mt-0.5">
                     Būtini 3D Three.js varikliui, krepšelio išsaugojimui ir saugiam prisijungimui. Negali būti išjungti.
                   </p>
                 </div>
                 <div className="flex items-center">
                   <div className="w-9 h-5 rounded-full bg-emerald-500/30 border border-emerald-500/50 flex items-center justify-end px-0.5 cursor-not-allowed">
                     <div className="w-4 h-4 rounded-full bg-emerald-400 flex items-center justify-center">
-                      <Check className="w-2.5 h-2.5 text-neutral-950 font-bold" />
+                      <Check className="w-2.5 h-2.5 text-neutral-100 font-bold" />
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Category 2: Functional */}
-              <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-neutral-800">
+              <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-neutral-300">
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-xs text-white">Funkciniai slapukai</span>
                   </div>
-                  <p className="text-[11px] text-neutral-400 mt-0.5">
+                  <p className="text-[11px] text-neutral-600 mt-0.5">
                     Išsaugo tavo 3D studijos nustatymus (šviesumo temas, balso komandų pageidavimus, paskutinį modelį).
                   </p>
                 </div>
@@ -189,24 +189,24 @@ export const CookieConsentBanner: React.FC = () => {
                   className={`w-9 h-5 rounded-full transition-colors flex items-center px-0.5 ${
                     preferences.functional
                       ? 'bg-amber-400 justify-end'
-                      : 'bg-neutral-800 border border-neutral-700 justify-start'
+                      : 'bg-neutral-300 border border-neutral-400 justify-start'
                   }`}
                 >
                   <div
                     className={`w-4 h-4 rounded-full transition-transform ${
-                      preferences.functional ? 'bg-neutral-950' : 'bg-neutral-500'
+                      preferences.functional ? 'bg-neutral-100' : 'bg-neutral-400'
                     }`}
                   />
                 </button>
               </div>
 
               {/* Category 3: Analytics */}
-              <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-neutral-800">
+              <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-neutral-300">
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-xs text-white">Analitiniai slapukai</span>
                   </div>
-                  <p className="text-[11px] text-neutral-400 mt-0.5">
+                  <p className="text-[11px] text-neutral-600 mt-0.5">
                     Padeda analizuoti sistemos spartą, kadrų dažnį (FPS) ir WebGL suderinamumą skirtinguose įrenginiuose.
                   </p>
                 </div>
@@ -216,12 +216,12 @@ export const CookieConsentBanner: React.FC = () => {
                   className={`w-9 h-5 rounded-full transition-colors flex items-center px-0.5 ${
                     preferences.analytics
                       ? 'bg-amber-400 justify-end'
-                      : 'bg-neutral-800 border border-neutral-700 justify-start'
+                      : 'bg-neutral-300 border border-neutral-400 justify-start'
                   }`}
                 >
                   <div
                     className={`w-4 h-4 rounded-full transition-transform ${
-                      preferences.analytics ? 'bg-neutral-950' : 'bg-neutral-500'
+                      preferences.analytics ? 'bg-neutral-100' : 'bg-neutral-400'
                     }`}
                   />
                 </button>
@@ -233,7 +233,7 @@ export const CookieConsentBanner: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-xs text-white">Rinkodaros ir mados rekomendacijos</span>
                   </div>
-                  <p className="text-[11px] text-neutral-400 mt-0.5">
+                  <p className="text-[11px] text-neutral-600 mt-0.5">
                     Leidžia gauti populiariausių bendruomenės stilių („Trending Style“) įspėjimus ir suasmenintas nuolaidas.
                   </p>
                 </div>
@@ -243,12 +243,12 @@ export const CookieConsentBanner: React.FC = () => {
                   className={`w-9 h-5 rounded-full transition-colors flex items-center px-0.5 ${
                     preferences.marketing
                       ? 'bg-amber-400 justify-end'
-                      : 'bg-neutral-800 border border-neutral-700 justify-start'
+                      : 'bg-neutral-300 border border-neutral-400 justify-start'
                   }`}
                 >
                   <div
                     className={`w-4 h-4 rounded-full transition-transform ${
-                      preferences.marketing ? 'bg-neutral-950' : 'bg-neutral-500'
+                      preferences.marketing ? 'bg-neutral-100' : 'bg-neutral-400'
                     }`}
                   />
                 </button>
@@ -260,7 +260,7 @@ export const CookieConsentBanner: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
             <button
               onClick={() => setIsCustomizing(!isCustomizing)}
-              className="text-xs text-neutral-400 hover:text-white flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl hover:bg-neutral-900 transition border border-transparent hover:border-neutral-800"
+              className="text-xs text-neutral-600 hover:text-neutral-900 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl hover:bg-neutral-200 transition border border-transparent hover:border-neutral-300"
             >
               <Settings2 className="w-3.5 h-3.5" />
               <span>{isCustomizing ? 'Slėpti nustatymus' : 'Tinkinti nustatymus'}</span>
@@ -271,14 +271,14 @@ export const CookieConsentBanner: React.FC = () => {
               {isCustomizing ? (
                 <button
                   onClick={handleSaveCustom}
-                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-neutral-700 bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-xs transition"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-neutral-400 bg-neutral-200 hover:bg-neutral-300 text-white font-bold text-xs transition"
                 >
                   Išsaugoti pasirinkimus
                 </button>
               ) : (
                 <button
                   onClick={handleRejectNonEssential}
-                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-neutral-700 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white font-medium text-xs transition"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-neutral-400 bg-neutral-200 hover:bg-neutral-300 text-neutral-800 hover:text-neutral-900 font-medium text-xs transition"
                 >
                   Atmesti nebūtinus
                 </button>
@@ -286,7 +286,7 @@ export const CookieConsentBanner: React.FC = () => {
 
               <button
                 onClick={handleAcceptAll}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold text-xs transition shadow-lg shadow-amber-400/20 active:scale-98"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-neutral-100 font-bold text-xs transition shadow-lg shadow-amber-400/20 active:scale-98"
               >
                 Priimti visus
               </button>
