@@ -39,7 +39,7 @@ export const PatternTool: React.FC<PatternToolProps> = ({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Grid className="w-4 h-4 text-amber-400" />
-          <h4 className="text-xs font-semibold text-white uppercase tracking-wider font-mono">
+          <h4 className="text-xs font-semibold text-stone-900 uppercase tracking-wider font-mono">
             Raštų Generatorius (Custom Pattern Tool)
           </h4>
         </div>
@@ -62,7 +62,7 @@ export const PatternTool: React.FC<PatternToolProps> = ({
               onClick={() => onChangePattern({ ...patternConfig, type: p.id })}
               className={`p-3 rounded-xl border text-left transition-all flex flex-col justify-between ${
                 isSelected
-                  ? 'border-amber-400 bg-amber-400/10 text-white ring-1 ring-amber-400/30'
+                  ? 'border-amber-400 bg-amber-400/10 text-[#3d2f08] ring-1 ring-amber-400/30'
                   : 'border-neutral-300 bg-neutral-100/80 text-neutral-600 hover:text-neutral-900 hover:border-neutral-400'
               }`}
             >
@@ -112,7 +112,7 @@ export const PatternTool: React.FC<PatternToolProps> = ({
                 }
                 className="w-28 accent-amber-400 cursor-pointer"
               />
-              <span className="text-xs font-mono text-white w-6 text-right">
+              <span className="text-xs font-mono text-stone-900 w-6 text-right">
                 {patternConfig.scale}x
               </span>
             </div>
@@ -133,7 +133,7 @@ export const PatternTool: React.FC<PatternToolProps> = ({
                 }
                 className="w-28 accent-amber-400 cursor-pointer"
               />
-              <span className="text-xs font-mono text-white w-6 text-right">
+              <span className="text-xs font-mono text-stone-900 w-6 text-right">
                 {Math.round(patternConfig.opacity * 100)}%
               </span>
             </div>
@@ -154,7 +154,7 @@ export const PatternTool: React.FC<PatternToolProps> = ({
                 }
                 className="w-28 accent-amber-400 cursor-pointer"
               />
-              <span className="text-xs font-mono text-white w-6 text-right">
+              <span className="text-xs font-mono text-stone-900 w-6 text-right">
                 {patternConfig.rotation}°
               </span>
             </div>

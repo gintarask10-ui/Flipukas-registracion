@@ -97,12 +97,12 @@ export const LiveActivityTicker: React.FC = () => {
     >
       <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#efebe0]/95 to-[#f2eee3]/95 border border-[#d4af37]/30 shadow-2xl backdrop-blur-xl flex items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-black/60 border border-stone-300 flex items-center justify-center shrink-0 shadow-inner">
+          <div className="w-8 h-8 rounded-xl bg-white/60 border border-stone-300 flex items-center justify-center shrink-0 shadow-inner">
             {getIcon()}
           </div>
           <div>
             <div className="text-[11px] text-stone-900 leading-tight">
-              <strong className="text-white font-medium">{current.name}</strong>{' '}
+              <strong className="text-stone-900 font-medium">{current.name}</strong>{' '}
               <span className="text-stone-600 font-mono text-[10px]">({current.city})</span>{' '}
               {current.actionLt}
             </div>

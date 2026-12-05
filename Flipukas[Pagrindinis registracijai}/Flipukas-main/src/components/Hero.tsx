@@ -8,7 +8,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenLab }) => {
   return (
-    <section className="relative w-full border-b border-stone-300/80 overflow-hidden bg-gradient-to-b from-[#faf8f3] via-[#0f0f15] to-[#faf8f3]">
+    <section className="relative w-full border-b border-stone-300/80 overflow-hidden bg-gradient-to-b from-[#f2eee3] via-[#faf8f3] to-[#faf8f3]">
       {/* Subtle ambient luxury gold illumination in background */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#d4af37]/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#c49d32]/5 rounded-full blur-3xl pointer-events-none" />
@@ -26,12 +26,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenLab }) => {
               <span>3D Geometrija</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif-luxury font-bold tracking-tight text-white text-balance leading-[1.08] mb-6">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif-luxury font-bold tracking-tight text-stone-900 text-balance leading-[1.08] mb-6">
               Aukštosios mados 3D laboratorija ir autorinis stilius.
             </h1>
 
             <p className="text-base sm:text-lg text-stone-800 leading-relaxed mb-8 max-w-2xl font-light">
-              Ar kada nors svajojai drabužius rinktis ne iš plokščių nuotraukų, o pamatyti juos realiu laiku – iš visų pusių, su natūraliu audinių švytėjimu, mikroskopiniu pynimu ir asmenine monograma? <strong className="text-white font-medium">„Flipukas Atelier“</strong> keičia požiūrį į internetinę madą.
+              Ar kada nors svajojai drabužius rinktis ne iš plokščių nuotraukų, o pamatyti juos realiu laiku – iš visų pusių, su natūraliu audinių švytėjimu, mikroskopiniu pynimu ir asmenine monograma? <strong className="text-stone-900 font-semibold">„Flipukas Atelier“</strong> keičia požiūrį į internetinę madą.
             </p>
 
             {/* Brevo Registracijos Forma / VIP Waitlist */}
@@ -54,7 +54,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenLab }) => {
             <div className="flex flex-wrap items-center gap-4 mb-10">
               <button
                 onClick={onOpenLab}
-                className="px-7 py-3.5 luxury-button-gold text-stone-100 font-bold text-xs rounded-xl transition-all shadow-xl flex items-center gap-2.5 cursor-pointer"
+                className="px-7 py-3.5 luxury-button-gold font-bold text-xs rounded-xl transition-all shadow-xl flex items-center gap-2.5 cursor-pointer"
               >
                 <Box className="w-4 h-4" />
                 <span>Atidaryti 3D Laboratoriją</span>
@@ -72,7 +72,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenLab }) => {
             {/* Quantitative Metrics Adjacency */}
             <div className="grid grid-cols-3 gap-6 pt-8 border-t border-stone-300/80 text-stone-600">
               <div>
-                <div className="text-2xl font-serif-luxury font-bold text-white tabular-nums tracking-tight">
+                <div className="text-2xl font-serif-luxury font-bold text-stone-900 tabular-nums tracking-tight">
                   Nuo 22 €
                 </div>
                 <div className="text-[11px] text-stone-600 mt-1 font-mono uppercase tracking-wider">
@@ -80,7 +80,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenLab }) => {
                 </div>
               </div>
               <div>
-                <div className="text-2xl font-serif-luxury font-bold text-white tabular-nums tracking-tight">
+                <div className="text-2xl font-serif-luxury font-bold text-stone-900 tabular-nums tracking-tight">
                   0 ms
                 </div>
                 <div className="text-[11px] text-stone-600 mt-1 font-mono uppercase tracking-wider">
@@ -109,21 +109,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenLab }) => {
               />
 
               {/* Scrim Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#faf8f3]/95 via-[#faf8f3]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#18181b]/80 via-transparent to-transparent" />
 
               {/* Floating interactive tag */}
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-black/80 backdrop-blur-md border border-stone-300 flex items-center justify-between">
+              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-[#18181b]/85 backdrop-blur-md border border-white/10 flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] font-mono tracking-widest text-[#d4af37] uppercase font-semibold">
+                  <div className="text-[10px] font-mono tracking-widest text-[#f3e5ab] uppercase font-semibold">
                     Vilnius Runway // 2026
                   </div>
-                  <div className="text-sm font-serif-luxury font-bold text-white mt-0.5">
+                  <div className="text-sm font-serif-luxury font-bold text-stone-900 mt-0.5">
                     „Aero-Shift“ & „Kinetix“ Atelier
                   </div>
                 </div>
                 <button
                   onClick={onOpenLab}
-                  className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-mono transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-stone-900 text-xs font-mono transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <RotateCw className="w-3.5 h-3.5 text-[#d4af37]" />
                   <span>3D Apžiūra</span>

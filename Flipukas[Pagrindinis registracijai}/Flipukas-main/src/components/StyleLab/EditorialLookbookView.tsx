@@ -96,7 +96,7 @@ export const EditorialLookbookView: React.FC<EditorialLookbookViewProps> = ({
               Modelis dėvi pasirinktą spalvą
             </span>
           </div>
-          <h3 className="font-display font-bold text-lg text-white mt-1">
+          <h3 className="font-display font-bold text-lg text-stone-900 mt-1">
             {product.name} — Realus Drabužio Kritimas
           </h3>
           <p className="text-xs text-neutral-600">
@@ -106,7 +106,7 @@ export const EditorialLookbookView: React.FC<EditorialLookbookViewProps> = ({
 
         <button
           onClick={onOpen3DLab}
-          className="px-3.5 py-2 rounded-xl border border-neutral-400 bg-neutral-300 hover:bg-neutral-400 text-white text-xs font-semibold transition flex items-center gap-2 cursor-pointer shadow-sm"
+          className="px-3.5 py-2 rounded-xl border border-neutral-400 bg-neutral-300 hover:bg-neutral-400 text-stone-900 text-xs font-semibold transition flex items-center gap-2 cursor-pointer shadow-sm"
         >
           <Eye className="w-4 h-4 text-cyan-400" />
           <span>Grįžti į 3D Interaktyvų Sukimą</span>
@@ -140,7 +140,7 @@ export const EditorialLookbookView: React.FC<EditorialLookbookViewProps> = ({
 
             {/* Overlay Badges */}
             <div className="absolute top-4 left-4 flex flex-col gap-1.5">
-              <span className="bg-neutral-100/80 backdrop-blur-md px-3 py-1 rounded-xl border border-neutral-400/80 text-xs font-mono font-bold text-white flex items-center gap-1.5 shadow">
+              <span className="bg-neutral-100/80 backdrop-blur-md px-3 py-1 rounded-xl border border-neutral-400/80 text-xs font-mono font-bold text-stone-900 flex items-center gap-1.5 shadow">
                 <span
                   className="w-3 h-3 rounded-full border border-white/40 shrink-0"
                   style={{ backgroundColor: customization.primaryColor }}
@@ -156,7 +156,7 @@ export const EditorialLookbookView: React.FC<EditorialLookbookViewProps> = ({
             {/* Bottom Photo Caption */}
             <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
               <div className="bg-neutral-100/85 backdrop-blur-md p-3 rounded-2xl border border-neutral-300 max-w-md shadow-lg">
-                <h4 className="font-bold text-sm text-white">{currentShot.label}</h4>
+                <h4 className="font-bold text-sm text-stone-900">{currentShot.label}</h4>
                 <p className="text-xs text-neutral-800 mt-0.5">{currentShot.subtitle}</p>
                 <p className="text-[11px] text-neutral-600 mt-1 font-mono">
                   ✓ {currentShot.modelDetails}
@@ -193,7 +193,7 @@ export const EditorialLookbookView: React.FC<EditorialLookbookViewProps> = ({
                   />
                 </div>
                 <div className="min-w-0">
-                  <span className="font-bold text-xs text-white block truncate">
+                  <span className="font-bold text-xs text-stone-900 block truncate">
                     {shot.label.replace(/^\d+\.\s*/, '')}
                   </span>
                   <span className="text-[10px] text-neutral-600 truncate block">
@@ -209,7 +209,7 @@ export const EditorialLookbookView: React.FC<EditorialLookbookViewProps> = ({
         <div className="lg:col-span-4 flex flex-col gap-4">
           {/* Garment Fit & Body Fall Spec */}
           <div className="p-4 rounded-2xl bg-neutral-100/80 border border-neutral-300 flex flex-col gap-3">
-            <h4 className="font-bold text-sm text-white flex items-center gap-2">
+            <h4 className="font-bold text-sm text-stone-900 flex items-center gap-2">
               <User className="w-4 h-4 text-amber-400" />
               <span>Kaip drabužis gula ant kūno?</span>
             </h4>
@@ -246,7 +246,7 @@ export const EditorialLookbookView: React.FC<EditorialLookbookViewProps> = ({
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-xs text-neutral-600 block">Kaina su pasirinktu audiniu:</span>
-                <span className="text-2xl font-display font-bold text-white tabular-nums">
+                <span className="text-2xl font-display font-bold text-stone-900 tabular-nums">
                   {price.toFixed(2)} €
                 </span>
               </div>

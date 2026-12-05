@@ -265,7 +265,7 @@ export const SizeFitGuide: React.FC<SizeFitGuideProps> = ({
             <span className="p-1.5 rounded-lg bg-amber-400/20 text-amber-400 border border-amber-400/30">
               <Ruler className="w-4 h-4" />
             </span>
-            <h3 className="font-display font-bold text-base text-white tracking-wide">
+            <h3 className="font-display font-bold text-base text-stone-900 tracking-wide">
               Dydžio & Kūno Išmatavimų Gidas
             </h3>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-neutral-300 text-neutral-800 border border-neutral-400">
@@ -308,7 +308,7 @@ export const SizeFitGuide: React.FC<SizeFitGuideProps> = ({
           onClick={() => setGuideMode('standard')}
           className={`py-2 px-3 rounded-lg text-xs font-mono font-medium transition flex items-center justify-center gap-2 cursor-pointer ${
             guideMode === 'standard'
-              ? 'bg-neutral-300 text-white font-bold shadow-md border border-neutral-400'
+              ? 'bg-neutral-300 text-stone-900 font-bold shadow-md border border-neutral-400'
               : 'text-neutral-600 hover:text-neutral-900'
           }`}
         >
@@ -340,7 +340,7 @@ export const SizeFitGuide: React.FC<SizeFitGuideProps> = ({
             <div className="flex items-center justify-between text-xs mb-2">
               <span className="font-semibold text-neutral-800">Pasirinkite dydį:</span>
               <span className="font-mono text-amber-400 text-[11px]">
-                Aktyvus: <strong className="text-white text-xs">{customization.size}</strong>
+                Aktyvus: <strong className="text-stone-900 text-xs">{customization.size}</strong>
               </span>
             </div>
             <div className="grid grid-cols-6 gap-2">
@@ -400,7 +400,7 @@ export const SizeFitGuide: React.FC<SizeFitGuideProps> = ({
                     }
                     className={`p-2.5 rounded-xl border text-xs text-center transition-all cursor-pointer flex flex-col items-center ${
                       isSelected
-                        ? 'border-amber-400 bg-amber-400/15 text-white font-semibold shadow-sm'
+                        ? 'border-amber-400 bg-amber-400/15 text-[#3d2f08] font-semibold shadow-sm'
                         : 'border-neutral-300 bg-neutral-100/80 text-neutral-600 hover:text-neutral-900 hover:border-neutral-400'
                     }`}
                   >
@@ -427,28 +427,28 @@ export const SizeFitGuide: React.FC<SizeFitGuideProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-mono">
               <div className="p-2 rounded-lg bg-neutral-200/60 border border-neutral-300/60 flex items-center justify-between">
                 <span className="text-neutral-600">Krūtinės apimtis:</span>
-                <span className="font-bold text-white">{formatVal(currentSizeMeasurements.chest)}</span>
+                <span className="font-bold text-stone-900">{formatVal(currentSizeMeasurements.chest)}</span>
               </div>
               <div className="p-2 rounded-lg bg-neutral-200/60 border border-neutral-300/60 flex items-center justify-between">
                 <span className="text-neutral-600">Gaminio ilgis:</span>
-                <span className="font-bold text-white">{formatVal(currentSizeMeasurements.length)}</span>
+                <span className="font-bold text-stone-900">{formatVal(currentSizeMeasurements.length)}</span>
               </div>
               <div className="p-2 rounded-lg bg-neutral-200/60 border border-neutral-300/60 flex items-center justify-between">
                 <span className="text-neutral-600">Rankovės ilgis:</span>
-                <span className="font-bold text-white">{formatVal(currentSizeMeasurements.sleeve)}</span>
+                <span className="font-bold text-stone-900">{formatVal(currentSizeMeasurements.sleeve)}</span>
               </div>
               <div className="p-2 rounded-lg bg-neutral-200/60 border border-neutral-300/60 flex items-center justify-between">
                 <span className="text-neutral-600">Pečių plotis:</span>
-                <span className="font-bold text-white">{formatVal(currentSizeMeasurements.shoulder)}</span>
+                <span className="font-bold text-stone-900">{formatVal(currentSizeMeasurements.shoulder)}</span>
               </div>
               <div className="p-2 rounded-lg bg-neutral-200/60 border border-neutral-300/60 flex items-center justify-between">
                 <span className="text-neutral-600">Liemens apimtis:</span>
-                <span className="font-bold text-white">{formatVal(currentSizeMeasurements.waist)}</span>
+                <span className="font-bold text-stone-900">{formatVal(currentSizeMeasurements.waist)}</span>
               </div>
               {currentSizeMeasurements.hips && (
                 <div className="p-2 rounded-lg bg-neutral-200/60 border border-neutral-300/60 flex items-center justify-between">
                   <span className="text-neutral-600">Klubų apimtis:</span>
-                  <span className="font-bold text-white">{formatVal(currentSizeMeasurements.hips)}</span>
+                  <span className="font-bold text-stone-900">{formatVal(currentSizeMeasurements.hips)}</span>
                 </div>
               )}
             </div>
@@ -542,7 +542,7 @@ export const SizeFitGuide: React.FC<SizeFitGuideProps> = ({
                   type="number"
                   value={displayInputVal(measurements.height)}
                   onChange={(e) => handleUpdateMeasurement('height', parseFloat(e.target.value) || 150)}
-                  className="w-16 px-2 py-1 bg-neutral-200 border border-neutral-400 rounded text-right text-xs font-mono font-bold text-white"
+                  className="w-16 px-2 py-1 bg-neutral-200 border border-neutral-400 rounded text-right text-xs font-mono font-bold text-stone-900"
                 />
               </div>
             </div>
@@ -567,7 +567,7 @@ export const SizeFitGuide: React.FC<SizeFitGuideProps> = ({
                   type="number"
                   value={displayInputVal(measurements.chest)}
                   onChange={(e) => handleUpdateMeasurement('chest', parseFloat(e.target.value) || 76)}
-                  className="w-16 px-2 py-1 bg-neutral-200 border border-neutral-400 rounded text-right text-xs font-mono font-bold text-white"
+                  className="w-16 px-2 py-1 bg-neutral-200 border border-neutral-400 rounded text-right text-xs font-mono font-bold text-stone-900"
                 />
               </div>
             </div>
@@ -592,7 +592,7 @@ export const SizeFitGuide: React.FC<SizeFitGuideProps> = ({
                   type="number"
                   value={displayInputVal(measurements.waist)}
                   onChange={(e) => handleUpdateMeasurement('waist', parseFloat(e.target.value) || 60)}
-                  className="w-16 px-2 py-1 bg-neutral-200 border border-neutral-400 rounded text-right text-xs font-mono font-bold text-white"
+                  className="w-16 px-2 py-1 bg-neutral-200 border border-neutral-400 rounded text-right text-xs font-mono font-bold text-stone-900"
                 />
               </div>
             </div>
@@ -638,7 +638,7 @@ export const SizeFitGuide: React.FC<SizeFitGuideProps> = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-amber-400" />
-                <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+                <span className="text-xs font-bold text-stone-900 uppercase tracking-wider font-mono">
                   Smart Fit Rekomendacija:
                 </span>
               </div>
@@ -674,7 +674,7 @@ export const SizeFitGuide: React.FC<SizeFitGuideProps> = ({
           <div className="p-4 rounded-xl bg-neutral-100 border border-neutral-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-white">Taikyti proporcijas 3D modeliui</span>
+                <span className="text-xs font-bold text-stone-900">Taikyti proporcijas 3D modeliui</span>
                 {measurements.isCustomApplied && (
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">
                     Aktyvus 3D mastelis
@@ -714,7 +714,7 @@ export const SizeFitGuide: React.FC<SizeFitGuideProps> = ({
 
   if (isModal) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-200">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/40 backdrop-blur-md p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-200">
         <div className="relative w-full max-w-2xl bg-neutral-200 border border-neutral-300 rounded-2xl p-5 sm:p-7 shadow-2xl my-auto">
           <button
             onClick={onClose}

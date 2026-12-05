@@ -440,7 +440,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <Layers className="w-4 h-4 text-amber-400" />
-            <h3 className="text-xs font-semibold text-white uppercase tracking-wider font-mono">
+            <h3 className="text-xs font-semibold text-stone-900 uppercase tracking-wider font-mono">
               Sluoksnių Valdymas (Layer Management)
             </h3>
           </div>
@@ -750,7 +750,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                         }}
                         className="w-24 sm:w-28 accent-amber-400 cursor-pointer disabled:opacity-40"
                       />
-                      <span className="text-xs font-mono text-white w-9 text-right">
+                      <span className="text-xs font-mono text-stone-900 w-9 text-right">
                         {Math.round((layer.opacity ?? 1) * 100)}%
                       </span>
                     </div>
@@ -776,7 +776,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                               `Pakeistas tekstas į "${newText}"`
                             );
                           }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-neutral-100 border border-neutral-300 text-xs text-white focus:outline-none focus:border-amber-400 disabled:opacity-40"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-neutral-100 border border-neutral-300 text-xs text-stone-900 focus:outline-none focus:border-amber-400 disabled:opacity-40"
                         />
                       </div>
 
@@ -796,7 +796,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                               `Pakeistas šriftas į ${font}`
                             );
                           }}
-                          className="px-2 py-1 rounded bg-neutral-100 border border-neutral-300 text-xs text-white focus:outline-none focus:border-amber-400 disabled:opacity-40"
+                          className="px-2 py-1 rounded bg-neutral-100 border border-neutral-300 text-xs text-stone-900 focus:outline-none focus:border-amber-400 disabled:opacity-40"
                         >
                           {FONTS.map((f) => (
                             <option key={f.id} value={f.id}>
@@ -891,7 +891,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                             }}
                             className="w-24 sm:w-28 accent-amber-400 cursor-pointer disabled:opacity-40"
                           />
-                          <span className="text-xs font-mono text-white w-9 text-right">
+                          <span className="text-xs font-mono text-stone-900 w-9 text-right">
                             {layer.element.width}px
                           </span>
                         </div>
@@ -924,7 +924,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                               }}
                               className={`p-2 rounded-lg border text-left text-xs transition flex items-center gap-1.5 ${
                                 isSel
-                                  ? 'border-amber-400 bg-amber-400/10 text-white'
+                                  ? 'border-amber-400 bg-amber-400/10 text-[#3d2f08]'
                                   : 'border-neutral-300 bg-neutral-100 text-neutral-600 hover:text-neutral-900'
                               } disabled:opacity-40`}
                             >
@@ -951,7 +951,7 @@ export const LayerManager: React.FC<LayerManagerProps> = ({
                             }}
                             className="w-24 sm:w-28 accent-amber-400 cursor-pointer disabled:opacity-40"
                           />
-                          <span className="text-xs font-mono text-white w-9 text-right">
+                          <span className="text-xs font-mono text-stone-900 w-9 text-right">
                             {patternConfig.scale}x
                           </span>
                         </div>

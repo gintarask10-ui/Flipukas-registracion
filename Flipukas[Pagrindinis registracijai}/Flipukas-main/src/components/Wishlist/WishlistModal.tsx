@@ -98,7 +98,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-display font-bold text-lg text-white">
+                <h3 className="font-display font-bold text-lg text-stone-900">
                   Išsaugoti 3D Rūbai & Wishlist
                 </h3>
                 <span className="font-mono text-xs px-2 py-0.5 rounded-full bg-neutral-300 text-rose-400 font-bold border border-neutral-400">
@@ -161,7 +161,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
               <div className="w-16 h-16 rounded-full bg-neutral-100 border border-neutral-300 flex items-center justify-center text-neutral-500 mb-4">
                 <Heart className="w-8 h-8" />
               </div>
-              <h4 className="font-display font-semibold text-base text-white mb-1">
+              <h4 className="font-display font-semibold text-base text-stone-900 mb-1">
                 {searchQuery ? 'Nerasta atitinkančių rūbų' : 'Wishlist sąrašas tuščias'}
               </h4>
               <p className="text-xs text-neutral-600 max-w-sm mb-6">
@@ -247,7 +247,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
 
                       {/* Info & Badges */}
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-bold text-sm text-white truncate mb-0.5">
+                        <h4 className="font-bold text-sm text-stone-900 truncate mb-0.5">
                           {item.title}
                         </h4>
                         <p className="text-xs text-neutral-600 truncate mb-2">
@@ -275,7 +275,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
 
                         {/* Price */}
                         <div className="flex items-baseline gap-2">
-                          <span className="text-base font-display font-bold text-white tabular-nums">
+                          <span className="text-base font-display font-bold text-stone-900 tabular-nums">
                             {item.price.toFixed(2)} €
                           </span>
                           {item.fabric.priceDelta > 0 && (
@@ -342,7 +342,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
           </span>
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium transition cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-stone-900 font-medium transition cursor-pointer"
           >
             Uždaryti
           </button>

@@ -126,17 +126,17 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
                 className={`p-4 bg-gradient-to-r ${template.previewGradient} relative overflow-hidden flex items-center justify-between`}
               >
                 <div className="relative z-10">
-                  <span className="text-[10px] uppercase font-mono font-bold tracking-wider px-2 py-0.5 rounded bg-black/60 text-white backdrop-blur-sm">
+                  <span className="text-[10px] uppercase font-mono font-bold tracking-wider px-2 py-0.5 rounded bg-white/60 text-stone-900 backdrop-blur-sm">
                     {template.badge}
                   </span>
-                  <h4 className="font-bold text-white text-base mt-1 drop-shadow-sm">
+                  <h4 className="font-bold text-stone-900 text-base mt-1 drop-shadow-sm">
                     {template.name}
                   </h4>
-                  <p className="text-xs text-white/80 line-clamp-1">{template.tagline}</p>
+                  <p className="text-xs text-stone-900/80 line-clamp-1">{template.tagline}</p>
                 </div>
 
                 {/* Decorative Icon */}
-                <div className="w-12 h-12 rounded-2xl bg-black/30 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-white/70 backdrop-blur-md border border-white/20 flex items-center justify-center text-stone-900 shrink-0">
                   <LayoutTemplate className="w-6 h-6" />
                 </div>
               </div>
@@ -243,7 +243,7 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
               <LayoutTemplate className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-semibold text-white text-sm">
+              <h3 className="font-semibold text-stone-900 text-sm">
                 Preset Dizaino Šablonų Biblioteka
               </h3>
               <p className="text-[11px] text-neutral-600">
@@ -259,7 +259,7 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
 
   // Modal Mode
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/40 backdrop-blur-sm animate-in fade-in duration-200">
       <div
         className="w-full max-w-4xl max-h-[88vh] bg-neutral-200 border border-neutral-300 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
@@ -271,7 +271,7 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
               <LayoutTemplate className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-semibold text-white text-base flex items-center gap-2">
+              <h3 className="font-semibold text-stone-900 text-base flex items-center gap-2">
                 Preset Dizaino Šablonų Biblioteka
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-400 text-neutral-100 font-bold uppercase">
                   Kuratorystė
@@ -306,7 +306,7 @@ export const PresetTemplatesLibrary: React.FC<PresetTemplatesLibraryProps> = ({
           {onClose && (
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium text-xs transition cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-stone-900 font-medium text-xs transition cursor-pointer"
             >
               Uždaryti
             </button>

@@ -144,7 +144,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <ShoppingBag className="w-3.5 h-3.5" />
             <span className="hidden sm:inline font-bold">Krepšelis</span>
             {cartCount > 0 && (
-              <span className="font-mono text-[10px] bg-stone-900 text-[#8a6d1c] font-bold px-1.5 py-0.2 rounded-full">
+              <span className="font-mono text-[10px] bg-stone-900 text-[#f5e6b8] font-bold px-1.5 py-0.2 rounded-full">
                 {cartCount}
               </span>
             )}

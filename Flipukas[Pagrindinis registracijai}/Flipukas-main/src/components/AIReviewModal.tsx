@@ -122,7 +122,7 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 bg-white/40 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
       <div className="bg-[#f2eee3] border border-[#d4af37]/30 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-[0_20px_70px_rgba(0,0,0,0.85)] overflow-hidden">
         {/* Header */}
         <div className="p-6 border-b border-stone-300/80 bg-[#fdfbf5] flex items-center justify-between gap-4">
@@ -132,7 +132,7 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-serif-luxury font-bold text-white tracking-tight">
+                <h3 className="text-lg font-serif-luxury font-bold text-stone-900 tracking-tight">
                   AI Projekto Apžvalga & Eksportas
                 </h3>
                 <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#d4af37] px-2 py-0.5 rounded border border-[#d4af37]/30 bg-[#d4af37]/10">
@@ -199,7 +199,7 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
               onClick={handleCopyPrompt}
               className={`px-4 py-2 text-xs font-bold rounded-xl transition flex items-center gap-2 cursor-pointer shadow-sm ${
                 copied
-                  ? 'bg-emerald-500 text-stone-100'
+                  ? 'bg-emerald-500 text-white'
                   : 'bg-[#d4af37] text-[#3d2f08] hover:bg-[#e6c258]'
               }`}
             >
@@ -236,7 +236,7 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
                 <span className="text-[#d4af37]">Formatas: Markdown (.md)</span>
               </div>
               <div className="relative">
-                <pre className="p-4 rounded-2xl bg-black/70 border border-stone-300 text-[12px] font-mono leading-relaxed text-stone-800 whitespace-pre-wrap overflow-x-auto max-h-[50vh] selection:bg-[#d4af37] selection:text-stone-100">
+                <pre className="p-4 rounded-2xl bg-white/60 border border-stone-300 text-[12px] font-mono leading-relaxed text-stone-800 whitespace-pre-wrap overflow-x-auto max-h-[50vh] selection:bg-[#d4af37] selection:text-[#3d2f08]">
                   {AI_PROMPT_CONTENT}
                 </pre>
               </div>
@@ -246,56 +246,56 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
           {activeTab === 'summary' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl bg-[#efebe0] border border-stone-300/80 space-y-2.5">
-                <div className="flex items-center gap-2 text-white font-serif-luxury font-bold text-sm">
+                <div className="flex items-center gap-2 text-stone-900 font-serif-luxury font-bold text-sm">
                   <Cpu className="w-4 h-4 text-[#d4af37]" />
                   <span>Technologinis Branduolys</span>
                 </div>
                 <ul className="text-xs space-y-1.5 text-stone-800">
-                  <li>• <strong className="text-white">Three.js WebGL:</strong> 3D atvaizdavimas, dinaminis apšvietimas, sprogdinti sluoksniai.</li>
-                  <li>• <strong className="text-white">Cloth Physics:</strong> Realaus laiko audinio judėjimas ir drapiravimas.</li>
-                  <li>• <strong className="text-white">React 19 + TypeScript:</strong> Itin greitas našumas ir tipų saugumas.</li>
-                  <li>• <strong className="text-white">Tailwind CSS v4:</strong> Prabangus „Atelier“ stilius (Caviar & Champagne Gold).</li>
-                  <li>• <strong className="text-white">Firebase:</strong> Firestore realaus laiko duomenų bazė ir autentifikacija.</li>
+                  <li>• <strong className="text-stone-900">Three.js WebGL:</strong> 3D atvaizdavimas, dinaminis apšvietimas, sprogdinti sluoksniai.</li>
+                  <li>• <strong className="text-stone-900">Cloth Physics:</strong> Realaus laiko audinio judėjimas ir drapiravimas.</li>
+                  <li>• <strong className="text-stone-900">React 19 + TypeScript:</strong> Itin greitas našumas ir tipų saugumas.</li>
+                  <li>• <strong className="text-stone-900">Tailwind CSS v4:</strong> Prabangus „Atelier“ stilius (Caviar & Champagne Gold).</li>
+                  <li>• <strong className="text-stone-900">Firebase:</strong> Firestore realaus laiko duomenų bazė ir autentifikacija.</li>
                 </ul>
               </div>
 
               <div className="p-4 rounded-2xl bg-[#efebe0] border border-stone-300/80 space-y-2.5">
-                <div className="flex items-center gap-2 text-white font-serif-luxury font-bold text-sm">
+                <div className="flex items-center gap-2 text-stone-900 font-serif-luxury font-bold text-sm">
                   <Sparkles className="w-4 h-4 text-[#d4af37]" />
                   <span>3D Studijos & UX Inovacijos</span>
                 </div>
                 <ul className="text-xs space-y-1.5 text-stone-800">
-                  <li>• <strong className="text-white">2D Makro Pynimo Inspektorius:</strong> 1x–10x mikroskopinė optika su GSM ir fizinio svorio (g) skaičiavimu.</li>
-                  <li>• <strong className="text-white">3 Žingsnių Vedlys:</strong> Supaprastinta gamifikacija pradedantiesiems.</li>
-                  <li>• <strong className="text-white">AI Stiliaus Stilistas:</strong> Protingas drabužių derinimas ir aksesuarų parinkimas.</li>
-                  <li>• <strong className="text-white">Dydžių Asistentas:</strong> Tiksli rekomendacija pagal ūgį, svorį ir siluetą.</li>
-                  <li>• <strong className="text-white">WebXR / AR:</strong> 3D drabužio projekcija jūsų kambaryje per telefono kamerą.</li>
+                  <li>• <strong className="text-stone-900">2D Makro Pynimo Inspektorius:</strong> 1x–10x mikroskopinė optika su GSM ir fizinio svorio (g) skaičiavimu.</li>
+                  <li>• <strong className="text-stone-900">3 Žingsnių Vedlys:</strong> Supaprastinta gamifikacija pradedantiesiems.</li>
+                  <li>• <strong className="text-stone-900">AI Stiliaus Stilistas:</strong> Protingas drabužių derinimas ir aksesuarų parinkimas.</li>
+                  <li>• <strong className="text-stone-900">Dydžių Asistentas:</strong> Tiksli rekomendacija pagal ūgį, svorį ir siluetą.</li>
+                  <li>• <strong className="text-stone-900">WebXR / AR:</strong> 3D drabužio projekcija jūsų kambaryje per telefono kamerą.</li>
                 </ul>
               </div>
 
               <div className="p-4 rounded-2xl bg-[#efebe0] border border-stone-300/80 space-y-2.5">
-                <div className="flex items-center gap-2 text-white font-serif-luxury font-bold text-sm">
+                <div className="flex items-center gap-2 text-stone-900 font-serif-luxury font-bold text-sm">
                   <Share2 className="w-4 h-4 text-[#d4af37]" />
                   <span>Viralumas & Verslo Modelis</span>
                 </div>
                 <ul className="text-xs space-y-1.5 text-stone-800">
-                  <li>• <strong className="text-white">Social Share Reel:</strong> 3D video sugeneravimas Instagram ir TikTok su vandens ženklu.</li>
-                  <li>• <strong className="text-white">Style Milestones:</strong> Ženkliukai ir tikri nuolaidų kodai (ATELIER5, COUTURE10...).</li>
-                  <li>• <strong className="text-white">Zero-Waste:</strong> Sutaupyto vandens ir nulinio broko ekologinė metrika.</li>
-                  <li>• <strong className="text-white">Sample Box:</strong> Fizinis audinių pavyzdžių rinkinys („Phygital“ patirtis).</li>
+                  <li>• <strong className="text-stone-900">Social Share Reel:</strong> 3D video sugeneravimas Instagram ir TikTok su vandens ženklu.</li>
+                  <li>• <strong className="text-stone-900">Style Milestones:</strong> Ženkliukai ir tikri nuolaidų kodai (ATELIER5, COUTURE10...).</li>
+                  <li>• <strong className="text-stone-900">Zero-Waste:</strong> Sutaupyto vandens ir nulinio broko ekologinė metrika.</li>
+                  <li>• <strong className="text-stone-900">Sample Box:</strong> Fizinis audinių pavyzdžių rinkinys („Phygital“ patirtis).</li>
                 </ul>
               </div>
 
               <div className="p-4 rounded-2xl bg-[#efebe0] border border-stone-300/80 space-y-2.5">
-                <div className="flex items-center gap-2 text-white font-serif-luxury font-bold text-sm">
+                <div className="flex items-center gap-2 text-stone-900 font-serif-luxury font-bold text-sm">
                   <ShieldCheck className="w-4 h-4 text-[#d4af37]" />
                   <span>E-komercija & Saugumas</span>
                 </div>
                 <ul className="text-xs space-y-1.5 text-stone-800">
-                  <li>• <strong className="text-white">Dviejų Modelių Palyginimas:</strong> Side-by-Side 3D savybių palyginimas.</li>
-                  <li>• <strong className="text-white">Krepšelis su Kuponais:</strong> Automatinis perskaičiavimas ir taškų iškeitimas.</li>
-                  <li>• <strong className="text-white">Užsakymų Sekimas:</strong> Interaktyvus siuntos pristatymo sekimas.</li>
-                  <li>• <strong className="text-white">GDPR & Teisė:</strong> Pilnas slapukų valdymo centras.</li>
+                  <li>• <strong className="text-stone-900">Dviejų Modelių Palyginimas:</strong> Side-by-Side 3D savybių palyginimas.</li>
+                  <li>• <strong className="text-stone-900">Krepšelis su Kuponais:</strong> Automatinis perskaičiavimas ir taškų iškeitimas.</li>
+                  <li>• <strong className="text-stone-900">Užsakymų Sekimas:</strong> Interaktyvus siuntos pristatymo sekimas.</li>
+                  <li>• <strong className="text-stone-900">GDPR & Teisė:</strong> Pilnas slapukų valdymo centras.</li>
                 </ul>
               </div>
             </div>
@@ -314,7 +314,7 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
 
               <div className="space-y-3">
                 <div className="p-3.5 rounded-xl bg-stone-200/70 border border-stone-300">
-                  <div className="text-xs font-bold text-white mb-1">
+                  <div className="text-xs font-bold text-stone-900 mb-1">
                     1. UX/UI Paprastumas vs. Funkcijų Perkrova
                   </div>
                   <div className="text-xs text-stone-600">
@@ -323,7 +323,7 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-stone-200/70 border border-stone-300">
-                  <div className="text-xs font-bold text-white mb-1">
+                  <div className="text-xs font-bold text-stone-900 mb-1">
                     2. 3D WebGL Našumas ir Optimizacija
                   </div>
                   <div className="text-xs text-stone-600">
@@ -332,7 +332,7 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-stone-200/70 border border-stone-300">
-                  <div className="text-xs font-bold text-white mb-1">
+                  <div className="text-xs font-bold text-stone-900 mb-1">
                     3. Konversijų Rodiklis (CRO) & Pirkimo Sprendimas
                   </div>
                   <div className="text-xs text-stone-600">
@@ -341,7 +341,7 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-stone-200/70 border border-stone-300">
-                  <div className="text-xs font-bold text-white mb-1">
+                  <div className="text-xs font-bold text-stone-900 mb-1">
                     4. Vienaragio (Unicorn) Mastelio Strategija
                   </div>
                   <div className="text-xs text-stone-600">
@@ -350,7 +350,7 @@ export const AIReviewModal: React.FC<AIReviewModalProps> = ({ isOpen, onClose })
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-stone-200/70 border border-stone-300">
-                  <div className="text-xs font-bold text-white mb-1">
+                  <div className="text-xs font-bold text-stone-900 mb-1">
                     5. Gamybos Automatizavimas
                   </div>
                   <div className="text-xs text-stone-600">

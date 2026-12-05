@@ -150,7 +150,7 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
             <span className="text-neutral-400 text-xs">•</span>
             <span className="text-xs text-neutral-600 font-mono">Pirkimai & Išlaidos</span>
           </div>
-          <h4 className="font-display font-bold text-lg text-white flex items-center gap-2">
+          <h4 className="font-display font-bold text-lg text-stone-900 flex items-center gap-2">
             <span>Kliento Statusas & Išlaidų Sekimas</span>
             <span className="text-xs font-normal text-neutral-600 font-sans">
               ({userName})
@@ -162,7 +162,7 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
         <div
           className={`flex items-center gap-2.5 px-4 py-2 rounded-2xl border ${currentTier.borderColor} bg-neutral-100/80 shadow-md`}
         >
-          <div className={`p-1.5 rounded-xl bg-gradient-to-tr ${currentTier.badgeColor} text-white shadow-inner`}>
+          <div className={`p-1.5 rounded-xl bg-gradient-to-tr ${currentTier.badgeColor} text-stone-900 shadow-inner`}>
             {getTierIcon(currentTier.id)}
           </div>
           <div className="text-right sm:text-left">
@@ -186,7 +186,7 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
               <span>Iš Viso Išleista Užsakymams</span>
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl sm:text-4xl font-mono font-extrabold text-white tracking-tight tabular-nums">
+              <span className="text-3xl sm:text-4xl font-mono font-extrabold text-stone-900 tracking-tight tabular-nums">
                 {totalSpentEur.toFixed(2)} €
               </span>
             </div>
@@ -238,8 +238,8 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
                 </span>
               </span>
               <div className="text-[11px] font-mono text-neutral-600 mt-0.5">
-                Trūksta <strong className="text-white font-bold">{spendingToNextTierEur.toFixed(2)} €</strong> pirkinių arba{' '}
-                <strong className="text-white font-bold">{pointsToNextTier}</strong> taškų
+                Trūksta <strong className="text-stone-900 font-bold">{spendingToNextTierEur.toFixed(2)} €</strong> pirkinių arba{' '}
+                <strong className="text-stone-900 font-bold">{pointsToNextTier}</strong> taškų
               </div>
             </div>
           ) : (
@@ -281,7 +281,7 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
                     : 'border-neutral-300/60 bg-neutral-100/40 opacity-60'
                 }`}
               >
-                <div className="flex items-center justify-center gap-1 text-[11px] font-bold text-white mb-0.5">
+                <div className="flex items-center justify-center gap-1 text-[11px] font-bold text-stone-900 mb-0.5">
                   {tier.id === 'diamond' ? (
                     <Gem className="w-3.5 h-3.5 text-cyan-400" />
                   ) : tier.id === 'gold' ? (
@@ -309,13 +309,13 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-white">Tavo Statuso Nuolaidos Kodas:</span>
+              <span className="text-xs font-bold text-stone-900">Tavo Statuso Nuolaidos Kodas:</span>
               <span className="px-2 py-0.5 rounded-md font-mono font-extrabold text-xs bg-amber-400 text-neutral-100 tracking-wider">
                 {currentTier.promoCode}
               </span>
             </div>
             <p className="text-[11px] text-neutral-600 mt-0.5">
-              Suteikia <strong className="text-white font-bold">{currentTier.discountPercent}%</strong> nuolaidą visam krepšeliui.
+              Suteikia <strong className="text-stone-900 font-bold">{currentTier.discountPercent}%</strong> nuolaidą visam krepšeliui.
             </p>
           </div>
         </div>
@@ -335,7 +335,7 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
           <button
             type="button"
             onClick={() => handleCopyCode(currentTier.promoCode)}
-            className="px-3.5 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium text-xs transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 border border-neutral-400"
+            className="px-3.5 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-stone-900 font-medium text-xs transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 border border-neutral-400"
           >
             {copiedCode ? (
               <>
@@ -373,7 +373,7 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
       {/* Quick Ways to Earn Points & Interactive Simulator */}
       <div className="pt-3 border-t border-neutral-300/80">
         <div className="flex items-center justify-between gap-2 mb-2.5">
-          <span className="text-xs font-bold text-white flex items-center gap-1.5">
+          <span className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
             <Gift className="w-3.5 h-3.5 text-amber-400" />
             <span>Kaip didinti statusą ir kaupti taškus?</span>
           </span>
@@ -391,7 +391,7 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
           {/* Purchase simulation card */}
           <div className="p-2.5 rounded-xl bg-neutral-100 border border-neutral-300/90 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between text-xs font-bold text-white mb-0.5">
+              <div className="flex items-center justify-between text-xs font-bold text-stone-900 mb-0.5">
                 <span className="flex items-center gap-1 text-emerald-400">
                   <ShoppingBag className="w-3.5 h-3.5" />
                   <span>3D Užsakymas</span>
@@ -414,7 +414,7 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
           {/* Review card */}
           <div className="p-2.5 rounded-xl bg-neutral-100 border border-neutral-300/90 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between text-xs font-bold text-white mb-0.5">
+              <div className="flex items-center justify-between text-xs font-bold text-stone-900 mb-0.5">
                 <span className="flex items-center gap-1 text-amber-400">
                   <Star className="w-3.5 h-3.5" />
                   <span>Atsiliepimas</span>
@@ -441,7 +441,7 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
           {/* Community reward card */}
           <div className="p-2.5 rounded-xl bg-neutral-100 border border-neutral-300/90 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between text-xs font-bold text-white mb-0.5">
+              <div className="flex items-center justify-between text-xs font-bold text-stone-900 mb-0.5">
                 <span className="flex items-center gap-1 text-cyan-400">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Kūrėjo Premija</span>
@@ -479,7 +479,7 @@ export const LoyaltyPointsTracker: React.FC<LoyaltyPointsTrackerProps> = ({
                 className="flex items-center justify-between gap-3 text-xs py-1 border-b border-neutral-200 last:border-0"
               >
                 <div className="min-w-0">
-                  <div className="text-white font-medium truncate text-[11px]">{tx.description}</div>
+                  <div className="text-stone-900 font-medium truncate text-[11px]">{tx.description}</div>
                   <div className="text-[9px] font-mono text-neutral-400">
                     {new Date(tx.timestamp).toLocaleDateString('lt-LT', {
                       month: 'short',

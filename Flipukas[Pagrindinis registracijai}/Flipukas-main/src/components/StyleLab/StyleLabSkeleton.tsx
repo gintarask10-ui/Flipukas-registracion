@@ -221,7 +221,7 @@ export const StyleLabSkeleton: React.FC<StyleLabSkeletonProps> = ({
             className="w-2.5 h-2.5 rounded-full border border-white/20"
             style={{ backgroundColor: primaryColor }}
           />
-          <span className="text-white font-medium">{fabric.nameLt}</span>
+          <span className="text-stone-900 font-medium">{fabric.nameLt}</span>
           {fabric.gsm && (
             <>
               <span className="text-neutral-500">|</span>

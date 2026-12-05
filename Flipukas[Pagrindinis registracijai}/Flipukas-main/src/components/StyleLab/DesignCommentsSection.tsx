@@ -143,7 +143,7 @@ export const DesignCommentsSection: React.FC<DesignCommentsSectionProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h4 className="font-display font-bold text-xs text-white">
+              <h4 className="font-display font-bold text-xs text-stone-900">
                 Dizaino Pastabos ir Komentarai
               </h4>
               <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neutral-300 text-amber-400 border border-neutral-400">
@@ -291,7 +291,7 @@ export const DesignCommentsSection: React.FC<DesignCommentsSectionProps> = ({
                 ? 'Pridėk pastabą apie šį modelį (pvz. suderinti siūles)...'
                 : 'Pvz.: Užsakyti XL dydį, dera su šviesiu linu...'
             }
-            className="flex-1 px-3 py-2 bg-neutral-100 border border-neutral-300 rounded-xl text-xs text-white placeholder-neutral-400 focus:outline-none focus:border-amber-400 transition"
+            className="flex-1 px-3 py-2 bg-neutral-100 border border-neutral-300 rounded-xl text-xs text-stone-900 placeholder-neutral-400 focus:outline-none focus:border-amber-400 transition"
           />
 
           <button

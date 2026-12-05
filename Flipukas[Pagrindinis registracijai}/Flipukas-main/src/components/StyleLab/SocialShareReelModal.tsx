@@ -75,7 +75,7 @@ export const SocialShareReelModal: React.FC<SocialShareReelModalProps> = ({
       {/* Luxury Container */}
       <div className="relative w-full max-w-2xl bg-gradient-to-br from-[#ffffff] via-[#f0ece1] to-[#f6f3ea] border border-[#d4af37]/35 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-stone-300 flex items-center justify-between gap-4 bg-black/40">
+        <div className="px-6 py-5 border-b border-stone-300 flex items-center justify-between gap-4 bg-white/60">
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-2xl bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center text-[#d4af37]">
               <Share2 className="w-5 h-5" />
@@ -84,7 +84,7 @@ export const SocialShareReelModal: React.FC<SocialShareReelModalProps> = ({
               <div className="text-[10px] font-mono tracking-widest uppercase text-[#d4af37] font-semibold">
                 Social Reel & Video Variklis
               </div>
-              <h3 className="font-serif-luxury font-bold text-lg text-white">
+              <h3 className="font-serif-luxury font-bold text-lg text-stone-900">
                 Sukurk ir Pasidalink (TikTok / Instagram Reels)
               </h3>
             </div>
@@ -109,7 +109,7 @@ export const SocialShareReelModal: React.FC<SocialShareReelModalProps> = ({
             {/* Top Watermark Branding */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <span className="font-serif-luxury font-bold text-sm text-white">Flipukas</span>
+                <span className="font-serif-luxury font-bold text-sm text-stone-900">Flipukas</span>
                 <span className="text-[8px] font-mono uppercase text-[#d4af37] px-1 py-0.2 rounded border border-[#d4af37]/30 bg-[#d4af37]/15">
                   Atelier
                 </span>
@@ -129,8 +129,8 @@ export const SocialShareReelModal: React.FC<SocialShareReelModalProps> = ({
             </div>
 
             {/* Bottom Card Overlay Details */}
-            <div className="p-3 rounded-2xl bg-black/75 backdrop-blur-md border border-stone-300/80 space-y-1">
-              <div className="flex items-center justify-between text-[11px] font-serif-luxury font-bold text-white">
+            <div className="p-3 rounded-2xl bg-white/40 backdrop-blur-md border border-stone-300/80 space-y-1">
+              <div className="flex items-center justify-between text-[11px] font-serif-luxury font-bold text-stone-900">
                 <span className="truncate">{product.name}</span>
                 <span className="text-[#8a6d1c] font-mono">Dydis {customization.size}</span>
               </div>
@@ -185,7 +185,7 @@ export const SocialShareReelModal: React.FC<SocialShareReelModalProps> = ({
                 type="button"
                 onClick={handleDownloadCard}
                 disabled={isExporting}
-                className="w-full py-3.5 luxury-button-gold text-stone-100 font-bold text-xs rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-98"
+                className="w-full py-3.5 luxury-button-gold font-bold text-xs rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-98"
               >
                 <Download className="w-4 h-4" />
                 <span>{isExporting ? 'Ruošiamas vaizdo įrašas...' : 'Atsisiųsti 3D Kortelę / Reel'}</span>
@@ -220,7 +220,7 @@ export const SocialShareReelModal: React.FC<SocialShareReelModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-stone-300 bg-black/40 flex items-center justify-between text-xs text-stone-600">
+        <div className="px-6 py-4 border-t border-stone-300 bg-white/60 flex items-center justify-between text-xs text-stone-600">
           <span>Pasidalinkite su #FlipukasAtelier mados bendruomene</span>
           <button
             onClick={onClose}

@@ -221,7 +221,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-display font-bold text-sm sm:text-base text-white">
+              <h3 className="font-display font-bold text-sm sm:text-base text-stone-900">
                 Interaktyvi Dydžio Rekomendacija
               </h3>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-semibold">
@@ -405,7 +405,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
               onClick={() => setFitPreference(item.id)}
               className={`p-2.5 rounded-xl border text-left transition cursor-pointer flex flex-col gap-0.5 ${
                 fitPreference === item.id
-                  ? 'border-amber-400 bg-amber-400/15 text-white shadow-sm'
+                  ? 'border-amber-400 bg-amber-400/15 text-[#3d2f08] shadow-sm'
                   : 'border-neutral-300 bg-neutral-200/60 hover:bg-neutral-300/80 text-neutral-600'
               }`}
             >
@@ -426,7 +426,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-display font-bold text-base text-white">
+              <span className="font-display font-bold text-base text-stone-900">
                 Rekomenduojamas Dydis: {recommendation.bestSize}
               </span>
               <span className="text-xs font-mono font-bold text-amber-400">
@@ -474,9 +474,9 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
                   key={sz}
                   className={`transition ${
                     isRecommended
-                      ? 'bg-amber-500/15 font-semibold text-white'
+                      ? 'bg-amber-500/15 font-semibold text-[#3d2f08]'
                       : isCurrentlySelected
-                      ? 'bg-neutral-300/60 text-white'
+                      ? 'bg-neutral-300/60 text-stone-900'
                       : 'text-neutral-600 hover:bg-neutral-300/30'
                   }`}
                 >
@@ -502,7 +502,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
                       onClick={() => onApplySize(sz, recommendation.matchedFitMode)}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer ${
                         isCurrentlySelected
-                          ? 'bg-neutral-400 text-white'
+                          ? 'bg-neutral-400 text-stone-900'
                           : 'bg-neutral-300 hover:bg-amber-400 hover:text-neutral-100 text-neutral-800'
                       }`}
                     >
@@ -520,7 +520,7 @@ export const InteractiveSizeRecommender: React.FC<InteractiveSizeRecommenderProp
 
   if (isModal) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/40 backdrop-blur-md animate-in fade-in">
         <div
           className="max-w-2xl w-full max-h-[90vh] overflow-y-auto bg-neutral-100 border border-neutral-300 rounded-3xl p-6 shadow-2xl"
           onClick={(e) => e.stopPropagation()}

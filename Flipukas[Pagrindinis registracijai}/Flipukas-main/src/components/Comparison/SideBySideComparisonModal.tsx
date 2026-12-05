@@ -207,11 +207,11 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
                 className="w-16 h-16 rounded-2xl border-2 border-white/40 shadow-xl mb-2 flex items-center justify-center"
                 style={{ backgroundColor: item.customization.primaryColor }}
               >
-                <span className="font-mono text-xs font-bold text-white drop-shadow">
+                <span className="font-mono text-xs font-bold text-stone-900 drop-shadow">
                   {item.customization.size}
                 </span>
               </div>
-              <span className="text-xs font-bold text-white tracking-wide">
+              <span className="text-xs font-bold text-stone-900 tracking-wide">
                 {item.product.name}
               </span>
               <span className="text-[10px] text-neutral-600 font-mono mt-0.5">
@@ -228,14 +228,14 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
           </div>
 
           <div className="absolute bottom-2 right-2">
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-neutral-100/90 text-white border border-neutral-400 uppercase">
+            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-neutral-100/90 text-stone-900 border border-neutral-400 uppercase">
               {item.customization.size} • {item.customization.fitMode}
             </span>
           </div>
         </div>
 
         <div>
-          <h4 className="font-display font-bold text-sm text-white truncate">
+          <h4 className="font-display font-bold text-sm text-stone-900 truncate">
             {item.product.name}
           </h4>
           <p className="text-xs text-neutral-600 truncate">
@@ -334,7 +334,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
               <Scale className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-lg text-white">
+              <h3 className="font-display font-bold text-lg text-stone-900">
                 Side-by-Side 3D Drabužių Lyginimas
               </h3>
               <p className="text-xs text-neutral-600">
@@ -429,7 +429,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
               </div>
               <div>
                 <span className="text-xs text-neutral-600 block">Kainų palyginimas:</span>
-                <span className="text-sm font-bold text-white">
+                <span className="text-sm font-bold text-stone-900">
                   {priceDiff === 0 ? (
                     'Abu modeliai kainuoja vienodai'
                   ) : priceDiff > 0 ? (
@@ -459,8 +459,8 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
               <thead>
                 <tr className="bg-neutral-200/80 border-b border-neutral-300 text-neutral-600 text-[11px] font-mono uppercase tracking-wider">
                   <th className="py-3 px-4 w-1/3">Parametras</th>
-                  <th className="py-3 px-4 w-1/3 text-white font-bold">{itemA.product.name}</th>
-                  <th className="py-3 px-4 w-1/3 text-white font-bold">{itemB.product.name}</th>
+                  <th className="py-3 px-4 w-1/3 text-stone-900 font-bold">{itemA.product.name}</th>
+                  <th className="py-3 px-4 w-1/3 text-stone-900 font-bold">{itemB.product.name}</th>
                 </tr>
               </thead>
               <tbody>
@@ -727,7 +727,7 @@ export const SideBySideComparisonModal: React.FC<SideBySideComparisonModalProps>
           </span>
           <button
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium transition cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-stone-900 font-medium transition cursor-pointer"
           >
             Uždaryti
           </button>

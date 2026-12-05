@@ -1160,7 +1160,7 @@ export const ThreeGarmentViewer: React.FC<ThreeGarmentViewerProps> = ({
                   </span>
 
                   {/* Hover Tag Tooltip */}
-                  <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-neutral-100/95 border border-neutral-400/80 text-white text-[11px] font-medium whitespace-nowrap shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center gap-1.5 backdrop-blur-md">
+                  <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-neutral-100/95 border border-neutral-400/80 text-stone-900 text-[11px] font-medium whitespace-nowrap shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center gap-1.5 backdrop-blur-md">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                     <span>{hotspot.title}</span>
                   </span>

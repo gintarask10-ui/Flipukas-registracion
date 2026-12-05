@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookieSettings, onOpenAIRe
           {/* Brand Vision */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-serif-luxury font-bold text-white tracking-tight">Flipukas</span>
+              <span className="text-2xl font-serif-luxury font-bold text-stone-900 tracking-tight">Flipukas</span>
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#d4af37] px-1.5 py-0.5 rounded border border-[#d4af37]/30 bg-[#d4af37]/10">
                 Atelier
               </span>
@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookieSettings, onOpenAIRe
 
           {/* Links 1 */}
           <div className="md:col-span-2">
-            <div className="font-serif-luxury text-sm font-bold text-white mb-3">Atelier Kolekcija</div>
+            <div className="font-serif-luxury text-sm font-bold text-stone-900 mb-3">Atelier Kolekcija</div>
             <ul className="space-y-2 text-stone-800">
               <li><a href="#kolekcija" className="hover:text-[#8a6d1c] transition-colors">Džemperiai</a></li>
               <li><a href="#kolekcija" className="hover:text-[#8a6d1c] transition-colors">Taktinės Striukės</a></li>
@@ -48,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookieSettings, onOpenAIRe
 
           {/* Links 2 */}
           <div className="md:col-span-2">
-            <div className="font-serif-luxury text-sm font-bold text-white mb-3">3D Laboratorija</div>
+            <div className="font-serif-luxury text-sm font-bold text-stone-900 mb-3">3D Laboratorija</div>
             <ul className="space-y-2 text-stone-800">
               <li><a href="#style-lab" className="hover:text-[#8a6d1c] transition-colors">Spalvų Paletė</a></li>
               <li><a href="#technologijos" className="hover:text-[#8a6d1c] transition-colors">2D Makro Pynimas</a></li>
@@ -70,7 +70,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookieSettings, onOpenAIRe
 
           {/* Customer Care */}
           <div className="md:col-span-3">
-            <div className="font-serif-luxury text-sm font-bold text-white mb-3">Atelier Standartai</div>
+            <div className="font-serif-luxury text-sm font-bold text-stone-900 mb-3">Atelier Standartai</div>
             <ul className="space-y-2 text-stone-800">
               <li>Nemokamas kurjerio pristatymas nuo 100 €</li>
               <li>30 dienų nemokamas grąžinimas</li>

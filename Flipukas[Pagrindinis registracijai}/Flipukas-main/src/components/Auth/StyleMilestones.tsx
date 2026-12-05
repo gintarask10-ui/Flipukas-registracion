@@ -198,7 +198,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
               <span>·</span>
               <span>Stiliaus Pasiekimų Sistema</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-serif-luxury font-bold text-white tracking-tight flex items-center gap-2.5">
+            <h3 className="text-xl sm:text-2xl font-serif-luxury font-bold text-stone-900 tracking-tight flex items-center gap-2.5">
               <span>Atelier Ženkleliai ir Apdovanojimai</span>
               <span className="text-xs font-mono font-normal px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 text-[#8a6d1c] border border-[#d4af37]/40">
                 {unlockedMilestonesCount}/{STYLE_MILESTONES.length} pasiekta
@@ -211,7 +211,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
 
           {/* Quick Metrics Cluster */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="px-4 py-3 rounded-2xl bg-black/40 border border-stone-300/80 text-center">
+            <div className="px-4 py-3 rounded-2xl bg-white/60 border border-stone-300/80 text-center">
               <div className="text-lg font-mono font-bold text-[#8a6d1c] tabular-nums">
                 {savedDesignsCount}
               </div>
@@ -219,7 +219,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                 3D Modeliai
               </div>
             </div>
-            <div className="px-4 py-3 rounded-2xl bg-black/40 border border-stone-300/80 text-center">
+            <div className="px-4 py-3 rounded-2xl bg-white/60 border border-stone-300/80 text-center">
               <div className="text-lg font-mono font-bold text-emerald-400 tabular-nums">
                 {completedChallengesCount}/{STYLE_CHALLENGES.length}
               </div>
@@ -227,7 +227,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                 Iššūkiai
               </div>
             </div>
-            <div className="px-4 py-3 rounded-2xl bg-black/40 border border-[#d4af37]/30 text-center">
+            <div className="px-4 py-3 rounded-2xl bg-white/60 border border-[#d4af37]/30 text-center">
               <div className="text-lg font-mono font-bold text-[#d4af37] tabular-nums">
                 {availableVouchers.length}
               </div>
@@ -332,7 +332,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                       )}
                     </div>
 
-                    <h4 className="text-base font-serif-luxury font-bold text-white mt-0.5">
+                    <h4 className="text-base font-serif-luxury font-bold text-stone-900 mt-0.5">
                       {milestone.titleLt}
                     </h4>
                     <p className="text-xs text-stone-800 mt-0.5 leading-relaxed">
@@ -362,7 +362,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                   <div className="flex items-center gap-2">
                     <Gift className="w-3.5 h-3.5 text-[#d4af37]" />
                     <span className="text-stone-800 text-[11px]">
-                      Apdovanojimas: <strong className="text-white">-{milestone.rewardDiscountPercent}% nuolaida</strong> + {milestone.rewardPoints} tšk.
+                      Apdovanojimas: <strong className="text-stone-900">-{milestone.rewardDiscountPercent}% nuolaida</strong> + {milestone.rewardPoints} tšk.
                     </span>
                   </div>
 
@@ -434,7 +434,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
 
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-serif-luxury font-bold text-white">
+                      <span className="text-xs font-serif-luxury font-bold text-stone-900">
                         {challenge.titleLt}
                       </span>
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-stone-200 text-[#d4af37] border border-stone-300">
@@ -490,7 +490,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
           {availableVouchers.length === 0 ? (
             <div className="py-12 text-center rounded-2xl bg-[#efebe0] border border-stone-300 p-6 flex flex-col items-center">
               <Tag className="w-10 h-10 text-stone-500 mb-3" />
-              <h5 className="font-serif-luxury font-bold text-white text-base">
+              <h5 className="font-serif-luxury font-bold text-stone-900 text-base">
                 Kuponų dar neturite
               </h5>
               <p className="text-xs text-stone-600 max-w-sm mt-1 mb-4">
@@ -516,7 +516,7 @@ export const StyleMilestones: React.FC<StyleMilestonesProps> = ({
                   <div>
                     <div className="flex items-center gap-1.5 text-xs text-stone-600">
                       <span>Šaltinis:</span>
-                      <span className="text-white font-medium">{voucher.source}</span>
+                      <span className="text-stone-900 font-medium">{voucher.source}</span>
                     </div>
                     <div className="text-xl font-mono font-bold text-[#8a6d1c] tracking-wider mt-1">
                       {voucher.code}

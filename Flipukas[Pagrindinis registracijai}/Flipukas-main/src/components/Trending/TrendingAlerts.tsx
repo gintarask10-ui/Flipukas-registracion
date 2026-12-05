@@ -225,11 +225,11 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
               </button>
             </div>
 
-            <h5 className="font-bold text-xs text-white truncate">
+            <h5 className="font-bold text-xs text-stone-900 truncate">
               {currentTrend.title}
             </h5>
             <p className="text-[11px] text-neutral-600 mt-0.5 line-clamp-1">
-              🔥 <strong className="text-white">{currentTrend.activeViewers} pirkėjai</strong> šiuo metu apžiūri šį modelį ({currentTrend.ordersToday} užsakymai šiandien).
+              🔥 <strong className="text-stone-900">{currentTrend.activeViewers} pirkėjai</strong> šiuo metu apžiūri šį modelį ({currentTrend.ordersToday} užsakymai šiandien).
             </p>
 
             <div className="flex items-center gap-2 mt-2">
@@ -272,7 +272,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
                   <Flame className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-lg text-white">
+                  <h3 className="font-display font-bold text-lg text-stone-900">
                     Bendruomenės Mados Tendencijos (Trending Styles)
                   </h3>
                   <p className="text-xs text-neutral-600">
@@ -304,7 +304,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
                           <Flame className="w-3 h-3" />
                           {trend.trendingTag}
                         </span>
-                        <span className="text-xs font-mono font-bold text-white">
+                        <span className="text-xs font-mono font-bold text-stone-900">
                           {trend.price.toFixed(2)} €
                         </span>
                       </div>
@@ -318,11 +318,11 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
                           className="w-14 h-14 rounded-2xl border-2 border-white/40 shadow-xl mb-1 flex items-center justify-center"
                           style={{ backgroundColor: trend.customization.primaryColor }}
                         >
-                          <span className="font-mono text-xs font-bold text-white">
+                          <span className="font-mono text-xs font-bold text-stone-900">
                             {trend.customization.size}
                           </span>
                         </div>
-                        <span className="text-xs font-bold text-white tracking-wide">
+                        <span className="text-xs font-bold text-stone-900 tracking-wide">
                           {trend.fabric.nameLt}
                         </span>
                         <span className="text-[10px] font-mono text-neutral-600 uppercase">
@@ -330,7 +330,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
                         </span>
                       </div>
 
-                      <h4 className="font-display font-bold text-sm text-white group-hover:text-amber-400 transition">
+                      <h4 className="font-display font-bold text-sm text-stone-900 group-hover:text-amber-400 transition">
                         {trend.title}
                       </h4>
                       <p className="text-xs text-neutral-600 mt-0.5 line-clamp-2">
@@ -367,7 +367,7 @@ export const TrendingAlerts: React.FC<TrendingAlertsProps> = ({
               <span>Duomenys atnaujinami realiu laiku iš bendruomenės užsakymų</span>
               <button
                 onClick={onCloseModal}
-                className="px-4 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium transition cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-stone-900 font-medium transition cursor-pointer"
               >
                 Uždaryti
               </button>

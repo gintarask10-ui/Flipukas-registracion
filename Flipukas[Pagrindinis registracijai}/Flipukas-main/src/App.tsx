@@ -348,14 +348,14 @@ export default function App() {
   const totalCartCount = cartItems.reduce((acc, curr) => acc + curr.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#faf8f3] text-[#edebe6] flex flex-col selection:bg-[#d4af37] selection:text-stone-100">
+    <div className="min-h-screen bg-[#faf8f3] text-[#2b2823] flex flex-col selection:bg-[#d4af37] selection:text-[#3d2f08]">
       {/* Toast Notice when loaded via shared link */}
       {sharedLoadedNotice && (
         <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 w-full max-w-lg px-4 animate-in fade-in slide-in-from-top-4 duration-300 pointer-events-auto">
           <div className="bg-neutral-200/95 border border-amber-400/60 rounded-2xl p-4 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 text-xs text-amber-300">
             <div className="flex items-center gap-2.5">
               <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-              <span className="font-medium text-white">{sharedLoadedNotice}</span>
+              <span className="font-medium text-stone-900">{sharedLoadedNotice}</span>
             </div>
             <button
               onClick={() => setSharedLoadedNotice(null)}
@@ -494,7 +494,7 @@ export default function App() {
       {/* Floating AI Dossier Quick Trigger */}
       <button
         onClick={() => setIsAIReviewOpen(true)}
-        className="fixed bottom-6 left-6 z-40 bg-[#f2eee3]/95 border border-[#d4af37]/50 text-[#d4af37] px-3.5 py-2.5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.7)] flex items-center gap-2.5 hover:bg-[#d4af37] hover:text-stone-100 transition-all font-mono text-xs cursor-pointer group backdrop-blur-md"
+        className="fixed bottom-6 left-6 z-40 bg-[#f2eee3]/95 border border-[#d4af37]/50 text-[#7a5f13] px-3.5 py-2.5 rounded-2xl shadow-[0_4px_30px_rgba(72,60,30,0.2)] flex items-center gap-2.5 hover:bg-[#d4af37] hover:text-[#3d2f08] transition-all font-mono text-xs cursor-pointer group backdrop-blur-md"
         title="Atidaryti projekto dosjė ir nukopijuoti promptą kitam AI"
       >
         <Bot className="w-4 h-4 group-hover:scale-110 transition-transform" />

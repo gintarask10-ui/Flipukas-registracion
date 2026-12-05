@@ -54,7 +54,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#d4af37] mb-2 font-semibold">
             01 // Pagrindinė Atelier Kolekcija
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif-luxury font-bold tracking-tight text-white">
+          <h2 className="text-3xl sm:text-4xl font-serif-luxury font-bold tracking-tight text-stone-900">
             Architektūriniai Drabužiai su 3D DNR
           </h2>
           <p className="text-xs sm:text-sm text-stone-800 mt-1 max-w-xl font-light leading-relaxed">
@@ -140,7 +140,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                 <div className="absolute inset-0 bg-gradient-to-t from-[#f2eee3]/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
 
                 {/* 3D Interactive Badge in Top Right */}
-                <div className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black/80 backdrop-blur-md border border-[#d4af37]/30 text-[11px] font-mono text-[#8a6d1c] shadow-md">
+                <div className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/40 backdrop-blur-md border border-[#d4af37]/30 text-[11px] font-mono text-[#8a6d1c] shadow-md">
                   <Box className="w-3.5 h-3.5 text-[#d4af37]" />
                   <span>3D Apžiūra</span>
                 </div>
@@ -153,21 +153,21 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                     setSizeGuideProduct(product);
                   }}
                   title="Atidaryti dydžių lentelę ir matavimo instrukciją"
-                  className="absolute top-3 left-3 flex items-center gap-1 px-3 py-1 rounded-xl bg-black/80 hover:bg-stone-200 backdrop-blur-md border border-stone-300 text-[11px] font-mono text-stone-800 hover:text-neutral-900 transition cursor-pointer active:scale-95 shadow-md"
+                  className="absolute top-3 left-3 flex items-center gap-1 px-3 py-1 rounded-xl bg-white/40 hover:bg-stone-200 backdrop-blur-md border border-stone-300 text-[11px] font-mono text-stone-800 hover:text-neutral-900 transition cursor-pointer active:scale-95 shadow-md"
                 >
                   <Ruler className="w-3.5 h-3.5 text-[#d4af37]" />
                   <span>Dydžių gidas</span>
                 </button>
 
                 {/* Hover CTA Button */}
-                <div className="absolute inset-0 flex items-center justify-center p-6 bg-black/40 opacity-0 group-hover:opacity-100 backdrop-blur-[2px] transition-all">
+                <div className="absolute inset-0 flex items-center justify-center p-6 bg-white/60 opacity-0 group-hover:opacity-100 backdrop-blur-[2px] transition-all">
                   <button
                     onClick={() => {
                       onCustomizeProduct(product);
                       const el = document.getElementById('style-lab');
                       if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="px-6 py-3 luxury-button-gold text-stone-100 font-bold text-xs rounded-xl shadow-2xl transition-transform transform translate-y-2 group-hover:translate-y-0 flex items-center gap-2 cursor-pointer"
+                    className="px-6 py-3 luxury-button-gold font-bold text-xs rounded-xl shadow-2xl transition-transform transform translate-y-2 group-hover:translate-y-0 flex items-center gap-2 cursor-pointer"
                   >
                     <span>Pritaikyti 3D Laboratorijoje</span>
                     <ChevronRight className="w-4 h-4" />
@@ -197,7 +197,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
                     </button>
                   </div>
 
-                  <h3 className="text-lg font-serif-luxury font-bold text-white tracking-tight">
+                  <h3 className="text-lg font-serif-luxury font-bold text-stone-900 tracking-tight">
                     {product.name}
                   </h3>
 

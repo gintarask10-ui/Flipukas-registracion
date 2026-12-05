@@ -922,7 +922,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
                     : 'ℹ️ Balso asistentas'
                   : '🎤 Klausomasi jūsų balso...'}
               </div>
-              <div className="text-xs font-medium text-white truncate mt-0.5">
+              <div className="text-xs font-medium text-stone-900 truncate mt-0.5">
                 {feedbackMessage ? feedbackMessage.text : `"${interimTranscript}"`}
               </div>
             </div>
@@ -932,7 +932,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
 
       {/* 3. Voice Commands Cheatsheet & Interactive Testing Modal */}
       {isHelpOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/40 backdrop-blur-md animate-in fade-in duration-200">
           <div
             className="w-full max-w-2xl bg-neutral-200 border border-neutral-300 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
@@ -944,7 +944,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
                   <Mic className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
                     <span>Valdymas Balsu (Hands-Free StyleLab)</span>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                       AI Speech
@@ -975,7 +975,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
                     }`}
                   />
                   <div>
-                    <div className="text-xs font-bold text-white flex items-center gap-2">
+                    <div className="text-xs font-bold text-stone-900 flex items-center gap-2">
                       <span>Mikrofonas: {isListening ? 'KLAUSOSI' : 'PASTABDYTAS'}</span>
                       {!isSupported && (
                         <span className="text-[10px] text-amber-400">(Naudok demonstracinius mygtukus žemiau)</span>
@@ -1035,7 +1035,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-300 text-neutral-800 group-hover:bg-amber-400/10 group-hover:text-amber-300">
                           {cmd.category}
                         </span>
-                        <span className="text-xs font-mono text-white group-hover:text-amber-300 font-medium">
+                        <span className="text-xs font-mono text-stone-900 group-hover:text-amber-300 font-medium">
                           {cmd.label}
                         </span>
                       </div>
@@ -1110,7 +1110,7 @@ export const VoiceControlPanel: React.FC<VoiceCommandProps> = ({
               <span>Paskutinė vykdyta: <strong className="text-amber-400 font-mono">{lastExecutedCommand || '—'}</strong></span>
               <button
                 onClick={() => setIsHelpOpen(false)}
-                className="px-4 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium transition cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-stone-900 font-medium transition cursor-pointer"
               >
                 Uždaryti
               </button>

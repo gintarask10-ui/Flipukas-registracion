@@ -231,7 +231,7 @@ export const SustainabilityScoreIndicator: React.FC<SustainabilityScoreIndicator
               Tvarumo Balas
             </span>
             <div className="flex items-center gap-1 mt-0.5">
-              <span className="text-xs font-mono font-bold text-white">
+              <span className="text-xs font-mono font-bold text-stone-900">
                 {metrics.score}
                 <span className="text-stone-600 text-[10px]">/100</span>
               </span>
@@ -258,7 +258,7 @@ export const SustainabilityScoreIndicator: React.FC<SustainabilityScoreIndicator
 
       {/* Full Transparency & Environmental Impact Audit Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 bg-white/40 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
           <div className="bg-[#121217] border border-stone-400 rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8 flex flex-col gap-6 text-stone-900 relative">
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-stone-300 pb-4">
@@ -268,7 +268,7 @@ export const SustainabilityScoreIndicator: React.FC<SustainabilityScoreIndicator
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-xl font-serif-luxury font-bold text-white tracking-wide">
+                    <h3 className="text-xl font-serif-luxury font-bold text-stone-900 tracking-wide">
                       Tvarumo & Poveikio Aplinkai Skaidrumas
                     </h3>
                   </div>
@@ -292,7 +292,7 @@ export const SustainabilityScoreIndicator: React.FC<SustainabilityScoreIndicator
               <div className="flex items-center gap-4">
                 <div className="relative flex items-center justify-center">
                   <div className="w-20 h-20 rounded-full border-4 border-emerald-500/25 flex items-center justify-center bg-stone-100 shadow-inner">
-                    <span className="text-2xl font-mono font-black text-white">{metrics.score}</span>
+                    <span className="text-2xl font-mono font-black text-stone-900">{metrics.score}</span>
                   </div>
                   <span
                     className={`absolute -bottom-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-black border ${metrics.gradeColor}`}
@@ -302,7 +302,7 @@ export const SustainabilityScoreIndicator: React.FC<SustainabilityScoreIndicator
                 </div>
 
                 <div>
-                  <div className="text-sm font-serif-luxury font-bold text-white flex items-center gap-2">
+                  <div className="text-sm font-serif-luxury font-bold text-stone-900 flex items-center gap-2">
                     <span>{metrics.gradeTitleLt}</span>
                     <Sparkles className="w-4 h-4 text-[#d4af37]" />
                   </div>
@@ -320,15 +320,15 @@ export const SustainabilityScoreIndicator: React.FC<SustainabilityScoreIndicator
               <div className="w-full sm:w-44 flex flex-col gap-1.5 font-mono text-[11px]">
                 <div className="flex justify-between text-stone-600">
                   <span>Audinio kilmė:</span>
-                  <span className="text-white font-bold">{metrics.fabricPoints}/50</span>
+                  <span className="text-stone-900 font-bold">{metrics.fabricPoints}/50</span>
                 </div>
                 <div className="flex justify-between text-stone-600">
                   <span>Gamybos būdas:</span>
-                  <span className="text-white font-bold">{metrics.methodPoints}/40</span>
+                  <span className="text-stone-900 font-bold">{metrics.methodPoints}/40</span>
                 </div>
                 <div className="flex justify-between text-stone-600">
                   <span>Vietinis atelier:</span>
-                  <span className="text-white font-bold">+{metrics.localCraftBonus}</span>
+                  <span className="text-stone-900 font-bold">+{metrics.localCraftBonus}</span>
                 </div>
               </div>
             </div>
@@ -346,7 +346,7 @@ export const SustainabilityScoreIndicator: React.FC<SustainabilityScoreIndicator
                     <Droplets className="w-3.5 h-3.5" />
                     <span>Vanduo</span>
                   </div>
-                  <span className="text-lg font-mono font-bold text-white">
+                  <span className="text-lg font-mono font-bold text-stone-900">
                     -{metrics.waterSavedLiters} L
                   </span>
                   <span className="text-[10px] text-stone-600 mt-0.5">
@@ -359,7 +359,7 @@ export const SustainabilityScoreIndicator: React.FC<SustainabilityScoreIndicator
                     <Wind className="w-3.5 h-3.5" />
                     <span>CO₂ Emisija</span>
                   </div>
-                  <span className="text-lg font-mono font-bold text-white">
+                  <span className="text-lg font-mono font-bold text-stone-900">
                     {metrics.carbonKg} kg
                   </span>
                   <span className="text-[10px] text-stone-600 mt-0.5">
@@ -372,7 +372,7 @@ export const SustainabilityScoreIndicator: React.FC<SustainabilityScoreIndicator
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Atliekos</span>
                   </div>
-                  <span className="text-lg font-mono font-bold text-white">
+                  <span className="text-lg font-mono font-bold text-stone-900">
                     {metrics.wasteKg} kg
                   </span>
                   <span className="text-[10px] text-stone-600 mt-0.5">
@@ -385,7 +385,7 @@ export const SustainabilityScoreIndicator: React.FC<SustainabilityScoreIndicator
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Skaidumas</span>
                   </div>
-                  <span className="text-lg font-mono font-bold text-white">
+                  <span className="text-lg font-mono font-bold text-stone-900">
                     {metrics.biodegradablePercent}%
                   </span>
                   <span className="text-[10px] text-stone-600 mt-0.5">
@@ -431,7 +431,7 @@ export const SustainabilityScoreIndicator: React.FC<SustainabilityScoreIndicator
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-serif-luxury font-bold text-sm text-white">
+                            <span className="font-serif-luxury font-bold text-sm text-stone-900">
                               {method.nameLt}
                             </span>
                             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-300 text-stone-800 border border-stone-400">
@@ -455,7 +455,7 @@ export const SustainabilityScoreIndicator: React.FC<SustainabilityScoreIndicator
 
             {/* Fast Fashion vs Flipukas Atelier Comparison Card */}
             <div className="p-4 rounded-2xl bg-stone-100 border border-stone-300 text-xs">
-              <h5 className="font-serif-luxury font-bold text-white mb-2 flex items-center gap-1.5">
+              <h5 className="font-serif-luxury font-bold text-stone-900 mb-2 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>Kodėl On-Demand gamyba yra mados ateitis?</span>
               </h5>

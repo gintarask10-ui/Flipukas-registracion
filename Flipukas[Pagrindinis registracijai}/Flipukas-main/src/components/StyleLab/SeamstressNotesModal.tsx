@@ -133,7 +133,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
       {/* Modal Container */}
       <div className="relative w-full max-w-2xl bg-gradient-to-br from-[#16161c] via-[#efebe0] to-[#0d0d12] border border-[#d4af37]/45 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-stone-300 flex items-center justify-between gap-4 bg-black/40">
+        <div className="px-6 py-5 border-b border-stone-300 flex items-center justify-between gap-4 bg-white/60">
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#d4af37]/25 via-amber-600/20 to-yellow-500/10 border border-[#d4af37]/45 flex items-center justify-center text-[#d4af37] shadow-[0_0_20px_rgba(212,175,55,0.2)]">
               <Scissors className="w-5 h-5 text-[#8a6d1c]" />
@@ -147,7 +147,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
                   Tiesioginis Ryšys su Meistru
                 </span>
               </div>
-              <h3 className="font-serif-luxury font-bold text-xl text-white">
+              <h3 className="font-serif-luxury font-bold text-xl text-stone-900">
                 Siuvėjos Instrukcijos & Asmeninės Pastabos
               </h3>
             </div>
@@ -171,10 +171,10 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
           )}
 
           {/* Intro Box */}
-          <div className="p-4 rounded-2xl bg-black/40 border border-stone-300 flex items-start gap-3">
+          <div className="p-4 rounded-2xl bg-white/60 border border-stone-300 flex items-start gap-3">
             <Info className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <div className="text-white font-medium">
+              <div className="text-stone-900 font-medium">
                 Gaminys: <strong className="text-[#8a6d1c]">{product.name}</strong> · Audinys:{' '}
                 <strong className="text-[#8a6d1c]">{fabric.nameLt}</strong>
               </div>
@@ -207,7 +207,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
           {/* Private Textarea */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-white flex items-center gap-1.5">
+              <label className="text-xs font-semibold text-stone-900 flex items-center gap-1.5">
                 <FileText className="w-3.5 h-3.5 text-amber-400" />
                 <span>Asmeninė Siuvėjos Pastaba (Laisvas Tekstas):</span>
               </label>
@@ -221,16 +221,16 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
               value={privateNote}
               onChange={(e) => setPrivateNote(e.target.value)}
               placeholder="Įrašykite individualius pageidavimus siuvėjai (pvz., rankovių prigludimas, nestandartinis ilgis, jautrumas siūlėms, ypatingas siuvinėjimo išdėstymas)..."
-              className="w-full px-4 py-3 bg-stone-100 border border-stone-300 focus:border-[#d4af37] rounded-2xl text-xs text-white placeholder-stone-600 focus:outline-none transition leading-relaxed"
+              className="w-full px-4 py-3 bg-stone-100 border border-stone-300 focus:border-[#d4af37] rounded-2xl text-xs text-stone-900 placeholder-stone-600 focus:outline-none transition leading-relaxed"
             />
           </div>
 
           {/* Micro-Tailoring Sliders (Sleeve & Torso) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-black/40 border border-stone-300">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-white/60 border border-stone-300">
             {/* Sleeve length */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-white flex items-center gap-1.5">
+                <span className="text-xs font-semibold text-stone-900 flex items-center gap-1.5">
                   <Ruler className="w-3.5 h-3.5 text-cyan-400" />
                   <span>Rankovių Ilgis:</span>
                 </span>
@@ -257,7 +257,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
             {/* Torso length */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-white flex items-center gap-1.5">
+                <span className="text-xs font-semibold text-stone-900 flex items-center gap-1.5">
                   <Ruler className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Nugaros / Liemens Ilgis:</span>
                 </span>
@@ -289,14 +289,14 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Lining Preference */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-white flex items-center gap-1.5">
+              <label className="text-xs font-semibold text-stone-900 flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-purple-400" />
                 <span>Vidinio Pamušalo Tipas:</span>
               </label>
               <select
                 value={liningPreference}
                 onChange={(e) => setLiningPreference(e.target.value as any)}
-                className="w-full px-3.5 py-2.5 bg-stone-100 border border-stone-300 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37] cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-stone-100 border border-stone-300 rounded-xl text-xs text-stone-900 focus:outline-none focus:border-[#d4af37] cursor-pointer"
               >
                 <option value="standard">Standartinis (to paties audinio vidinis pūkelis)</option>
                 <option value="silk-touch">Silk-Touch (šilko apvadas ties kaklu ir apykakle)</option>
@@ -307,14 +307,14 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
 
             {/* Thread finish */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-white flex items-center gap-1.5">
+              <label className="text-xs font-semibold text-stone-900 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                 <span>Siūlų Spalvos Harmonija:</span>
               </label>
               <select
                 value={threadColor}
                 onChange={(e) => setThreadColor(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-stone-100 border border-stone-300 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37] cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-stone-100 border border-stone-300 rounded-xl text-xs text-stone-900 focus:outline-none focus:border-[#d4af37] cursor-pointer"
               >
                 <option value="match-fabric">Tonuotas prie pagrindinio audinio (nematomos siūlės)</option>
                 <option value="gold-accent">Matinis šampano auksas (Atelier parašas)</option>
@@ -353,7 +353,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-stone-300 bg-black/40 flex items-center justify-between text-xs">
+        <div className="px-6 py-4 border-t border-stone-300 bg-white/60 flex items-center justify-between text-xs">
           <button
             type="button"
             onClick={handleClear}
@@ -373,7 +373,7 @@ export const SeamstressNotesModal: React.FC<SeamstressNotesModalProps> = ({
             <button
               type="button"
               onClick={handleSave}
-              className="px-5 py-2 rounded-xl luxury-button-gold text-stone-100 font-bold transition cursor-pointer shadow-md flex items-center gap-1.5"
+              className="px-5 py-2 rounded-xl luxury-button-gold font-bold transition cursor-pointer shadow-md flex items-center gap-1.5"
             >
               <Check className="w-4 h-4" />
               <span>Išsaugoti Instrukcijas</span>

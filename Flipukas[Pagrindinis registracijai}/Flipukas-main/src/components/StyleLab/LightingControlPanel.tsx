@@ -87,7 +87,7 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
   const currentBrightness = customization.studioBrightness || 1.25;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/40 backdrop-blur-sm animate-in fade-in duration-200">
       <div
         className="w-full max-w-xl bg-neutral-200 border border-neutral-300 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
@@ -99,7 +99,7 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
               <Sun className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-semibold text-white text-base flex items-center gap-2">
+              <h3 className="font-semibold text-stone-900 text-base flex items-center gap-2">
                 3D Apšvietimo & Studijos Valdymas
               </h3>
               <p className="text-xs text-neutral-600">
@@ -155,7 +155,7 @@ export const LightingControlPanel: React.FC<LightingControlPanelProps> = ({
                           {item.icon}
                         </div>
                         <div>
-                          <div className="font-semibold text-sm text-white">{item.name}</div>
+                          <div className="font-semibold text-sm text-stone-900">{item.name}</div>
                           <div className="text-[11px] text-neutral-600">{item.subtitle}</div>
                         </div>
                       </div>

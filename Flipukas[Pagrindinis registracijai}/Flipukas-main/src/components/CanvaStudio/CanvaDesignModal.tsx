@@ -1106,7 +1106,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/40 backdrop-blur-md p-3 sm:p-6 overflow-hidden">
       {/* Main Studio Modal Window */}
       <div className="w-full max-w-6xl h-[92vh] max-h-[880px] bg-white text-neutral-200 rounded-3xl shadow-2xl border border-neutral-900 flex flex-col overflow-hidden">
         {/* Top Canva Header Bar */}
@@ -1127,7 +1127,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
               <button
                 onClick={handleUndo}
                 disabled={historyIndex <= 0}
-                className="p-1.5 rounded-lg border border-neutral-900 hover:bg-neutral-900 disabled:opacity-40 text-neutral-400 transition"
+                className="p-1.5 rounded-lg border-neutral-400 hover:bg-neutral-400 disabled:opacity-40 text-neutral-400 transition"
                 title="Atšaukti (Ctrl+Z)"
               >
                 <Undo2 className="w-4 h-4" />
@@ -1135,7 +1135,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
               <button
                 onClick={handleRedo}
                 disabled={historyIndex >= history.length - 1}
-                className="p-1.5 rounded-lg border border-neutral-900 hover:bg-neutral-900 disabled:opacity-40 text-neutral-400 transition"
+                className="p-1.5 rounded-lg border-neutral-400 hover:bg-neutral-400 disabled:opacity-40 text-neutral-400 transition"
                 title="Pakartoti (Ctrl+Y)"
               >
                 <Redo2 className="w-4 h-4" />
@@ -1144,7 +1144,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
           </div>
 
           {/* Center Placement on Garment Selector */}
-          <div className="flex items-center gap-1 bg-neutral-900/80 p-1 rounded-xl">
+          <div className="flex items-center gap-1 bg-neutral-200/80 p-1 rounded-xl">
             <button
               onClick={() => {
                 setPlacement('chest');
@@ -1252,7 +1252,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900"
+              className="p-2 rounded-xl text-neutral-400 hover:text-neutral-900 hover:bg-neutral-300"
             >
               <X className="w-4 h-4" />
             </button>
@@ -1266,7 +1266,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             <button
               onClick={() => setActiveTab('shapes')}
               className={`w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition ${
-                activeTab === 'shapes' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-500 hover:bg-neutral-900'
+                activeTab === 'shapes' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-600 hover:bg-neutral-300'
               }`}
             >
               <Shapes className="w-5 h-5" />
@@ -1276,7 +1276,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             <button
               onClick={() => setActiveTab('stickers')}
               className={`w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition ${
-                activeTab === 'stickers' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-500 hover:bg-neutral-900'
+                activeTab === 'stickers' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-600 hover:bg-neutral-300'
               }`}
             >
               <Sparkles className="w-5 h-5" />
@@ -1286,7 +1286,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             <button
               onClick={() => setActiveTab('text')}
               className={`w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition ${
-                activeTab === 'text' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-500 hover:bg-neutral-900'
+                activeTab === 'text' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-600 hover:bg-neutral-300'
               }`}
             >
               <Type className="w-5 h-5" />
@@ -1296,7 +1296,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             <button
               onClick={() => setActiveTab('draw')}
               className={`w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition ${
-                activeTab === 'draw' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-500 hover:bg-neutral-900'
+                activeTab === 'draw' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-600 hover:bg-neutral-300'
               }`}
             >
               <Paintbrush className="w-5 h-5" />
@@ -1306,7 +1306,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             <button
               onClick={() => setActiveTab('upload')}
               className={`w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition ${
-                activeTab === 'upload' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-500 hover:bg-neutral-900'
+                activeTab === 'upload' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-600 hover:bg-neutral-300'
               }`}
             >
               <Upload className="w-5 h-5" />
@@ -1316,7 +1316,7 @@ export const CanvaDesignModal: React.FC<CanvaDesignModalProps> = ({
             <button
               onClick={() => setActiveTab('templates')}
               className={`w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 transition ${
-                activeTab === 'templates' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-500 hover:bg-neutral-900'
+                activeTab === 'templates' ? 'bg-white shadow text-amber-600 font-bold' : 'text-neutral-600 hover:bg-neutral-300'
               }`}
             >
               <LayoutTemplate className="w-5 h-5" />

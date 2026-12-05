@@ -49,7 +49,7 @@ export const ARQuickQRModal: React.FC<ARQuickQRModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/40 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
@@ -66,7 +66,7 @@ export const ARQuickQRModal: React.FC<ARQuickQRModalProps> = ({
               <QrCode className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-base text-white">
+              <h3 className="font-display font-bold text-base text-stone-900">
                 Mobilus AR Režimas
               </h3>
               <p className="text-xs text-neutral-600">
@@ -192,7 +192,7 @@ export const ARQuickQRModal: React.FC<ARQuickQRModalProps> = ({
           <button
             type="button"
             onClick={handleCopy}
-            className="w-full py-3 px-4 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium text-xs transition flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-stone-900 font-medium text-xs transition flex items-center justify-center gap-2 cursor-pointer"
           >
             {copied ? (
               <>

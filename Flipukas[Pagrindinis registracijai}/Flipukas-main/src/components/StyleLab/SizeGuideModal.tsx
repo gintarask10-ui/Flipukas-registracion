@@ -261,7 +261,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-display font-semibold text-white">
+                <h2 className="text-base sm:text-lg font-display font-semibold text-stone-900">
                   Dydžių Gidas & Matavimo Instrukcija
                 </h2>
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-neutral-300 text-amber-400 border border-neutral-400">
@@ -373,7 +373,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                 <table className="w-full text-left text-xs font-mono">
                   <thead>
                     <tr className="bg-neutral-100/80 text-neutral-600 border-b border-neutral-300">
-                      <th className="py-3 px-4 font-semibold text-white">Dydis</th>
+                      <th className="py-3 px-4 font-semibold text-stone-900">Dydis</th>
                       <th className="py-3 px-4 font-semibold">Krūtinė (Chest)</th>
                       <th className="py-3 px-4 font-semibold">Ilgis (Length)</th>
                       <th className="py-3 px-4 font-semibold">Pečiai (Shoulder)</th>
@@ -392,7 +392,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                           onClick={() => setSelectedSize(row.size)}
                           className={`transition cursor-pointer ${
                             isSelected
-                              ? 'bg-amber-400/15 text-white font-semibold'
+                              ? 'bg-amber-400/15 text-[#3d2f08] font-semibold'
                               : 'hover:bg-neutral-300/40 text-neutral-800'
                           }`}
                         >
@@ -532,7 +532,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
                           ŽINGSNIS {item.step}
                         </span>
                       </div>
-                      <h3 className="text-sm font-semibold text-white tracking-tight">
+                      <h3 className="text-sm font-semibold text-stone-900 tracking-tight">
                         {item.title}
                       </h3>
                       <p className="text-xs text-neutral-800 mt-1.5 leading-relaxed">
@@ -551,7 +551,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
               {/* Sizing Pro Tips Card */}
               <div className="p-5 rounded-2xl bg-gradient-to-r from-neutral-100 via-amber-950/10 to-neutral-100 border border-amber-400/30 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                  <h4 className="text-sm font-bold text-stone-900 flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-400" />
                     <span>Dvejojate tarp dviejų dydžių?</span>
                   </h4>
@@ -641,7 +641,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
               {/* D3 Canvas Card */}
               <div className="lg:col-span-7 bg-neutral-100 rounded-2xl border border-neutral-300 p-4 flex flex-col items-center justify-center">
                 <div className="w-full flex items-center justify-between text-xs font-mono text-neutral-600 mb-2">
-                  <span className="text-white font-semibold">
+                  <span className="text-stone-900 font-semibold">
                     {product.name} ({selectedSize} · {selectedFit.toUpperCase()})
                   </span>
                   <span>Ūgis: {height} cm</span>
@@ -682,7 +682,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({
         <div className="px-6 py-4 bg-neutral-100/70 border-t border-neutral-300 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-xs text-neutral-600 font-mono">
             <span>Parinktas dydis:</span>
-            <span className="px-2.5 py-1 rounded-lg bg-neutral-300 text-white font-bold border border-neutral-400">
+            <span className="px-2.5 py-1 rounded-lg bg-neutral-300 text-stone-900 font-bold border border-neutral-400">
               {selectedSize} ({selectedFit.toUpperCase()})
             </span>
             <span className="text-emerald-400">✓ Atitinka Europinius standartus</span>

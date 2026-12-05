@@ -156,7 +156,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-display font-bold text-lg text-white">
+                <h3 className="font-display font-bold text-lg text-stone-900">
                   Siuntos ir Gamybos Sekimas
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30">
@@ -195,7 +195,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
                 <span className="text-xs text-neutral-600">Užsakymo numeris:</span>
-                <span className="font-mono font-bold text-white text-sm">
+                <span className="font-mono font-bold text-stone-900 text-sm">
                   {activeOrder.id}
                 </span>
                 {orders.length > 1 && (
@@ -252,7 +252,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
           {/* Progress Bar & Percentage */}
           <div className="flex flex-col gap-2">
             <div className="flex justify-between items-center text-xs">
-              <span className="font-semibold text-white flex items-center gap-2">
+              <span className="font-semibold text-stone-900 flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 Dabartinė fazė: {activeMeta.titleLt}
               </span>
@@ -317,7 +317,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                             isCurrent
                               ? 'text-amber-400'
                               : isPassed
-                              ? 'text-white'
+                              ? 'text-stone-900'
                               : 'text-neutral-400'
                           }`}
                         >
@@ -385,7 +385,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                 type="button"
                 onClick={handleAdvanceStatus}
                 disabled={activeOrder.status === 'delivered'}
-                className="py-2 px-3 rounded-xl border border-neutral-400 bg-neutral-200 hover:bg-neutral-300 text-xs text-white font-medium flex items-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="py-2 px-3 rounded-xl border border-neutral-400 bg-neutral-200 hover:bg-neutral-300 text-xs text-stone-900 font-medium flex items-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <span>Kitas žingsnis</span>
                 <ChevronRight className="w-3.5 h-3.5 text-amber-400" />
@@ -405,7 +405,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
 
           {/* Recipient & Ordered Garments Summary */}
           <div className="p-4 rounded-2xl bg-neutral-100/70 border border-neutral-300 text-xs">
-            <div className="font-bold text-white mb-2 flex items-center gap-2">
+            <div className="font-bold text-stone-900 mb-2 flex items-center gap-2">
               <Package className="w-4 h-4 text-amber-400" />
               <span>Pristatymo detalės ir užsakyti gaminiai</span>
             </div>

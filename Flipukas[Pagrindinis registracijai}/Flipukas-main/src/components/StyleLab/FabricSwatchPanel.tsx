@@ -453,7 +453,7 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-lg text-white">
+              <h3 className="font-display font-bold text-lg text-stone-900">
                 Interaktyvi Audinių ir Pynimų Laboratorija
               </h3>
               <p className="text-xs text-neutral-600">
@@ -540,7 +540,7 @@ export const FabricSwatchPanel: React.FC<FabricSwatchPanelProps> = ({
         {/* Viewport Control Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-300/80 pb-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-white flex items-center gap-1.5">
+            <span className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
               <Eye className="w-4 h-4 text-amber-400" />
               Mikro-Pynimo Apžiūra:
             </span>

@@ -222,7 +222,7 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
           <div className="w-20 h-20 rounded-full border border-[#d4af37]/60 animate-ping opacity-35" />
           <div className="absolute w-12 h-12 rounded-full border-2 border-dashed border-[#d4af37] animate-spin opacity-80" />
           <div className="absolute w-3 h-3 rounded-full bg-[#d4af37] shadow-[0_0_12px_#d4af37]" />
-          <div className="absolute -bottom-7 whitespace-nowrap bg-black/80 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-mono text-[#8a6d1c] border border-[#d4af37]/40 shadow-xl">
+          <div className="absolute -bottom-7 whitespace-nowrap bg-white/40 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-mono text-[#8a6d1c] border border-[#d4af37]/40 shadow-xl">
             {currentStep.tagLt}
           </div>
         </div>
@@ -249,7 +249,7 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
                   {currentStep.featureKey}
                 </span>
               </div>
-              <h4 className="text-base sm:text-lg font-serif-luxury font-bold text-white tracking-tight">
+              <h4 className="text-base sm:text-lg font-serif-luxury font-bold text-stone-900 tracking-tight">
                 {currentStep.titleLt}
               </h4>
               <p className="text-xs text-stone-800 leading-relaxed font-light">
@@ -281,11 +281,11 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
           {currentStep.id === 'full' && onAddToCart && (
             <div className="mt-4 pt-3 border-t border-stone-300/80 flex items-center justify-between gap-3 animate-in fade-in">
               <div className="text-xs text-stone-800 font-mono">
-                Modelis paruoštas: <strong className="text-white">{product.name} ({customization.size})</strong>
+                Modelis paruoštas: <strong className="text-stone-900">{product.name} ({customization.size})</strong>
               </div>
               <button
                 onClick={onAddToCart}
-                className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-stone-100 font-bold text-xs font-serif-luxury transition flex items-center gap-1.5 cursor-pointer shadow-lg"
+                className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-bold text-xs font-serif-luxury transition flex items-center gap-1.5 cursor-pointer shadow-lg"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
                 <span>Įdėti į krepšelį</span>

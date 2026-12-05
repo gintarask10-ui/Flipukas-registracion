@@ -38,7 +38,7 @@ export const TechFabricShowcase: React.FC<TechFabricShowcaseProps> = ({ onSelect
         <div className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#d4af37] mb-2 font-semibold">
           03 // Haute Couture Inžinerija & Technologija
         </div>
-        <h2 className="text-3xl sm:text-4xl font-serif-luxury font-bold tracking-tight text-white">
+        <h2 className="text-3xl sm:text-4xl font-serif-luxury font-bold tracking-tight text-stone-900">
           Kaip veikia „Flipukas“ 3D Atelier Ekosistema
         </h2>
         <p className="text-sm text-stone-800 mt-2 max-w-2xl leading-relaxed">
@@ -53,7 +53,7 @@ export const TechFabricShowcase: React.FC<TechFabricShowcaseProps> = ({ onSelect
             <div className="w-12 h-12 rounded-2xl bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center text-[#d4af37] mb-6 shadow-inner group-hover:scale-105 transition-transform">
               <Eye className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-serif-luxury font-bold text-white tracking-tight mb-2">
+            <h3 className="text-lg font-serif-luxury font-bold text-stone-900 tracking-tight mb-2">
               1. Interaktyvūs 3D Modeliai
             </h3>
             <p className="text-xs text-stone-800 leading-relaxed font-light">
@@ -70,7 +70,7 @@ export const TechFabricShowcase: React.FC<TechFabricShowcaseProps> = ({ onSelect
             <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-300 mb-6 shadow-inner group-hover:scale-105 transition-transform">
               <Palette className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-serif-luxury font-bold text-white tracking-tight mb-2">
+            <h3 className="text-lg font-serif-luxury font-bold text-stone-900 tracking-tight mb-2">
               2. Gyvas Personalizavimas & Siuvinėjimas
             </h3>
             <p className="text-xs text-stone-800 leading-relaxed font-light">
@@ -87,7 +87,7 @@ export const TechFabricShowcase: React.FC<TechFabricShowcaseProps> = ({ onSelect
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 mb-6 shadow-inner group-hover:scale-105 transition-transform">
               <Cpu className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-serif-luxury font-bold text-white tracking-tight mb-2">
+            <h3 className="text-lg font-serif-luxury font-bold text-stone-900 tracking-tight mb-2">
               3. Prabangos & Ateities Patirtis
             </h3>
             <p className="text-xs text-stone-800 leading-relaxed font-light">
@@ -109,7 +109,7 @@ export const TechFabricShowcase: React.FC<TechFabricShowcaseProps> = ({ onSelect
             <div className="text-[10px] font-mono tracking-widest uppercase text-[#d4af37] font-semibold mb-1">
               Atelier Audinių Laboratorija · Micro-Interaction
             </div>
-            <h3 className="text-2xl font-serif-luxury font-bold text-white tracking-tight">
+            <h3 className="text-2xl font-serif-luxury font-bold text-stone-900 tracking-tight">
               Aukštosios Mados Audiniai su 2D Makro Pynimo Apžiūra
             </h3>
             <p className="text-xs text-stone-800 mt-1 max-w-xl">
@@ -137,7 +137,7 @@ export const TechFabricShowcase: React.FC<TechFabricShowcaseProps> = ({ onSelect
               >
                 <div>
                   {/* Swatch Micro-interaction Visual Preview */}
-                  <div className="relative h-28 rounded-xl overflow-hidden mb-3.5 border border-stone-300/80 bg-black/60 flex items-center justify-center group-hover:border-[#d4af37]/40 transition-colors">
+                  <div className="relative h-28 rounded-xl overflow-hidden mb-3.5 border border-stone-300/80 bg-white/60 flex items-center justify-center group-hover:border-[#d4af37]/40 transition-colors">
                     {/* Simulated Weave Grid Pattern */}
                     <div
                       className="absolute inset-0 opacity-40 group-hover:opacity-70 transition-opacity"
@@ -159,7 +159,7 @@ export const TechFabricShowcase: React.FC<TechFabricShowcaseProps> = ({ onSelect
 
                     {/* Badge */}
                     <div className="absolute top-2 right-2">
-                      <span className="text-[9px] font-mono px-2 py-0.5 rounded-md bg-black/80 text-[#8a6d1c] border border-[#d4af37]/30 backdrop-blur-md">
+                      <span className="text-[9px] font-mono px-2 py-0.5 rounded-md bg-white/40 text-[#8a6d1c] border border-[#d4af37]/30 backdrop-blur-md">
                         {f.badge}
                       </span>
                     </div>
@@ -167,7 +167,7 @@ export const TechFabricShowcase: React.FC<TechFabricShowcaseProps> = ({ onSelect
 
                   {/* Title & Description */}
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-serif-luxury font-bold text-white group-hover:text-[#8a6d1c] transition-colors">
+                    <h4 className="text-sm font-serif-luxury font-bold text-stone-900 group-hover:text-[#8a6d1c] transition-colors">
                       {f.nameLt}
                     </h4>
                   </div>

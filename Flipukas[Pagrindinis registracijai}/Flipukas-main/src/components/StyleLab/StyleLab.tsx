@@ -491,7 +491,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
             <span>·</span>
             <span>Cloth Physics & AI</span>
           </div>
-          <h2 className="text-3xl font-serif-luxury font-bold tracking-tight text-white">
+          <h2 className="text-3xl font-serif-luxury font-bold tracking-tight text-stone-900">
             Tikri Drabužiai, Audinio Fizika ir Realaus Laiko 3D
           </h2>
           <p className="text-xs text-stone-800 mt-1 max-w-xl font-light">
@@ -520,7 +520,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
               onClick={() => setLabExperienceMode('pro')}
               className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
                 labExperienceMode === 'pro'
-                  ? 'bg-stone-300 text-white font-bold border border-stone-400 shadow-sm'
+                  ? 'bg-stone-300 text-stone-900 font-bold border border-stone-400 shadow-sm'
                   : 'text-stone-600 hover:text-neutral-900'
               }`}
             >
@@ -602,7 +602,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
           <button
             type="button"
             onClick={() => setIsAIStyleConsultantOpen(true)}
-            className="px-4 py-1.5 luxury-button-gold text-stone-100 font-bold text-xs rounded-xl flex items-center gap-1.5 cursor-pointer shadow-md shrink-0 self-start sm:self-auto"
+            className="px-4 py-1.5 luxury-button-gold font-bold text-xs rounded-xl flex items-center gap-1.5 cursor-pointer shadow-md shrink-0 self-start sm:self-auto"
           >
             <Wand2 className="w-3.5 h-3.5" />
             <span>AI Style Consultant</span>
@@ -615,7 +615,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
         {/* Left/Center: 3D Canvas Stage (7 cols) */}
         <div className={`lg:col-span-7 xl:col-span-7 flex flex-col rounded-2xl border overflow-hidden backdrop-blur-sm relative transition-colors ${
           customization.studioTheme === 'bright'
-            ? 'bg-white/90 border-neutral-800 shadow-xl'
+            ? 'bg-white/95 border-neutral-800 shadow-xl'
             : 'bg-neutral-200/60 border-neutral-300/80'
         }`}>
           {/* Top HUD Toolbar */}
@@ -669,7 +669,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
               </button>
 
               {/* Brightness Booster (+ / -) */}
-              <div className="hidden sm:flex items-center gap-1 bg-neutral-900/50 dark:bg-neutral-300/60 px-2 py-0.5 rounded-lg border border-neutral-800/60 dark:border-neutral-400">
+              <div className="hidden sm:flex items-center gap-1 bg-neutral-200/70 px-2 py-0.5 rounded-lg border-neutral-400/70">
                 <button
                   onClick={() =>
                     setCustomization((c) => ({
@@ -701,7 +701,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
             </div>
 
             {/* Undo / Redo Stack Controls */}
-            <div className="flex items-center gap-1 bg-neutral-900/60 dark:bg-neutral-300/70 px-1.5 py-0.5 rounded-lg border border-neutral-800/80 dark:border-neutral-400">
+            <div className="flex items-center gap-1 bg-neutral-200/70 px-1.5 py-0.5 rounded-lg border-neutral-400/70">
               <button
                 onClick={undo}
                 disabled={!canUndo}
@@ -739,7 +739,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
                 title="Atkurti pradinius modelio nustatymus"
                 className={`p-1 rounded text-[11px] transition ${
                   customization.studioTheme === 'bright'
-                    ? 'text-neutral-500 hover:text-neutral-100 hover:bg-neutral-900'
+                    ? 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300'
                     : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-400'
                 }`}
               >
@@ -801,7 +801,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
                     customization.placement === p.id
                       ? 'bg-amber-400 text-neutral-100 font-bold shadow-sm'
                       : customization.studioTheme === 'bright'
-                      ? 'text-neutral-500 hover:bg-neutral-900'
+                      ? 'text-neutral-600 hover:bg-neutral-300'
                       : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300'
                   }`}
                 >
@@ -863,9 +863,9 @@ export const StyleLab: React.FC<StyleLabProps> = ({
                   onClick={() => setCustomization((c) => ({ ...c, cameraPreset: preset.id }), `Kameros kampas: ${preset.label}`)}
                   className={`px-2 py-1 rounded text-[11px] font-mono transition-colors ${
                     customization.cameraPreset === preset.id
-                      ? 'bg-neutral-200 text-white font-bold'
+                      ? 'bg-neutral-200 text-stone-900 font-bold'
                       : effectiveStudioTheme === 'bright'
-                      ? 'text-neutral-500 hover:bg-neutral-900'
+                      ? 'text-neutral-600 hover:bg-neutral-300'
                       : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-300'
                   }`}
                 >
@@ -1104,7 +1104,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
 
                 {/* Cloth Motion Mode Selector Pills */}
                 {clothPhysics && (
-                  <div className="flex items-center gap-1 p-1 bg-black/85 backdrop-blur-md rounded-xl border border-[#d4af37]/40 shadow-xl animate-fadeIn">
+                  <div className="flex items-center gap-1 p-1 bg-white/40 backdrop-blur-md rounded-xl border border-[#d4af37]/40 shadow-xl animate-fadeIn">
                     <button
                       type="button"
                       onClick={() => setClothMotionMode('turn')}
@@ -1472,7 +1472,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
           {/* Bottom Info Strip */}
           <div className="px-4 py-3 bg-neutral-100/70 border-t border-neutral-300/60 flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-600">
             <div className="flex items-center gap-2">
-              <span className="text-white font-medium">{selectedProduct.name}</span>
+              <span className="text-stone-900 font-medium">{selectedProduct.name}</span>
               <span>·</span>
               <span>Audinys: {currentFabric.nameLt}</span>
               <span>·</span>
@@ -1616,7 +1616,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
             <button
               onClick={() => setActiveTab('colors')}
               className={`px-3 py-2 text-xs font-medium rounded-lg transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 ${
-                activeTab === 'colors' ? 'bg-neutral-300 text-white shadow-sm' : 'text-neutral-600 hover:text-neutral-900'
+                activeTab === 'colors' ? 'bg-neutral-300 text-stone-900 shadow-sm' : 'text-neutral-600 hover:text-neutral-900'
               }`}
             >
               <Sliders className="w-3.5 h-3.5" />
@@ -1625,7 +1625,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
             <button
               onClick={() => setActiveTab('fabrics')}
               className={`px-3 py-2 text-xs font-medium rounded-lg transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 ${
-                activeTab === 'fabrics' ? 'bg-neutral-300 text-white shadow-sm' : 'text-neutral-600 hover:text-neutral-900'
+                activeTab === 'fabrics' ? 'bg-neutral-300 text-stone-900 shadow-sm' : 'text-neutral-600 hover:text-neutral-900'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -1716,7 +1716,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
               >
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-amber-400 group-hover:rotate-12 transition-transform" />
-                  <span className="font-semibold text-white">Preset Dizaino Šablonų Biblioteka</span>
+                  <span className="font-semibold text-stone-900">Preset Dizaino Šablonų Biblioteka</span>
                   <span className="text-[11px] text-neutral-600 hidden sm:inline">
                     (Cyberpunk, Minimalist, Floral, Streetwear)
                   </span>
@@ -1776,7 +1776,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
                         }`}
                         style={{ backgroundColor: color.hex }}
                       >
-                        {isSelected && <Check className={`w-3.5 h-3.5 ${color.hex === '#e2dfd8' ? 'text-black' : 'text-white'}`} />}
+                        {isSelected && <Check className={`w-3.5 h-3.5 ${color.hex === '#e2dfd8' ? 'text-black' : 'text-stone-900'}`} />}
                       </button>
                     );
                   })}
@@ -1805,7 +1805,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
                         }`}
                         style={{ backgroundColor: color.hex }}
                       >
-                        {isSelected && <Check className={`w-3.5 h-3.5 ${color.hex === '#e2dfd8' ? 'text-black' : 'text-white'}`} />}
+                        {isSelected && <Check className={`w-3.5 h-3.5 ${color.hex === '#e2dfd8' ? 'text-black' : 'text-stone-900'}`} />}
                       </button>
                     );
                   })}
@@ -1834,7 +1834,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
                         }`}
                         style={{ backgroundColor: color.hex }}
                       >
-                        {isSelected && <Check className={`w-3.5 h-3.5 ${color.hex === '#e2dfd8' ? 'text-black' : 'text-white'}`} />}
+                        {isSelected && <Check className={`w-3.5 h-3.5 ${color.hex === '#e2dfd8' ? 'text-black' : 'text-stone-900'}`} />}
                       </button>
                     );
                   })}
@@ -1854,7 +1854,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
                         key={hw.hex}
                         onClick={() => setCustomization((c) => ({ ...c, hardwareColor: hw.hex }), `Metalas: ${hw.nameLt}`)}
                         className={`p-2.5 rounded-lg border text-left text-xs transition-colors flex items-center gap-2 ${
-                          isSelected ? 'border-amber-500 bg-amber-500/10 text-white' : 'border-neutral-300 bg-neutral-100 text-neutral-600 hover:text-neutral-900'
+                          isSelected ? 'border-amber-500 bg-amber-500/10 text-[#3d2f08]' : 'border-neutral-300 bg-neutral-100 text-neutral-600 hover:text-neutral-900'
                         }`}
                       >
                         <span className="w-3.5 h-3.5 rounded-full border border-neutral-500" style={{ backgroundColor: hw.hex }} />
@@ -1926,7 +1926,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
               <div>
                 <span className="text-xs text-neutral-600 block">Galutinė kaina:</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight tabular-nums">
+                  <span className="text-2xl sm:text-3xl font-display font-bold text-stone-900 tracking-tight tabular-nums">
                     {calculatedPrice} €
                   </span>
                   <span className="text-xs text-emerald-400 font-mono">Normali, prieinama kaina</span>
@@ -2238,7 +2238,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
 
       {/* Interactive Fabric Swatches & Loupe Modal */}
       {isFabricModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 bg-white/40 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
           <div className="bg-neutral-200 border border-neutral-300 rounded-3xl w-full max-w-4xl shadow-2xl overflow-hidden relative">
             <FabricSwatchPanel
               customization={customization}
@@ -2320,7 +2320,7 @@ export const StyleLab: React.FC<StyleLabProps> = ({
             <Heart className="w-4 h-4 fill-rose-500" />
           </div>
           <div>
-            <div className="text-xs font-bold text-white">{wishlistToast}</div>
+            <div className="text-xs font-bold text-stone-900">{wishlistToast}</div>
             <button
               onClick={() => {
                 setWishlistToast(null);

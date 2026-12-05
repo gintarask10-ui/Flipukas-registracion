@@ -253,7 +253,7 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-xs font-semibold text-white flex items-center gap-1.5">
+          <span className="text-xs font-semibold text-stone-900 flex items-center gap-1.5">
             <Feather className="w-3.5 h-3.5 text-amber-400" />
             <span>Siuvinėjimo & Piešimo Studija</span>
           </span>
@@ -383,7 +383,7 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
               value={customText}
               onChange={(e) => setCustomText(e.target.value)}
               placeholder="PVZ: VILNIUS TECH"
-              className="w-full px-3 py-1.5 bg-neutral-100 border border-neutral-400 rounded-lg text-xs font-mono text-white focus:outline-none focus:border-amber-400"
+              className="w-full px-3 py-1.5 bg-neutral-100 border border-neutral-400 rounded-lg text-xs font-mono text-stone-900 focus:outline-none focus:border-amber-400"
             />
           </div>
         )}
@@ -405,7 +405,7 @@ export const DrawingStudio: React.FC<DrawingStudioProps> = ({
                 onClick={() => setSelectedStamp(s.id)}
                 className={`px-2.5 py-1 rounded text-xs font-mono border ${
                   selectedStamp === s.id
-                    ? 'border-amber-400 bg-amber-400/10 text-white'
+                    ? 'border-amber-400 bg-amber-400/10 text-[#3d2f08]'
                     : 'border-neutral-300 bg-neutral-100 text-neutral-600 hover:text-neutral-900'
                 }`}
               >

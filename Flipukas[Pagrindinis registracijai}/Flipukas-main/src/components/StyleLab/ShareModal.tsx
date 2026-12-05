@@ -461,7 +461,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
         </svg>
       ),
-      color: 'bg-black hover:bg-neutral-300 text-white border-neutral-400',
+      color: 'bg-stone-900 hover:bg-neutral-300 text-white border-neutral-400',
       action: () => {
         const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
           shareText
@@ -521,7 +521,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
           <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.832.939z" />
         </svg>
       ),
-      color: 'bg-sky-500 hover:bg-sky-400 text-white border-sky-400',
+      color: 'bg-sky-500 hover:bg-sky-400 text-stone-900 border-sky-400',
       action: () => {
         const url = `https://t.me/share/url?url=${encodeURIComponent(
           shareUrl
@@ -536,7 +536,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
           <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.609a1.246 1.246 0 0 1 1.108-.693zM9.018 13.003a1.18 1.18 0 0 0-1.18 1.18 1.18 1.18 0 0 0 1.18 1.18 1.18 1.18 0 0 0 1.18-1.18 1.18 1.18 0 0 0-1.18-1.18zm5.964 0a1.18 1.18 0 0 0-1.18 1.18 1.18 1.18 0 0 0 1.18 1.18 1.18 1.18 0 0 0 1.18-1.18 1.18 1.18 0 0 0-1.18-1.18zm-4.706 3.655a.35.35 0 0 0-.258.098.35.35 0 0 0 0 .495 3.328 3.328 0 0 0 4.195 0 .35.35 0 0 0 0-.495.35.35 0 0 0-.495 0 2.628 2.628 0 0 1-3.2 0 .35.35 0 0 0-.242-.098z" />
         </svg>
       ),
-      color: 'bg-orange-600 hover:bg-orange-500 text-white border-orange-500',
+      color: 'bg-orange-600 hover:bg-orange-500 text-stone-900 border-orange-500',
       action: () => {
         const url = `https://reddit.com/submit?url=${encodeURIComponent(
           shareUrl
@@ -564,7 +564,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-white/40 backdrop-blur-md animate-fade-in">
       <div className="bg-neutral-200 border border-neutral-300 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-300 bg-neutral-100/80">
@@ -573,7 +573,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
               <Share2 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
+              <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
                 <span>Eksportuoti ir Dalintis 2D Dizainu</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/30">
                   Social HD
@@ -654,7 +654,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
               <button
                 onClick={handleCopyImageToClipboard}
                 disabled={isGenerating || !previewDataUrl}
-                className="py-2.5 px-3 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium text-xs flex items-center justify-center gap-2 border border-neutral-400 transition active:scale-95 cursor-pointer disabled:opacity-50"
+                className="py-2.5 px-3 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-stone-900 font-medium text-xs flex items-center justify-center gap-2 border border-neutral-400 transition active:scale-95 cursor-pointer disabled:opacity-50"
               >
                 {copiedImage ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedImage ? 'Nukopijuota!' : 'Kopijuoti foto'}</span>
@@ -663,7 +663,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
               <button
                 onClick={handleNativeShare}
                 disabled={isGenerating || !previewDataUrl}
-                className="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white font-medium text-xs flex items-center justify-center gap-2 border border-neutral-400 transition active:scale-95 cursor-pointer disabled:opacity-50"
+                className="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-stone-900 font-medium text-xs flex items-center justify-center gap-2 border border-neutral-400 transition active:scale-95 cursor-pointer disabled:opacity-50"
               >
                 <Send className="w-4 h-4 text-amber-400" />
                 <span>Sistema / Tel.</span>
@@ -693,7 +693,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                     onClick={() => setFormat(f.id)}
                     className={`p-2.5 rounded-xl border text-left transition-all ${
                       format === f.id
-                        ? 'border-amber-400 bg-amber-400/10 text-white font-medium ring-1 ring-amber-400/30'
+                        ? 'border-amber-400 bg-amber-400/10 text-[#3d2f08] font-medium ring-1 ring-amber-400/30'
                         : 'border-neutral-300 bg-neutral-100 text-neutral-600 hover:text-neutral-900 hover:border-neutral-400'
                     }`}
                   >
@@ -723,7 +723,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                       onClick={() => setTheme(t.id)}
                       className={`p-2 rounded-xl border text-center transition-all flex flex-col items-center gap-1.5 ${
                         theme === t.id
-                          ? 'border-amber-400 bg-amber-400/10 text-white font-medium'
+                          ? 'border-amber-400 bg-amber-400/10 text-[#3d2f08] font-medium'
                           : 'border-neutral-300 bg-neutral-100 text-neutral-600 hover:text-neutral-900'
                       }`}
                     >
@@ -773,7 +773,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                     </div>
                     <div className="text-left">
                       <div className="text-xs font-bold leading-tight">Instagram</div>
-                      <div className="text-[10px] text-white/80 font-normal">Feed & Stories HD</div>
+                      <div className="text-[10px] text-stone-900/80 font-normal">Feed & Stories HD</div>
                     </div>
                   </div>
                   <ExternalLink className="w-3.5 h-3.5 opacity-80" />
@@ -792,7 +792,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                     </div>
                     <div className="text-left">
                       <div className="text-xs font-bold leading-tight">Pinterest</div>
-                      <div className="text-[10px] text-white/80 font-normal">Kurti Pin Lentą</div>
+                      <div className="text-[10px] text-stone-900/80 font-normal">Kurti Pin Lentą</div>
                     </div>
                   </div>
                   <ExternalLink className="w-3.5 h-3.5 opacity-80" />
@@ -826,7 +826,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
               />
               <button
                 onClick={handleCopyLink}
-                className="shrink-0 px-3 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-white text-xs font-medium border border-neutral-400 transition flex items-center gap-1.5 cursor-pointer"
+                className="shrink-0 px-3 py-2 rounded-xl bg-neutral-300 hover:bg-neutral-400 text-stone-900 text-xs font-medium border border-neutral-400 transition flex items-center gap-1.5 cursor-pointer"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedLink ? 'Kopijuota' : 'Kopijuoti'}</span>

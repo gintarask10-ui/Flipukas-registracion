@@ -121,7 +121,7 @@ export const CookieConsentBanner: React.FC = () => {
                 <Cookie className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                <h3 className="font-display font-bold text-stone-900 text-sm sm:text-base flex items-center gap-2">
                   <span>Slapukų nustatymai ir BDAR privatumas</span>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                     ES BDAR / GDPR
@@ -155,7 +155,7 @@ export const CookieConsentBanner: React.FC = () => {
               <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-neutral-300">
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-xs text-white">Būtini slapukai (Techniniai)</span>
+                    <span className="font-semibold text-xs text-stone-900">Būtini slapukai (Techniniai)</span>
                     <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neutral-300 text-neutral-600">
                       Privalomi
                     </span>
@@ -177,7 +177,7 @@ export const CookieConsentBanner: React.FC = () => {
               <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-neutral-300">
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-xs text-white">Funkciniai slapukai</span>
+                    <span className="font-semibold text-xs text-stone-900">Funkciniai slapukai</span>
                   </div>
                   <p className="text-[11px] text-neutral-600 mt-0.5">
                     Išsaugo tavo 3D studijos nustatymus (šviesumo temas, balso komandų pageidavimus, paskutinį modelį).
@@ -204,7 +204,7 @@ export const CookieConsentBanner: React.FC = () => {
               <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-neutral-300">
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-xs text-white">Analitiniai slapukai</span>
+                    <span className="font-semibold text-xs text-stone-900">Analitiniai slapukai</span>
                   </div>
                   <p className="text-[11px] text-neutral-600 mt-0.5">
                     Padeda analizuoti sistemos spartą, kadrų dažnį (FPS) ir WebGL suderinamumą skirtinguose įrenginiuose.
@@ -231,7 +231,7 @@ export const CookieConsentBanner: React.FC = () => {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-xs text-white">Rinkodaros ir mados rekomendacijos</span>
+                    <span className="font-semibold text-xs text-stone-900">Rinkodaros ir mados rekomendacijos</span>
                   </div>
                   <p className="text-[11px] text-neutral-600 mt-0.5">
                     Leidžia gauti populiariausių bendruomenės stilių („Trending Style“) įspėjimus ir suasmenintas nuolaidas.
@@ -271,7 +271,7 @@ export const CookieConsentBanner: React.FC = () => {
               {isCustomizing ? (
                 <button
                   onClick={handleSaveCustom}
-                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-neutral-400 bg-neutral-200 hover:bg-neutral-300 text-white font-bold text-xs transition"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-neutral-400 bg-neutral-200 hover:bg-neutral-300 text-stone-900 font-bold text-xs transition"
                 >
                   Išsaugoti pasirinkimus
                 </button>
